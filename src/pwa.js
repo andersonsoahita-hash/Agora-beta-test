@@ -440,13 +440,12 @@ function pwaShell() {
   var home = view.tab === 'home' && !view.sub;
   el.innerHTML = (home ? '<span class="tb0"></span>' : '<button class="tb" data-act="topback" aria-label="Retour">‹</button>') +
     '<b class="tt">' + esc(shellTitle()) + '</b><span class="tw" aria-hidden="true">' + new Array(15).join('<i></i>') + '</span>' +
-    '<button class="tb" data-act="theme-toggle" aria-label="Changer le thème">' + (isDarkNow() ? '☀' : '☾') + '</button>';
+    '<button class="tb" data-act="settings" aria-label="Réglages">⚙</button>' + '<button class="tb" data-act="theme-toggle" aria-label="Changer le thème">' + (isDarkNow() ? '☀' : '☾') + '</button>';
   shellBubble();
   shellBanner();
 }
 
 var BAN = {
-  home: ['Ton espace', 'Un point de départ chaque jour : ton prochain pas, ta progression et tes défis.'],
   studio: ['Studio', 'Choisis une catégorie, puis un exercice. Tu parles, l’appli t’écoute et t’aide à progresser.'],
   course: ['Cours', 'Des leçons courtes, une idée à la fois, pour comprendre avant de pratiquer.'],
   orators: ['Orateurs', 'Les grands orateurs décortiqués : ce qu’ils font, et ce que tu peux leur emprunter.'],
