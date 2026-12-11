@@ -346,7 +346,7 @@ function vStudio() {
 }
 function remainLabel() { var r = st.timerOn ? Math.max(0, st.dur - st.recSec) : (st.ended ? 0 : st.dur); return fmt(Math.ceil(r)); }
 function timerHtml() {
-  return '<div class="timer' + (st.ended ? ' ended' : '') + '" id="tmr" aria-live="off">' + remainLabel() + '</div><div class="bar"><i id="tmrBar" style="width:' + Math.min(100, Math.round(100 * (st.recSec || 0) / st.dur)) + '%"></i></div><div class="small muted" id="tmrMsg" style="text-align:center">' + (st.ended ? 'Temps écoulé.' : 'Durée choisie : ' + durLabel(st.dur)) + '</div>';
+  return '<div class="vw' + (st.rec ? ' on' : '') + '" id="vw" aria-hidden="true">' + new Array(41).join('<i></i>') + '</div><div class="timer' + (st.ended ? ' ended' : '') + '" id="tmr" aria-live="off">' + remainLabel() + '</div><div class="bar"><i id="tmrBar" style="width:' + Math.min(100, Math.round(100 * (st.recSec || 0) / st.dur)) + '%"></i></div><div class="small muted" id="tmrMsg" style="text-align:center">' + (st.ended ? 'Temps écoulé.' : 'Durée choisie : ' + durLabel(st.dur)) + '</div>';
 }
 function vidSwitchHtml() { return '<div class="vsw"><button class="' + (!st.vid ? 'on' : '') + '" data-act="vid-set" data-v="0">🎙 Audio seul</button><button class="' + (st.vid ? 'on' : '') + '" data-act="vid-set" data-v="1">🎥 Avec vidéo</button></div>'; }
 function gestExoOpts() {
@@ -439,6 +439,7 @@ function startRec() {
     mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
     mr.onstop = function () { s.getTracks().forEach(function (t) { t.stop(); }); var bb = new Blob(chunks, { type: mr.mimeType || 'audio/webm' }); setBlob(bb); pwaSaveRec(bb); };
     mr.start(); st.rec = true; st.objLog = null; objStart(); startTimer();
+    try { vwStart(s); } catch (e) {}
     if (SR_API && S.set && S.set.sr) {
       try {
         var rc = new SR_API(); rc.lang = 'fr-FR'; rc.continuous = true; rc.interimResults = false;
@@ -449,6 +450,20 @@ function startRec() {
     }
     refreshRec();
   }).catch(function () { setStatus('Micro refusé ou indisponible. Importe un enregistrement à la place.'); });
+}
+function vwStart(s) {
+  var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  var ctx = new AC(), an = ctx.createAnalyser(); an.fftSize = 128; ctx.createMediaStreamSource(s).connect(an);
+  var buf = new Uint8Array(an.frequencyBinCount), hist = [];
+  (function loop() {
+    if (!st.rec) { try { ctx.close(); } catch (e) {} return; }
+    an.getByteFrequencyData(buf); var sum = 0, n = 24; for (var i = 2; i < n; i++) sum += buf[i]; var lv = Math.min(1, sum / (n - 2) / 140);
+    hist.push(lv); if (hist.length > 40) hist.shift();
+    var bars = document.querySelectorAll('#vw i'); for (var b = 0; b < bars.length; b++) { var v = hist[hist.length - bars.length + b] || 0; bars[b].style.height = (4 + Math.round(v * 56)) + 'px'; }
+    var tb = document.querySelectorAll('#top0 .tw i'); document.querySelectorAll('#top0 .tw').forEach(function (e) { e.classList.add('live'); });
+    for (var t = 0; t < tb.length; t++) { var w = hist[hist.length - tb.length + t] || 0; tb[t].style.height = (4 + Math.round(w * 18)) + 'px'; }
+    requestAnimationFrame(loop);
+  })();
 }
 function stopRec() { st.objLog = objStop(); st.rec = false; clearInterval(tick); tick = null; st.timerOn = false; try { if (st.recog) st.recog.stop(); } catch (e) {} st.recog = null; try { mr.stop(); } catch (e) {} refreshRec(); }
 

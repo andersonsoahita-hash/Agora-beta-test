@@ -184,3 +184,8 @@ body.hastop #app{padding-top:calc(58px + env(safe-area-inset-top,0px))}
 #app .exlist{flex-direction:row;flex-wrap:nowrap;align-items:stretch}
 #app .exlist .excard{width:auto}
 #app>.back,#app .stack>.back,#app .back{background:var(--surface);border:1px solid var(--line);border-radius:999px;color:var(--accent);font-weight:600;padding:8px 16px;width:auto;align-self:flex-start;display:inline-block}
+
+.vw{display:flex;align-items:center;justify-content:center;gap:3px;height:64px;margin:0 0 6px}
+.vw i{width:4px;height:4px;border-radius:3px;background:linear-gradient(var(--gold),var(--accent));transition:height .08s linear;opacity:.55}
+.vw.on i{opacity:1}
+#top0 .tw.live i{animation:none}
