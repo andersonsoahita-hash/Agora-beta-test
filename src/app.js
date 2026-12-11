@@ -239,7 +239,7 @@ function exListHtml() {
   if (!G.length) { var f = '<div class="exlist">'; all.forEach(function (x) { f += '<button class="excard" data-act="st-type" data-v="' + x.id + '"><span class="excn">' + esc(x.nom) + '</span><span class="excg">›</span></button>'; }); return f + '</div>'; }
   if (!cur) {
     var h = '<div class="exgcs">';
-    G.forEach(function (g) { var n = g.ids.filter(get).length; var nm = g.ids.map(get).filter(Boolean).slice(0, 3).map(function (x) { return x.nom; }).join(' · ') + (n > 3 ? ' …' : ''); h += '<button class="exgc' + (g.id === 'charisme' ? ' exgc-top' : '') + '" data-act="st-group" data-v="' + g.id + '"><b>' + esc(g.nom) + '</b><span>' + esc(g.d) + '</span><small class="exgn">' + esc(nm) + '</small><em>' + (g.id === 'discours' ? 'Ouvrir la bibliothèque' : g.id === 'banque' ? 'Ouvrir' : n + ' exercice' + (n > 1 ? 's' : '')) + ' ›</em></button>'; });
+    G.forEach(function (g) { var n = g.ids.filter(get).length; var nm = g.ids.map(get).filter(Boolean).map(function (x) { return x.nom; }).join(' · '); h += '<button class="exgc' + (g.id === 'charisme' ? ' exgc-top' : '') + '" data-act="st-group" data-v="' + g.id + '"><b>' + esc(g.nom) + '</b><span>' + esc(g.d) + '</span><small class="exgn">' + esc(nm) + '</small><em>' + (g.id === 'discours' ? 'Ouvrir la bibliothèque' : g.id === 'banque' ? 'Ouvrir' : n + ' exercice' + (n > 1 ? 's' : '')) + ' ›</em></button>'; });
     return h + '</div>';
   }
   var o = '<button class="back" data-act="st-group" data-v="">‹ Toutes les catégories</button><div><h2 style="margin:6px 0 2px">' + esc(cur.nom) + '</h2><p class="muted small" style="margin:0 0 8px">' + esc(cur.d) + '</p></div><div class="exlist">';
@@ -696,7 +696,8 @@ document.addEventListener('click', function (ev) {
   var act = el.getAttribute('data-act'), v = el.getAttribute('data-v');
   if (exAct(act, v, el) || objAct(act, v, el) || pwaAct(act, v, el, ev) || prepAct(act, v, el) || eristAct(act, v)) return;
   switch (act) {
-    case 'tab': if (v === 'studio' && !st.rec) { st.screen = 'list'; st.exGroup = null; if (window.AGDISC && AGDISC.reset) AGDISC.reset(); } go(v); break;
+    case 'tab': if (v === 'studio' && !st.rec && typeof ex !== 'undefined' && ex.phase !== 'setup' && !view.sub) { st.type = 'express'; st.screen = 'ex'; if (ex.phase === 'speak') exEnterSpeak(); go('studio'); break; }
+    case 'tab_': if (v === 'studio' && !st.rec) { st.screen = 'list'; st.exGroup = null; if (window.AGDISC && AGDISC.reset) AGDISC.reset(); } go(v); break;
     case 'vid-set': st.vid = v === '1'; try { localStorage.setItem('ab_vid', st.vid ? '1' : '0'); } catch (e) {} render(); break;
     case 'gest-exo': AGAMB.stop(); gestLaunch({ exo: gestExoOpts() }); break;
     case 'ex-go': view = { tab: 'studio', sub: null }; setExType(v); render(); window.scrollTo(0, 0); break;

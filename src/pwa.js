@@ -442,7 +442,27 @@ function pwaShell() {
     '<b class="tt">' + esc(shellTitle()) + '</b><span class="tw" aria-hidden="true">' + new Array(15).join('<i></i>') + '</span>' +
     '<button class="tb" data-act="theme-toggle" aria-label="Changer le thème">' + (isDarkNow() ? '☀' : '☾') + '</button>';
   shellBubble();
+  shellBanner();
 }
+
+var BAN = {
+  home: ['Ton espace', 'Un point de départ chaque jour : ton prochain pas, ta progression et tes défis.'],
+  studio: ['Studio', 'Choisis une catégorie, puis un exercice. Tu parles, l’appli t’écoute et t’aide à progresser.'],
+  course: ['Cours', 'Des leçons courtes, une idée à la fois, pour comprendre avant de pratiquer.'],
+  orators: ['Orateurs', 'Les grands orateurs décortiqués : ce qu’ils font, et ce que tu peux leur emprunter.'],
+  prep: ['Préparer', 'Écris et structure ton discours avant de le dire.'],
+  proofs: ['Preuves', 'Tes faits, chiffres et citations vérifiés, avec leur source, prêts à servir.'],
+  settings: ['Réglages', 'Tes données, ton apparence et l’application.']
+};
+function shellBanner() {
+  var app = document.getElementById('app'); if (!app) return;
+  var o = app.querySelector('.pgh0'); if (o) o.remove();
+  var b = BAN[view.tab]; if (!b || view.sub) return;
+  var d = document.createElement('div'); d.className = 'pgh0'; d.innerHTML = '<div class="eyebrow">' + esc(b[0]) + '</div><p>' + esc(b[1]) + '</p>';
+  app.insertBefore(d, app.firstChild); shellScroll();
+}
+function shellScroll() { var d = document.querySelector('#app .pgh0'); if (d) d.classList.toggle('sm', window.scrollY > 40); }
+window.addEventListener('scroll', function () { try { shellScroll(); } catch (e) {} }, { passive: true });
 function exLive() { return typeof ex !== 'undefined' && ex.phase && ex.phase !== 'setup' && !(view.tab === 'studio' && st.type === 'express' && !view.sub); }
 function shellBubble() {
   var b = document.getElementById('bub0');

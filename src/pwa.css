@@ -163,3 +163,24 @@ body.hastop #app .top>.btn.ghost[data-act="back"],body.hastop #app .top .back{di
 @media (prefers-reduced-motion:no-preference){@keyframes bdp{50%{transform:scale(1.5);opacity:.5}}#bub0 .bd{animation:bdp 1.4s infinite}}
 :root[data-theme="light"] .btn:not(.ghost),:root[data-theme="light"] .cover .x{background:var(--accent)}
 body.hastop #app .top h1{display:none}
+
+.pgh0{position:sticky;top:calc(56px + env(safe-area-inset-top,0px));z-index:40;margin:0 0 14px;padding:14px 16px;border-radius:16px;background:linear-gradient(160deg,#c9371f,#7a1a0c);color:#fff3ea;border:1px solid rgba(255,190,120,.25);box-shadow:0 6px 22px rgba(0,0,0,.28);transition:padding .2s,border-radius .2s}
+.pgh0 .eyebrow{color:#f0aa3c}.pgh0 p{margin:4px 0 0;font-size:.9rem;line-height:1.4;transition:all .2s;max-height:6em;overflow:hidden}
+.pgh0.sm{padding:7px 16px}.pgh0.sm p{max-height:0;margin:0;opacity:0}
+:root[data-theme="light"] .pgh0{background:linear-gradient(160deg,#fff,#fdeeea);color:var(--fg);border-color:rgba(181,52,30,.25);box-shadow:0 4px 16px rgba(30,15,12,.08)}
+:root[data-theme="light"] .pgh0 .eyebrow{color:var(--accent)}
+body.hastop #app{padding-top:calc(58px + env(safe-area-inset-top,0px))}
+.card.tap,.exgc,.excard{background:linear-gradient(160deg,var(--surface),var(--surface2));border-color:color-mix(in srgb,var(--gold) 35%,var(--line));box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.exgc-top,.card.tap[data-act="reco"]{background:linear-gradient(150deg,#d9381f,#7a1a0c);color:#fff3ea;border-color:rgba(255,190,120,.3)}
+.exgc-top span,.exgc-top small,.card.tap[data-act="reco"] p,.card.tap[data-act="reco"] .eyebrow{color:#ffe3d0;opacity:.95}
+:root[data-theme="light"] .card.tap,:root[data-theme="light"] .exgc,:root[data-theme="light"] .excard{background:linear-gradient(160deg,#fff,#fdeeea);box-shadow:0 2px 10px rgba(30,15,12,.06)}
+:root[data-theme="light"] .exgc-top,:root[data-theme="light"] .card.tap[data-act="reco"]{background:linear-gradient(150deg,#fff,#fbe3dc);color:var(--fg)}
+:root[data-theme="light"] .exgc-top span,:root[data-theme="light"] .exgc-top small,:root[data-theme="light"] .card.tap[data-act="reco"] p,:root[data-theme="light"] .card.tap[data-act="reco"] .eyebrow{color:var(--muted)}
+.exgcs{grid-template-columns:1fr}.exgc{min-height:150px;padding:18px}.exgc b{font-size:1.2rem}.exgn{opacity:.85;font-size:.8rem;line-height:1.6}
+.exlist{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -16px;padding:6px 16px 14px;scrollbar-width:none}.exlist::-webkit-scrollbar{display:none}
+.exlist .excard{flex:0 0 78%;scroll-snap-align:center;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:220px;padding:20px;border-radius:20px}
+.exlist .excard .excn{font-size:1.25rem;flex:none}
+.exlist .excard .excg{align-self:flex-end;font-size:1.6rem;color:var(--gold)}
+#app .exlist{flex-direction:row;flex-wrap:nowrap;align-items:stretch}
+#app .exlist .excard{width:auto}
+#app>.back,#app .stack>.back,#app .back{background:var(--surface);border:1px solid var(--line);border-radius:999px;color:var(--accent);font-weight:600;padding:8px 16px;width:auto;align-self:flex-start;display:inline-block}

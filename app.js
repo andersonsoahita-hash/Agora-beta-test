@@ -1,4 +1,4 @@
-window.AGORA_BUILD='44baebd34c';
+window.AGORA_BUILD='6b50656832';
 /* ============================================================
    Analyse de la voix (signal) et du texte (transcription)
    Tout se calcule dans la page. Aucun audio n'est envoyé nulle part.
@@ -6213,7 +6213,27 @@ function pwaShell() {
     '<b class="tt">' + esc(shellTitle()) + '</b><span class="tw" aria-hidden="true">' + new Array(15).join('<i></i>') + '</span>' +
     '<button class="tb" data-act="theme-toggle" aria-label="Changer le thème">' + (isDarkNow() ? '☀' : '☾') + '</button>';
   shellBubble();
+  shellBanner();
 }
+
+var BAN = {
+  home: ['Ton espace', 'Un point de départ chaque jour : ton prochain pas, ta progression et tes défis.'],
+  studio: ['Studio', 'Choisis une catégorie, puis un exercice. Tu parles, l’appli t’écoute et t’aide à progresser.'],
+  course: ['Cours', 'Des leçons courtes, une idée à la fois, pour comprendre avant de pratiquer.'],
+  orators: ['Orateurs', 'Les grands orateurs décortiqués : ce qu’ils font, et ce que tu peux leur emprunter.'],
+  prep: ['Préparer', 'Écris et structure ton discours avant de le dire.'],
+  proofs: ['Preuves', 'Tes faits, chiffres et citations vérifiés, avec leur source, prêts à servir.'],
+  settings: ['Réglages', 'Tes données, ton apparence et l’application.']
+};
+function shellBanner() {
+  var app = document.getElementById('app'); if (!app) return;
+  var o = app.querySelector('.pgh0'); if (o) o.remove();
+  var b = BAN[view.tab]; if (!b || view.sub) return;
+  var d = document.createElement('div'); d.className = 'pgh0'; d.innerHTML = '<div class="eyebrow">' + esc(b[0]) + '</div><p>' + esc(b[1]) + '</p>';
+  app.insertBefore(d, app.firstChild); shellScroll();
+}
+function shellScroll() { var d = document.querySelector('#app .pgh0'); if (d) d.classList.toggle('sm', window.scrollY > 40); }
+window.addEventListener('scroll', function () { try { shellScroll(); } catch (e) {} }, { passive: true });
 function exLive() { return typeof ex !== 'undefined' && ex.phase && ex.phase !== 'setup' && !(view.tab === 'studio' && st.type === 'express' && !view.sub); }
 function shellBubble() {
   var b = document.getElementById('bub0');
@@ -6732,7 +6752,7 @@ function exListHtml() {
   if (!G.length) { var f = '<div class="exlist">'; all.forEach(function (x) { f += '<button class="excard" data-act="st-type" data-v="' + x.id + '"><span class="excn">' + esc(x.nom) + '</span><span class="excg">›</span></button>'; }); return f + '</div>'; }
   if (!cur) {
     var h = '<div class="exgcs">';
-    G.forEach(function (g) { var n = g.ids.filter(get).length; var nm = g.ids.map(get).filter(Boolean).slice(0, 3).map(function (x) { return x.nom; }).join(' · ') + (n > 3 ? ' …' : ''); h += '<button class="exgc' + (g.id === 'charisme' ? ' exgc-top' : '') + '" data-act="st-group" data-v="' + g.id + '"><b>' + esc(g.nom) + '</b><span>' + esc(g.d) + '</span><small class="exgn">' + esc(nm) + '</small><em>' + (g.id === 'discours' ? 'Ouvrir la bibliothèque' : g.id === 'banque' ? 'Ouvrir' : n + ' exercice' + (n > 1 ? 's' : '')) + ' ›</em></button>'; });
+    G.forEach(function (g) { var n = g.ids.filter(get).length; var nm = g.ids.map(get).filter(Boolean).map(function (x) { return x.nom; }).join(' · '); h += '<button class="exgc' + (g.id === 'charisme' ? ' exgc-top' : '') + '" data-act="st-group" data-v="' + g.id + '"><b>' + esc(g.nom) + '</b><span>' + esc(g.d) + '</span><small class="exgn">' + esc(nm) + '</small><em>' + (g.id === 'discours' ? 'Ouvrir la bibliothèque' : g.id === 'banque' ? 'Ouvrir' : n + ' exercice' + (n > 1 ? 's' : '')) + ' ›</em></button>'; });
     return h + '</div>';
   }
   var o = '<button class="back" data-act="st-group" data-v="">‹ Toutes les catégories</button><div><h2 style="margin:6px 0 2px">' + esc(cur.nom) + '</h2><p class="muted small" style="margin:0 0 8px">' + esc(cur.d) + '</p></div><div class="exlist">';
@@ -7513,7 +7533,8 @@ document.addEventListener('click', function (ev) {
   var act = el.getAttribute('data-act'), v = el.getAttribute('data-v');
   if (exAct(act, v, el) || objAct(act, v, el) || pwaAct(act, v, el, ev) || prepAct(act, v, el) || eristAct(act, v)) return;
   switch (act) {
-    case 'tab': if (v === 'studio' && !st.rec) { st.screen = 'list'; st.exGroup = null; if (window.AGDISC && AGDISC.reset) AGDISC.reset(); } go(v); break;
+    case 'tab': if (v === 'studio' && !st.rec && typeof ex !== 'undefined' && ex.phase !== 'setup' && !view.sub) { st.type = 'express'; st.screen = 'ex'; if (ex.phase === 'speak') exEnterSpeak(); go('studio'); break; }
+    case 'tab_': if (v === 'studio' && !st.rec) { st.screen = 'list'; st.exGroup = null; if (window.AGDISC && AGDISC.reset) AGDISC.reset(); } go(v); break;
     case 'vid-set': st.vid = v === '1'; try { localStorage.setItem('ab_vid', st.vid ? '1' : '0'); } catch (e) {} render(); break;
     case 'gest-exo': AGAMB.stop(); gestLaunch({ exo: gestExoOpts() }); break;
     case 'ex-go': view = { tab: 'studio', sub: null }; setExType(v); render(); window.scrollTo(0, 0); break;
