@@ -20,6 +20,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.open('avendor').then(c => c.match(req).then(r => r || fetch(req).then(n => { if (n.ok) c.put(req, n.clone()); return n; }))));
     return;
   }
+  if (url.pathname.indexOf('/v55/') !== -1) { return; }
   if (req.mode === 'navigate' && url.pathname.indexOf('/gestuelle/') !== -1) {
     e.respondWith(caches.match('./gestuelle/index.html', { ignoreSearch: true }).then(r => r || fetch(req)));
     return;
