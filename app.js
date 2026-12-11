@@ -1,4 +1,4 @@
-window.AGORA_BUILD='db2c35c1f9';
+window.AGORA_BUILD='44baebd34c';
 /* ============================================================
    Analyse de la voix (signal) et du texte (transcription)
    Tout se calcule dans la page. Aucun audio n'est envoyé nulle part.
@@ -6197,8 +6197,42 @@ function fillSettings() {
   }).catch(function () { t.innerHTML = '<p class="muted small" style="margin:0">Corbeille indisponible.</p>'; });
 }
 
+
+/* ---------- coque visuelle : barre du haut épinglée + bulle d'exercice en cours ---------- */
+function isDarkNow() { var t = themePref(); if (t === 'dark') return true; if (t === 'light') return false; try { return window.matchMedia('(prefers-color-scheme:dark)').matches; } catch (e) { return true; } }
+function shellTitle() {
+  if (view.tab === 'settings') return 'Réglages';
+  for (var i = 0; i < TABS.length; i++) if (TABS[i][0] === view.tab) return view.tab === 'home' ? 'Agora' : TABS[i][1];
+  return 'Agora';
+}
+function pwaShell() {
+  var el = document.getElementById('top0');
+  if (!el) { el = document.createElement('div'); el.id = 'top0'; document.body.insertBefore(el, document.body.firstChild); document.body.classList.add('hastop'); }
+  var home = view.tab === 'home' && !view.sub;
+  el.innerHTML = (home ? '<span class="tb0"></span>' : '<button class="tb" data-act="topback" aria-label="Retour">‹</button>') +
+    '<b class="tt">' + esc(shellTitle()) + '</b><span class="tw" aria-hidden="true">' + new Array(15).join('<i></i>') + '</span>' +
+    '<button class="tb" data-act="theme-toggle" aria-label="Changer le thème">' + (isDarkNow() ? '☀' : '☾') + '</button>';
+  shellBubble();
+}
+function exLive() { return typeof ex !== 'undefined' && ex.phase && ex.phase !== 'setup' && !(view.tab === 'studio' && st.type === 'express' && !view.sub); }
+function shellBubble() {
+  var b = document.getElementById('bub0');
+  if (!exLive()) { if (b) b.remove(); return; }
+  if (!b) { b = document.createElement('button'); b.id = 'bub0'; b.setAttribute('data-act', 'ex-resume'); b.type = 'button'; document.body.appendChild(b); }
+  var lab = ex.phase === 'search' ? 'Recherche' : ex.phase === 'struct' ? 'Structurer' : 'Expliquer';
+  var rem = (ex.phase === 'search' || ex.phase === 'struct') ? Math.max(0, Math.ceil((ex.endAt - Date.now()) / 1000)) : null;
+  b.innerHTML = '<span class="bd"></span><span><b>' + lab + '</b><small>' + (rem === null ? 'Reprendre' : fmt(rem) + ' · Reprendre') + '</small></span>';
+}
+setInterval(function () { try { if (document.getElementById('bub0') || exLive()) shellBubble(); } catch (e) {} }, 1000);
+function shellBack() {
+  var b = document.querySelector('#app .top [data-act="back"], #app .back');
+  if (b) { b.click(); return; }
+  go('home');
+}
+
 /* ---------- après chaque affichage ---------- */
 function pwaAfterRender() {
+  try { pwaShell(); } catch (e) { errLog.push('shell: ' + (e && e.message)); }
   if (pwa.updPending && !st.rec && !st.timerOn && !st.busy) updShow();
   try {
     if (view.tab === 'studio') { if (!view.sub) refreshLib(); else { var ra = byIdEl('resAudio'); if (ra) playInto(ra.querySelector('.rplay'), ra.getAttribute('data-aid')); } }
@@ -6228,6 +6262,8 @@ function pwaAfterRender() {
 function pwaAct(act, v, el, ev) {
   switch (act) {
     case 'settings': pwa.msg = ''; go('settings'); return true;
+    case 'topback': shellBack(); return true;
+    case 'theme-toggle': var nt = isDarkNow() ? 'light' : 'dark'; lsSet('ab_theme', nt); applyTheme(nt); pwaShell(); return true;
     case 'theme-set': lsSet('ab_theme', v); applyTheme(v); render(); return true;
     case 'sr-toggle': S.set = S.set || {}; S.set.sr = !!el.checked; persist(); return true;
     case 'install': if (pwa.installEvt) { pwa.installEvt.prompt(); pwa.installEvt.userChoice.then(function () { pwa.installEvt = null; render(); }); } return true;

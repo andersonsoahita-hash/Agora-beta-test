@@ -14,7 +14,7 @@ if (/\/\*@@/.test(js)) throw new Error('marqueur non remplacé');
 const css = R('src/styles.css') + '\n' + R('src/pwa.css');
 const mark = R('icons/mark.svg').trim();
 const assets = fs.readdirSync(path.join(__dirname, 'fonts')).filter(f => f.endsWith('.woff2')).map(f => 'fonts/' + f)
-  .concat(['icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/mark.svg']);
+  .concat(['icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/mark.svg', 'icons/stage.jpg']);
 const h = crypto.createHash('sha256');
 [js, css, R('src/theme-boot.js'), R('src/index.template.html'), R('src/manifest.template.json')].forEach(s => h.update(s));
 assets.forEach(a => h.update(fs.readFileSync(path.join(__dirname, a))));

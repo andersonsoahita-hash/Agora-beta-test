@@ -1,5 +1,5 @@
 /* Agora — service worker (généré par build.js, ne pas éditer à la main) */
-const CACHE = 'abeta-db2c35c1f9';
+const CACHE = 'abeta-44baebd34c';
 const FILES = [
  "./",
  "index.html",
@@ -17,7 +17,8 @@ const FILES = [
  "icons/icon-512.png",
  "icons/icon-maskable-512.png",
  "icons/apple-touch-icon.png",
- "icons/mark.svg"
+ "icons/mark.svg",
+ "icons/stage.jpg"
 ];
 self.addEventListener('install', e => {
   self.skipWaiting(); /* prend la main tout de suite : corrige aussi les anciens navigateurs */
