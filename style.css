@@ -398,3 +398,31 @@ body{padding-bottom:calc(var(--tab-h) + 96px + env(safe-area-inset-bottom,0px))}
 :root[data-theme="light"] .card.res0 h3{color:var(--fg)}
 .metric.prio0{display:flex;align-items:flex-start;gap:14px}
 .exnum.sm{font-size:2rem!important;margin:0!important;min-width:1.2em}
+
+/* ===== Studio : pile de catégories + cover-flow, identiques au prototype v55 ===== */
+.exgcs{display:flex;flex-direction:column;gap:14px;padding:6px 0 20px}
+button.pgp{display:flex;align-items:stretch;gap:14px;text-align:left;color:#fff;border-radius:28px;padding:20px 18px;border:1px solid rgba(255,255,255,.14);position:relative;overflow:hidden;transition:box-shadow .3s;min-height:190px;width:100%;will-change:transform}
+button.pgp.g0{background:linear-gradient(120deg,#b02a1a,#3a0c08)}button.pgp.g1{background:linear-gradient(120deg,#7d1a0e,#1c0706)}button.pgp.g2{background:linear-gradient(120deg,#9a3a14,#2a0b06)}button.pgp.top{border-color:var(--gold)}
+button.pgp.cur{box-shadow:0 0 0 1.5px var(--gold),0 0 34px rgba(240,170,60,.4)}
+button.pgp .pgn{font-family:'Fraunces',Georgia,serif;font-size:54px;line-height:1;color:rgba(240,170,60,.9);font-weight:600;min-width:62px;margin:0}
+button.pgp .pgb{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+button.pgp b{font-family:'Fraunces',Georgia,serif;font-size:25px;line-height:1.08;font-weight:600;color:#fff}
+button.pgp .pgb>span:not(.pgc){font-size:13.5px;line-height:1.4;opacity:.82;color:#fff}
+button.pgp .pgc{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+button.pgp .pgc em{font-style:normal;font-size:12px;padding:4px 9px;border-radius:99px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.14);color:#fff}
+button.pgp .pga{align-self:center;font-size:30px;color:#f0aa3c;font-style:normal}
+:root[data-theme="light"] button.pgp{background:linear-gradient(160deg,#fff,#fdeeea)!important;color:var(--fg);border-color:rgba(181,52,30,.2)}
+:root[data-theme="light"] button.pgp b,:root[data-theme="light"] button.pgp .pgb>span:not(.pgc),:root[data-theme="light"] button.pgp .pgc em{color:var(--fg)}
+:root[data-theme="light"] button.pgp .pgn,:root[data-theme="light"] button.pgp .pga{color:var(--accent)}
+#app .exlist{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px calc(50% - 118px) 14px;margin:0 -16px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;min-height:calc(100dvh - 380px)}
+#app .exlist::-webkit-scrollbar{display:none}
+#app .exlist .cfc{flex:0 0 280px;width:280px;min-height:340px;height:calc(100dvh - 400px);max-height:520px;scroll-snap-align:center;margin:0 -22px;border-radius:30px;padding:22px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;text-align:left;color:#fff;border:1px solid rgba(255,255,255,.16);will-change:transform;position:relative;overflow:hidden;transition:box-shadow .2s}
+#app .exlist .cfc.h0{background:linear-gradient(160deg,#c9371f,#4a0f07)}#app .exlist .cfc.h1{background:linear-gradient(160deg,#8f2414,#1a0907)}#app .exlist .cfc.h2{background:linear-gradient(160deg,#a8461f,#2a0c07)}#app .exlist .cfc.h3{background:linear-gradient(160deg,#6f1608,#140706)}
+#app .exlist .cfc.cur{box-shadow:0 0 0 1.5px var(--gold),0 0 26px rgba(240,170,60,.45)}
+#app .exlist .cfc .cfn{font-family:'Fraunces',Georgia,serif;font-size:15px;letter-spacing:.14em;color:var(--gold);margin:0}
+#app .exlist .cfc b{font-family:'Fraunces',Georgia,serif;font-size:32px;line-height:1.08;font-weight:600;margin-top:6px;color:#fff;flex:none}
+#app .exlist .cfc .cfd{font-size:14px;opacity:.82;color:#fff}
+#app .exlist .cfc small{margin-top:auto;font-size:15px;font-weight:600;color:var(--gold)}
+:root[data-theme="light"] #app .exlist .cfc{background:linear-gradient(160deg,#fff,#fdeeea)!important;color:var(--fg);border-color:rgba(181,52,30,.2)}
+:root[data-theme="light"] #app .exlist .cfc b,:root[data-theme="light"] #app .exlist .cfc .cfd{color:var(--fg)}
+:root[data-theme="light"] #app .exlist .cfc .cfn,:root[data-theme="light"] #app .exlist .cfc small{color:var(--accent)}

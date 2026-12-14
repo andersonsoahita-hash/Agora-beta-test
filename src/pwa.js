@@ -443,6 +443,7 @@ function pwaShell() {
     '<button class="tb" data-act="settings" aria-label="Réglages">⚙</button>' + '<button class="tb" data-act="theme-toggle" aria-label="Changer le thème">' + (isDarkNow() ? '☀' : '☾') + '</button>';
   shellBubble();
   shellBanner();
+  shellFx(); setTimeout(shellFx, 60);
 }
 
 var BAN = {
@@ -462,6 +463,28 @@ function shellBanner() {
 }
 function shellScroll() { var d = document.querySelector('#app .pgh0'); if (d) d.classList.toggle('sm', window.scrollY > 40); }
 window.addEventListener('scroll', function () { try { shellScroll(); } catch (e) {} }, { passive: true });
+
+function shellFx() {
+  document.querySelectorAll('.exgcs').forEach(function (el) {
+    var vh = window.innerHeight, c0 = vh / 2 - 20;
+    [].forEach.call(el.children, function (k) {
+      var b = k.getBoundingClientRect(), d = Math.max(-2, Math.min(2, ((b.top + b.height / 2) - c0) / (b.height + 12))), a = Math.min(1, Math.abs(d));
+      k.style.transform = 'translateX(' + (a * 14).toFixed(1) + 'px) scale(' + (1 - a * .06).toFixed(3) + ')'; k.style.opacity = (1 - a * .5).toFixed(2); k.classList.toggle('cur', a < .5);
+    });
+  });
+  document.querySelectorAll('.exlist').forEach(cfFx);
+}
+function cfFx(el) {
+  if (!el._i && el.children.length) { el._i = 1; var k0 = el.children[0].getBoundingClientRect(), e0 = el.getBoundingClientRect(); el.scrollLeft += (k0.left + k0.width / 2) - (e0.left + e0.width / 2); }
+  var c0 = el.scrollLeft + el.clientWidth / 2;
+  [].forEach.call(el.children, function (k) {
+    var c = k.offsetLeft + k.offsetWidth / 2, d = Math.max(-2, Math.min(2, (c - c0) / k.offsetWidth)), a = Math.min(1, Math.abs(d));
+    k.style.transform = 'perspective(900px) translateZ(' + (-a * 70) + 'px) rotateY(' + (-d * 34).toFixed(1) + 'deg) scale(' + (1 - a * .1).toFixed(3) + ')'; k.style.opacity = (1 - a * .4).toFixed(2); k.style.zIndex = String(10 - Math.round(a * 5)); k.classList.toggle('cur', a < .5);
+  });
+}
+window.addEventListener('scroll', function () { try { requestAnimationFrame(shellFx); } catch (e) {} }, { passive: true });
+document.addEventListener('scroll', function (e) { var t = e.target; if (t && t.classList && t.classList.contains('exlist')) requestAnimationFrame(function () { cfFx(t); }); }, true);
+window.addEventListener('resize', function () { try { shellFx(); } catch (e) {} });
 function exLive() { return typeof ex !== 'undefined' && ex.phase && ex.phase !== 'setup' && !(view.tab === 'studio' && st.type === 'express' && !view.sub); }
 function shellBubble() {
   var b = document.getElementById('bub0');

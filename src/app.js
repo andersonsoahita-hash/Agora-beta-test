@@ -239,14 +239,14 @@ function exListHtml() {
   if (!G.length) { var f = '<div class="exlist">'; all.forEach(function (x) { f += '<button class="excard" data-act="st-type" data-v="' + x.id + '"><span class="excn">' + esc(x.nom) + '</span><span class="excg">›</span></button>'; }); return f + '</div>'; }
   if (!cur) {
     var h = '<div class="exgcs">';
-    G.forEach(function (g, gi) { var n = g.ids.filter(get).length; var nm = g.ids.map(get).filter(Boolean).map(function (x) { return x.nom; }).join(' · '); h += '<button class="exgc' + (g.id === 'charisme' ? ' exgc-top' : '') + '" data-act="st-group" data-v="' + g.id + '"><span class="exnum">' + (gi < 9 ? '0' : '') + (gi + 1) + '</span><b>' + esc(g.nom) + '</b><span>' + esc(g.d) + '</span><small class="exgn">' + esc(nm) + '</small><em>' + (g.id === 'discours' ? 'Ouvrir la bibliothèque' : g.id === 'banque' ? 'Ouvrir' : n + ' exercice' + (n > 1 ? 's' : '')) + ' ›</em></button>'; });
+    G.forEach(function (g, gi) { var n = g.ids.filter(get).length; var pills = g.ids.map(get).filter(Boolean).map(function (x) { return '<em>' + esc(x.nom) + '</em>'; }).join(''); if (g.id === 'discours') pills = '<em>Ouvrir la bibliothèque</em>'; else if (g.id === 'banque') pills = '<em>Ouvrir</em>'; h += '<button class="exgc pgp g' + (gi % 3) + (g.id === 'charisme' ? ' exgc-top top' : '') + '" data-act="st-group" data-v="' + g.id + '"><span class="exnum pgn">' + (gi < 9 ? '0' : '') + (gi + 1) + '</span><span class="pgb"><b>' + esc(g.nom) + '</b><span>' + esc(g.d) + '</span><span class="pgc">' + pills + '</span></span><i class="pga">›</i></button>'; });
     return h + '</div>';
   }
   var o = '<button class="back" data-act="st-group" data-v="">‹ Toutes les catégories</button><div><h2 style="margin:6px 0 2px">' + esc(cur.nom) + '</h2><p class="muted small" style="margin:0 0 8px">' + esc(cur.d) + '</p></div><div class="exlist">';
   cur.ids.forEach(function (id, xi) {
     var x = get(id); if (!x) return;
     var d = x.id === 'express' || x.id === 'lecture' ? '' : (x.id === 'discours' ? '3 min et +' : '1 min');
-    o += '<button class="excard" data-act="st-type" data-v="' + x.id + '"><span class="exnum">' + (xi < 9 ? '0' : '') + (xi + 1) + '</span><span class="excn">' + esc(x.nom) + '</span>' + (d ? '<span class="excd">' + d + '</span>' : '') + '<span class="excg">›</span></button>';
+    o += '<button class="excard cfc h' + (xi % 4) + '" data-act="st-type" data-v="' + x.id + '"><span class="exnum cfn">' + (xi < 9 ? '0' : '') + (xi + 1) + '</span><b class="excn">' + esc(x.nom) + '</b>' + (d ? '<span class="excd cfd">' + d + '</span>' : '') + '<small class="excg">Commencer ›</small></button>';
   });
   return o + '</div>';
 }
