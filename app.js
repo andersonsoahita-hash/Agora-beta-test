@@ -1,4 +1,4 @@
-window.AGORA_BUILD='356cea4b11';
+window.AGORA_BUILD='37e86018f2';
 /* ============================================================
    Analyse de la voix (signal) et du texte (transcription)
    Tout se calcule dans la page. Aucun audio n'est envoyé nulle part.
@@ -4274,7 +4274,7 @@ function RL(i){
   case 'tri':h='<span class="tg">Le cadre de toute la formation</span><h2>Trois piliers et un moment</h2><div class="trg"><div class="trs">'+TRI('all',true)+'</div><ul class="trl"><li style="--i:0"><b>Ethos</b><span>Qui parle : sa crédibilité, sa posture.</span></li><li style="--i:1"><b>Pathos</b><span>À qui l’on parle : ce que le public ressent.</span></li><li style="--i:2"><b>Logos</b><span>De quoi l’on parle : les faits, la logique.</span></li><li style="--i:3"><b>Kairos</b><span>Quand : le bon moment pour dire.</span></li></ul></div>';break;
   case 'list':h='<span class="tg">À retenir</span><h2>L’essentiel de la leçon</h2>'+ck(L.retenir||[]);break;
   case 'err':var e=sents(L.erreur);h='<span class="tg">Erreur fréquente</span><div class="erw"><div class="errx" aria-hidden="true">✕</div><div><h2>L’erreur à éviter</h2><p class="bd">'+esc(e[0])+'</p>'+(e.length>1?'<p class="nt">'+esc(e.slice(1).join(' '))+'</p>':'')+'</div></div>';break;
-  case 'fin':h='<span class="tg">Fin du cours</span><h2>Le cours est terminé</h2><p class="bd">Tu as vu tout l’enseignement de cette leçon. Tu peux maintenant faire l’exercice et le quiz de la leçon, puis t’entraîner dans le Studio.</p>'+(L.retenir?'<ul class="pts">'+li(L.retenir)+'</ul>':'')+'<div><button type="button" class="btn" id="lfin">Fermer</button></div>';break;
+  case 'fin':h='<span class="tg">Fin du cours</span><h2>Le cours est terminé</h2><p class="bd">Tu as vu tout l’enseignement de cette leçon. Tu peux maintenant faire l’exercice et le quiz de la leçon, puis t’entraîner dans le Studio.</p>'+(L.retenir?'<ul class="pts">'+li(L.retenir)+'</ul>':'')+'<div><button type="button" class="btn" id="lfin">Faire l’exercice et le quiz</button></div>';break;
   }
   var il=s.il&&A.IL&&A.IL[s.il]?A.IL[s.il]():'';
   return '<div class="sl x-'+s.x+(s.lt?' lt':'')+(DIR===0?' still':'')+(il?' hasil':'')+'" data-k="'+s.k+'" style="--dir:'+DIR+'"><div class="sc">'+h+'</div>'+(il?'<div class="il" aria-hidden="true">'+il+'</div>':'')+'</div>';
@@ -4315,14 +4315,14 @@ function open(lesson){
   document.body.appendChild(host);document.body.style.overflow='hidden';
   lstg=$('#lstg');$('#lvt').textContent=lesson.titre;
   root.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;
-    if(t.closest('#lvx'))close();else if(t.closest('#lvp'))lgo(LI-1,-1);else if(t.closest('#lvn')||t.closest('#lfin'))next();
+    if(t.closest('#lvx'))close();else if(t.closest('#lvp'))lgo(LI-1,-1);else if(t.closest('#lfin')){close();setTimeout(function(){var x=document.querySelector('#app .b-exo')||document.getElementById('quizBox');if(x)x.scrollIntoView({behavior:'smooth',block:'start'})},120)}else if(t.closest('#lvn'))next();
     else if(t.closest('#lvau')){if(!('speechSynthesis' in window))return;AU=!AU;auPaint();if(AU)say();else speechSynthesis.cancel()}
     else{var rv=t.closest('[data-lrv]');if(rv){LS.rv[rv.getAttribute('data-lrv')]=1;lgo(LI,0)}}});
   var x0=null,y0=null;lstg.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
   lstg.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){if(dx<0)next();else lgo(LI-1,-1)}},{passive:true});
   document.addEventListener('keydown',key);lgo(0,0);$('#lvn').focus({preventScroll:true})}
 window.AGSL={open:open,close:close,count:function(l){return genSlides(l,"").length}};
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-slopen]');if(!b)return;e.preventDefault();e.stopPropagation();var id=b.getAttribute('data-slopen'),d=D(),l=d&&d.lessons.filter(function(x){return x.id===id})[0];open(l)},true);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-slopen]');if(!b)return;e.preventDefault();e.stopPropagation();var id=b.getAttribute('data-slopen'),d=D(),l=d&&d.lessons.filter(function(x){return x.id===id})[0];if(b.getAttribute('data-act')==='lesson'){var h=document.createElement('button');h.setAttribute('data-act','lesson');h.setAttribute('data-v',id);h.style.display='none';document.body.appendChild(h);h.click();h.remove()}open(l)},true);
 })();
 
 ;
