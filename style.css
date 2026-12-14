@@ -921,3 +921,18 @@ button.pgp.exgc .exnum.pgn{align-self:center}
 .clair .cl small::after{content:"Bien";font-weight:700;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 10px;text-transform:none}
 .clair .cl.mid small::after{content:"À surveiller"}
 .clair .cl.bad small::after{content:"À travailler"}
+
+/* Voix : plein écran immersif, centré, l'essentiel seul */
+#recov{justify-content:space-between;background:radial-gradient(90% 60% at 50% 42%,rgba(190,50,30,.38),transparent 70%),#0a0403}
+#recov .rv-eb{margin:0;opacity:.85}
+#recov .rv-stage{position:relative;flex:1;min-height:0;width:100%;display:grid;place-items:center}
+#recov .rv-stage canvas{position:absolute;height:100%;width:auto;aspect-ratio:1;max-width:118%;pointer-events:none}
+#recov .rv-rg{position:relative;width:min(58vw,250px);height:auto;aspect-ratio:1;z-index:1}
+#recov .rv-in{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:2px;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+#recov .rv-in b{font:600 clamp(44px,13vw,60px) var(--serif)}
+#recov .rv-in span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,235,210,.75)}
+#recov .rv-tx{flex:none;max-height:3.9em;overflow:hidden;text-align:center;opacity:.55;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
+#recov .rv-tx p{font:400 16px/1.3 var(--sans);margin:0 0 6px}
+#recov .rv-stop{width:76px;height:76px;max-width:76px;border-radius:50%;margin:18px 0 0;border:2px solid rgba(255,225,190,.55);background:#e2492f;box-shadow:0 0 0 8px rgba(226,73,47,.22),0 10px 30px rgba(226,73,47,.45);display:grid;place-items:center;padding:0}
+#recov .rv-stop i{width:26px;height:26px;border-radius:7px;background:#fff}
+#recov .rv-lb{font-size:11.5px;color:var(--muted);margin-top:12px;letter-spacing:.06em}

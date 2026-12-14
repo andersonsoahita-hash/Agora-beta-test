@@ -870,7 +870,7 @@ document.addEventListener('click', function (e) {
 
 /* ---------- Écran d'enregistrement (comme v55) : anneau, texte à lire, STOP ---------- */
 (function () {
-  var C = 2 * Math.PI * 62;
+  var C = 2 * Math.PI * 66;
   function lines() {
     try { var L = exTexts(); if (L && (st.mode || 'read') === 'read') { var tx = L[(st.ti || 0) % L.length]; if (tx && tx.x) return tx.x; } } catch (e) {}
     return st.sujet ? [st.sujet] : [];
@@ -881,7 +881,7 @@ document.addEventListener('click', function (e) {
     if (!live) { if (el) { el.remove(); document.body.classList.remove('recing'); } return; }
     if (!el) {
       el = document.createElement('div'); el.id = 'recov';
-      el.innerHTML = '<div class="rv-eb">' + esc(title()) + '</div><div class="rv-ring"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="62" fill="none" stroke="rgba(226,73,47,.25)" stroke-width="4"/><circle id="rvArc" cx="70" cy="70" r="62" fill="none" stroke="#e2492f" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="0" transform="rotate(-90 70 70)"/></svg><div class="rv-in"><b id="rvT">0:00</b><span>Enregistrement</span></div></div><div class="rv-sp" aria-hidden="true"><canvas id="rvC" width="600" height="320"></canvas></div><div class="rv-wave" aria-hidden="true">' + new Array(41).join('<i></i>') + '</div><div class="rv-tx">' + lines().map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div><button class="rv-stop" data-act="rec-toggle" type="button">Stop</button>';
+      el.innerHTML = '<div class="rv-eb">' + esc(title()) + '</div><div class="rv-stage"><canvas id="rvC" width="640" height="640" aria-hidden="true"></canvas><svg class="rv-rg" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="66" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2"/><circle id="rvArc" cx="70" cy="70" r="66" fill="none" stroke="#ffd79a" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="' + (2*Math.PI*66).toFixed(1) + '" stroke-dashoffset="0" transform="rotate(-90 70 70)"/></svg><div class="rv-in"><b id="rvT">0:00</b><span>Je t’écoute</span></div></div><div class="rv-tx">' + lines().map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div><button class="rv-stop" data-act="rec-toggle" type="button" aria-label="Terminer"><i></i></button><div class="rv-lb">Touche pour terminer</div>';
       document.body.appendChild(el); document.body.classList.add('recing');
     }
     var left = Math.max(0, st.dur - st.recSec), t = document.getElementById('rvT'); if (t) t.textContent = fmt(Math.ceil(left));
@@ -895,29 +895,28 @@ document.addEventListener('click', function (e) {
     raf = requestAnimationFrame(fx);
   }
   function draw(c, t, lv) {
-    var x = c.getContext('2d'), W = 600, H = 320, cx = 300, cy = 112, base = 52 + lv * 36, i, k, a;
-    x.clearRect(0, 0, W, H);
-    var g = x.createRadialGradient(cx, cy, base * .3, cx, cy, Math.min(150, base * 2.1)); g.addColorStop(0, 'rgba(226,73,47,' + (.35 + lv * .4).toFixed(2) + ')'); g.addColorStop(1, 'rgba(226,73,47,0)');
-    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    var x = c.getContext('2d'), W = 640, cx = 320, cy = 320, base = 118 + lv * 42, i, k, a;
+    x.clearRect(0, 0, W, W);
+    var g = x.createRadialGradient(cx, cy, base * .4, cx, cy, 318); g.addColorStop(0, 'rgba(226,73,47,' + (.45 + lv * .35).toFixed(2) + ')'); g.addColorStop(.55, 'rgba(226,73,47,.12)'); g.addColorStop(1, 'rgba(226,73,47,0)');
+    x.fillStyle = g; x.fillRect(0, 0, W, W);
+    for (k = 0; k < 3; k++) {
+      x.beginPath();
+      for (i = 0; i <= 120; i++) {
+        a = i / 120 * Math.PI * 2;
+        var rr = base * (1.18 + k * .13) * (1 + .06 * Math.sin(4 * a + t * (.9 + k * .4) + k * 2) * (.5 + lv * 2.2));
+        var px = cx + Math.cos(a) * rr, py = cy + Math.sin(a) * rr; if (i) x.lineTo(px, py); else x.moveTo(px, py);
+      }
+      x.closePath(); x.strokeStyle = k % 2 ? 'rgba(233,185,73,' + (.32 - k * .07) + ')' : 'rgba(226,73,47,' + (.45 - k * .1) + ')'; x.lineWidth = 2; x.stroke();
+    }
     x.beginPath();
-    for (i = 0; i <= 90; i++) {
-      a = i / 90 * Math.PI * 2;
-      var r = base * (1 + .11 * Math.sin(3 * a + t * 1.7) * (.45 + lv * 1.7) + .07 * Math.sin(5 * a - t * 1.15) * (.4 + lv * 1.5) + .04 * Math.sin(8 * a + t * 2.3) * lv * 2);
-      var px = cx + Math.cos(a) * r, py = cy + Math.sin(a) * r; if (i) x.lineTo(px, py); else x.moveTo(px, py);
+    for (i = 0; i <= 100; i++) {
+      a = i / 100 * Math.PI * 2;
+      var r = base * (1 + .1 * Math.sin(3 * a + t * 1.7) * (.45 + lv * 1.7) + .06 * Math.sin(5 * a - t * 1.15) * (.4 + lv * 1.5) + .04 * Math.sin(8 * a + t * 2.3) * lv * 2);
+      var qx = cx + Math.cos(a) * r, qy = cy + Math.sin(a) * r; if (i) x.lineTo(qx, qy); else x.moveTo(qx, qy);
     }
     x.closePath();
-    var og = x.createRadialGradient(cx - 14, cy - 18, base * .1, cx, cy, base * 1.15); og.addColorStop(0, '#ffc27a'); og.addColorStop(.45, '#e2492f'); og.addColorStop(1, '#5a0f06');
-    x.fillStyle = og; x.fill(); x.lineWidth = 2; x.strokeStyle = 'rgba(255,225,190,.35)'; x.stroke();
-    for (k = 0; k < 4; k++) {
-      x.beginPath();
-      for (i = 0; i <= 100; i++) {
-        var xx = i / 100 * W, env = Math.pow(Math.sin(Math.PI * i / 100), 1.3), amp = (8 + lv * 70) * env * (1 - k * .2);
-        var yy = 268 + Math.sin(xx * .021 * (1 + k * .32) + t * (1.3 + k * .55) + k * 1.7) * amp;
-        if (i) x.lineTo(xx, yy); else x.moveTo(xx, yy);
-      }
-      var lg = x.createLinearGradient(0, 0, W, 0); lg.addColorStop(0, 'rgba(226,73,47,0)'); lg.addColorStop(.25, '#e2492f'); lg.addColorStop(.7, '#e9b949'); lg.addColorStop(1, 'rgba(233,185,73,0)');
-      x.strokeStyle = lg; x.lineWidth = 3.4 - k * .6; x.globalAlpha = .95 - k * .2; x.stroke(); x.globalAlpha = 1;
-    }
+    var og = x.createRadialGradient(cx - 30, cy - 38, base * .1, cx, cy, base * 1.15); og.addColorStop(0, '#ffc27a'); og.addColorStop(.45, '#e2492f'); og.addColorStop(1, '#4a0c05');
+    x.fillStyle = og; x.fill(); x.lineWidth = 2; x.strokeStyle = 'rgba(255,225,190,.3)'; x.stroke();
   }
   var wasLive = false, anT = 0;
   function liveNow() { return !!(st.rec && st.timerOn && !st.vid && view && view.tab === 'studio'); }
