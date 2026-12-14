@@ -1,4 +1,4 @@
-window.AGORA_BUILD='65eacacd45';
+window.AGORA_BUILD='c8471a7d3e';
 /* ============================================================
    Analyse de la voix (signal) et du texte (transcription)
    Tout se calcule dans la page. Aucun audio n'est envoyé nulle part.
@@ -6674,10 +6674,10 @@ function nextExFor(adv) {
 function vHome() {
   var r = recommend(), last = S.sessions[0];
   var doneN = D.lessons.filter(function (l) { return S.done[l.id]; }).length, total = D.lessons.length;
-  var h = '<div class="hero0"><div class="eyebrow">Bonjour</div><h1>Prêt à prendre la parole ?</h1><div class="hw" aria-hidden="true">' + new Array(33).join('<i></i>') + '</div></div><div class="brand"><span class="logo">'+LOGO+'</span><div><b>Agora</b><span>L’art oratoire · <i>by Stephen</i></span></div><button class="gear" data-act="settings" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div><div class="top"><div><h1>Bonjour' + whoName() + '</h1></div><div class="pill">' + streak() + ' j · ' + S.xp + ' pts</div></div>';
+  var h = '<div class="hg0"><div class="eyebrow">' + esc(new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })) + '</div><h1>Bonjour' + (lsGet('ab_pre') ? ', <i>' + esc(lsGet('ab_pre')) + '</i>' : '') + '</h1></div><div class="brand"><span class="logo">'+LOGO+'</span><div><b>Agora</b><span>L’art oratoire · <i>by Stephen</i></span></div><button class="gear" data-act="settings" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div><div class="top"><div><h1>Bonjour' + whoName() + '</h1></div><div class="pill">' + streak() + ' j · ' + S.xp + ' pts</div></div>';
   h += '<div class="stack">';
   h += homeBanners();
-  h += '<button class="card tap" data-act="reco" data-v="' + esc(JSON.stringify(r.go)) + '"><div class="eyebrow">Commence ici</div><h3>' + esc(r.t) + '</h3><p class="muted small" style="margin:6px 0 0">' + esc(r.d) + '</p></button>';
+  h += '<button class="card tap rec0" data-act="reco" data-v="' + esc(JSON.stringify(r.go)) + '"><div class="hw" aria-hidden="true">' + new Array(33).join('<i></i>') + '</div><div class="eyebrow">Commence ici</div><h3>' + esc(r.t) + '</h3><p class="muted small" style="margin:6px 0 0">' + esc(r.d) + '</p></button>';
   h += catsHtml();
   h += gestCardHtml();
   h += vRank();
@@ -6751,14 +6751,14 @@ function exListHtml() {
   if (!G.length) { var f = '<div class="exlist">'; all.forEach(function (x) { f += '<button class="excard" data-act="st-type" data-v="' + x.id + '"><span class="excn">' + esc(x.nom) + '</span><span class="excg">›</span></button>'; }); return f + '</div>'; }
   if (!cur) {
     var h = '<div class="exgcs">';
-    G.forEach(function (g) { var n = g.ids.filter(get).length; var nm = g.ids.map(get).filter(Boolean).map(function (x) { return x.nom; }).join(' · '); h += '<button class="exgc' + (g.id === 'charisme' ? ' exgc-top' : '') + '" data-act="st-group" data-v="' + g.id + '"><b>' + esc(g.nom) + '</b><span>' + esc(g.d) + '</span><small class="exgn">' + esc(nm) + '</small><em>' + (g.id === 'discours' ? 'Ouvrir la bibliothèque' : g.id === 'banque' ? 'Ouvrir' : n + ' exercice' + (n > 1 ? 's' : '')) + ' ›</em></button>'; });
+    G.forEach(function (g, gi) { var n = g.ids.filter(get).length; var nm = g.ids.map(get).filter(Boolean).map(function (x) { return x.nom; }).join(' · '); h += '<button class="exgc' + (g.id === 'charisme' ? ' exgc-top' : '') + '" data-act="st-group" data-v="' + g.id + '"><span class="exnum">' + (gi < 9 ? '0' : '') + (gi + 1) + '</span><b>' + esc(g.nom) + '</b><span>' + esc(g.d) + '</span><small class="exgn">' + esc(nm) + '</small><em>' + (g.id === 'discours' ? 'Ouvrir la bibliothèque' : g.id === 'banque' ? 'Ouvrir' : n + ' exercice' + (n > 1 ? 's' : '')) + ' ›</em></button>'; });
     return h + '</div>';
   }
   var o = '<button class="back" data-act="st-group" data-v="">‹ Toutes les catégories</button><div><h2 style="margin:6px 0 2px">' + esc(cur.nom) + '</h2><p class="muted small" style="margin:0 0 8px">' + esc(cur.d) + '</p></div><div class="exlist">';
-  cur.ids.forEach(function (id) {
+  cur.ids.forEach(function (id, xi) {
     var x = get(id); if (!x) return;
     var d = x.id === 'express' || x.id === 'lecture' ? '' : (x.id === 'discours' ? '3 min et +' : '1 min');
-    o += '<button class="excard" data-act="st-type" data-v="' + x.id + '"><span class="excn">' + esc(x.nom) + '</span>' + (d ? '<span class="excd">' + d + '</span>' : '') + '<span class="excg">›</span></button>';
+    o += '<button class="excard" data-act="st-type" data-v="' + x.id + '"><span class="exnum">' + (xi < 9 ? '0' : '') + (xi + 1) + '</span><span class="excn">' + esc(x.nom) + '</span>' + (d ? '<span class="excd">' + d + '</span>' : '') + '<span class="excg">›</span></button>';
   });
   return o + '</div>';
 }
@@ -7178,7 +7178,7 @@ function vOrators() {
   h += '<button class="card tap" data-act="type-open"><div class="eyebrow">Ton type d’orateur</div><h3>' + (A2 ? esc(A2.nom) : 'Découvrir mon type') + '</h3><p class="muted small" style="margin:6px 0 0">' + (A2 ? esc(A2.formule) + ' · refaire le test' : '8 questions. Modèle propre à l’appli, pas une typologie scientifique.') + '</p></button>';
   h += '<div class="hscroll">' + tags.map(function (t) { return '<button class="chip' + (oFilter === t ? ' on' : '') + '" data-act="o-filter" data-v="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div>';
   D.orators.filter(function (o) { return oFilter === 'Tous' || o.tags.indexOf(oFilter) >= 0; }).forEach(function (o) {
-    h += '<button class="card tap" data-act="orator" data-v="' + o.id + '"><div class="eyebrow">' + esc(o.epoque) + ' · ' + esc(o.lieu) + '</div><h3>' + esc(o.nom) + '</h3><p class="muted small" style="margin:4px 0 0">' + esc(o.discours.titre) + ' · ' + esc(D.archetypes[o.archetype].nom) + '</p></button>';
+    h += '<button class="card tap orc" data-act="orator" data-v="' + o.id + '"><span class="av" aria-hidden="true">' + esc(o.nom.split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join('')) + '</span><div class="orb"><div class="eyebrow">' + esc(o.epoque) + ' · ' + esc(o.lieu) + '</div><h3>' + esc(o.nom) + '</h3><p class="muted small" style="margin:4px 0 0">' + esc(o.discours.titre) + ' · ' + esc(D.archetypes[o.archetype].nom) + '</p></div></button>';
   });
   h += '<div class="small muted">Les « techniques » et l’archétype associé à chaque orateur sont une lecture pédagogique de l’appli.</div></div>';
   return h;

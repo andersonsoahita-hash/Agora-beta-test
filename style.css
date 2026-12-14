@@ -363,3 +363,27 @@ body.hastop #app{padding-top:calc(58px + env(safe-area-inset-top,0px))}
 .brand{display:none}
 .dayc,.card.dayc{text-align:center;background:linear-gradient(160deg,var(--surface),var(--surface2));border-color:color-mix(in srgb,var(--gold) 40%,var(--line))}
 body{padding-bottom:calc(var(--tab-h) + 96px + env(safe-area-inset-bottom,0px))}
+
+.hg0{margin:2px 2px 14px}.hg0 .eyebrow{text-transform:capitalize;letter-spacing:.12em}
+.hg0 h1{font-size:2rem;margin:2px 0 0;line-height:1.1}.hg0 h1 i{color:var(--gold);font-weight:600}
+.card.rec0{position:relative;overflow:hidden;padding:22px 20px;border-radius:22px;background:radial-gradient(120% 90% at 85% 0%,#f0694f,#c9371f 50%,#6f1608)!important;color:#fff3ea!important}
+.card.rec0 h3{font-size:1.9rem;line-height:1.05;margin:6px 0 8px;color:#fff8f0}
+.card.rec0 .hw{display:flex;align-items:flex-end;gap:4px;height:44px;margin:0 0 12px}
+.card.rec0 .hw i{width:4px;height:8px;border-radius:3px;background:#f0aa3c}
+@media (prefers-reduced-motion:no-preference){.card.rec0 .hw i{animation:hww 1.3s ease-in-out infinite}.card.rec0 .hw i:nth-child(2n){animation-delay:-.4s}.card.rec0 .hw i:nth-child(3n){animation-delay:-.8s}.card.rec0 .hw i:nth-child(5n){animation-delay:-1.1s}}
+:root[data-theme="light"] .card.rec0{background:linear-gradient(160deg,#fff,#fbe3dc)!important;color:var(--fg)!important}
+:root[data-theme="light"] .card.rec0 h3{color:var(--fg)}:root[data-theme="light"] .card.rec0 .hw i{background:var(--accent)}
+
+.exnum{font-family:var(--serif);font-size:2.4rem;font-weight:600;color:var(--gold);line-height:1;opacity:.95;display:block;margin-bottom:6px}
+.exgc{position:relative;text-align:left}
+.exgn{display:flex;flex-wrap:wrap;gap:6px;font-size:0}
+.exgc>small.exgn{display:block;margin-top:10px;font-size:.78rem;line-height:1.9}
+.exlist .excard .exnum{font-size:3.2rem}
+.exgc em{position:absolute;right:16px;bottom:14px;font-style:normal;color:var(--gold);font-size:1.4rem}
+.exgc .exnum,.exlist .excard .exnum{font-family:'Fraunces',Georgia,serif;font-size:2.6rem;font-weight:600;color:var(--gold);opacity:1;line-height:1;margin-bottom:8px}
+.exgc em{position:static;display:block;text-align:right;margin-top:8px;font-size:.95rem}
+
+.card.orc{display:flex;align-items:center;gap:14px;text-align:left}
+.card.orc .orb{min-width:0;flex:1}
+.av{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:1.15rem;color:#fff3ea;background:linear-gradient(150deg,#e0472a,#7a1a0c);border:2px solid var(--gold)}
+:root[data-theme="light"] .av{color:#fff}
