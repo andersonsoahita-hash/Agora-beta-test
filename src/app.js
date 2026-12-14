@@ -247,13 +247,15 @@ function exListHtml() {
     G.forEach(function (g, gi) { var n = g.ids.filter(get).length; var pills = g.ids.map(get).filter(Boolean).map(function (x) { return '<em>' + esc(x.nom) + '</em>'; }).join(''); if (g.id === 'discours') pills = '<em>Ouvrir la bibliothèque</em>'; else if (g.id === 'banque') pills = '<em>Ouvrir</em>'; h += '<button class="exgc pgp g' + (gi % 3) + (g.id === 'charisme' ? ' exgc-top top' : '') + '" data-act="st-group" data-v="' + g.id + '"><span class="exnum pgn">' + (gi < 9 ? '0' : '') + (gi + 1) + '</span><span class="pgb"><b>' + esc(g.nom) + '</b><span>' + esc(g.d) + '</span><span class="pgc">' + pills + '</span></span><i class="pga">›</i></button>'; });
     return h + '</div>';
   }
-  var o = '<button class="back" data-act="st-group" data-v="">‹ Toutes les catégories</button><div><h2 style="margin:6px 0 2px">' + esc(cur.nom) + '</h2><p class="muted small" style="margin:0 0 8px">' + esc(cur.d) + '</p></div><div class="exlist">';
+  var o = '<button class="back grpback" data-act="st-group" data-v="">‹ Toutes les catégories</button><div class="exlist">';
   cur.ids.forEach(function (id, xi) {
     var x = get(id); if (!x) return;
-    var d = x.id === 'express' || x.id === 'lecture' ? '' : (x.id === 'discours' ? '3 min et +' : '1 min');
-    o += '<button class="excard cfc h' + (xi % 4) + '" data-act="st-type" data-v="' + x.id + '"><span class="exnum cfn">' + (xi < 9 ? '0' : '') + (xi + 1) + '</span><b class="excn">' + esc(x.nom) + '</b>' + (d ? '<span class="excd cfd">' + d + '</span>' : '') + '<small class="excg">Commencer ›</small></button>';
+    var lv = null; try { lv = exLevel(x.id); } catch (e) {}
+    var d = lv ? (lv.next ? 'Encore ' + lv.left + ' séance' + (lv.left > 1 ? 's' : '') + ' pour « ' + TIER_NAMES[lv.lvl + 1] + ' »' : 'Niveau maximum') : (x.id === 'discours' ? '3 min et +' : '1 min');
+    var pill = lv ? '<span class="lvp l' + lv.lvl + '">' + esc(lv.name) + '</span> ' : '';
+    o += '<button class="excard cfc h' + (xi % 4) + '" data-act="st-type" data-v="' + x.id + '"><span class="exnum cfn">' + (xi < 9 ? '0' : '') + (xi + 1) + '</span><b class="excn">' + esc(x.nom) + '</b>' + (d ? '<span class="excd cfd">' + d + '</span>' : '') + '<small class="excg">' + pill + 'Commencer ›</small></button>';
   });
-  return o + '</div>';
+  return o + '</div><p class="cfhint">Fais défiler les cartes</p>';
 }
 function exTexts() { return (D.exerciseTexts && D.exerciseTexts[st.type]) || null; }
 function txStat(tx) {
@@ -320,7 +322,7 @@ function vStudio() {
   if (view.sub && view.sub.result) return vResult(view.sub.result);
   if (!st.screen) st.screen = 'list';
   if (st.screen === 'bank') return vBank();
-  if (st.screen === 'list') { var top0 = st.exGroup ? '<div class="top tcol"><button class="back" data-act="st-screen" data-v="ex" aria-label="Retour">‹ Retour</button><h1>Exercices</h1></div>' : '<div class="top" style="display:none"></div>';
+  if (st.screen === 'list') { var top0 = '<div class="top" style="display:none"></div>';
     var intro0 = st.exGroup ? '' : gestHero() + '<div class="card vcard0"><div class="eyebrow">Sans caméra, juste ta voix</div><h2>Ta voix, <i>mesurée.</i></h2><p class="muted">Une minute à voix haute : rythme, pauses, mots parasites.</p><button class="btn" data-act="st-screen" data-v="ex">Commencer · 1 min</button></div><div><div class="eyebrow">Exercices</div><p class="muted" style="margin:4px 0 0">Fais défiler les catégories vers le haut ou le bas, touche celle qui te parle.</p></div>';
     return top0 + '<div class="stack">' + exResume() + intro0 + exListHtml() + '</div>'; }
   if (!st.sujet) newSubject();
@@ -337,7 +339,7 @@ function vStudio() {
   var grp0 = (D.exerciseGroups || []).filter(function (g) { return g.ids.indexOf(st.type) >= 0; })[0];
   var ambB = '<button class="card tap ambbtn' + (AGAMB.on() ? ' on' : '') + '" data-act="amb-toggle" aria-pressed="' + (AGAMB.on() ? 'true' : 'false') + '"><span>' + (AGAMB.on() ? '🎵' : '🔇') + '</span><b>Ambiance sonore · ' + AGAMB.name(st.type) + '</b><span class="muted small">' + (AGAMB.on() ? 'Activée, coupée quand tu enregistres' : 'Pour te mettre dans l’état d’esprit') + '</span></button>';
   var wv0 = '<div class="hw sw0" aria-hidden="true">' + new Array(37).join('<i></i>') + '</div>';
-  var h = '<div class="top" style="display:none"></div><div class="stack ses0"><div class="dash0" aria-hidden="true"><i class="on"></i><i></i><i></i></div><div class="sesrow"><span class="eyebrow">' + esc(grp0 ? grp0.nom : 'Exercice') + '</span><button class="chg0" data-act="st-screen" data-v="list">Changer ›</button></div>' + wv0 + '<h1 class="sesh">' + esc(curEx ? curEx.nom : 'Choisir') + '</h1><p class="sesd">' + esc(t.aide || '') + '</p>';
+  var h = '<div class="top" style="display:none"></div><div class="stack ses0"><button class="back grpback" data-act="st-screen" data-v="list" aria-label="Retour">‹</button><div class="dash0" aria-hidden="true"><i class="on"></i><i></i><i></i></div><div class="sesrow"><span class="eyebrow">' + esc(grp0 ? grp0.nom : 'Exercice') + '</span><button class="chg0" data-act="st-screen" data-v="list">Changer ›</button></div>' + wv0 + '<h1 class="sesh">' + esc(curEx ? curEx.nom : 'Choisir') + '</h1><p class="sesd">' + esc(t.aide || '') + '</p>';
   if (st.type === 'lecture') return h + '<div class="card stack"><div class="eyebrow">Avec la caméra</div><p class="muted small" style="margin:0">Lis un discours prêt à l’emploi au prompteur en te filmant : gestes, posture, regard et voix sont analysés.</p><button class="btn" data-act="gest-lec">🎥 Lire un discours avec la caméra</button></div>' + AGDISC.pickerHTML() + '</div>';
   h += '<div class="card stack ses1"><div class="eyebrow">Choisis ton thème</div>';
   if (st.type !== 'express') h += '<div class="row">' + D.durations.map(function (d) { return '<button class="chip' + (d === st.dur ? ' on' : '') + '" data-act="st-dur" data-v="' + d + '">' + durLabel(d) + '</button>'; }).join('') + '</div>';

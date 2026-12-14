@@ -430,6 +430,7 @@ function fillSettings() {
 /* ---------- coque visuelle : barre du haut épinglée + bulle d'exercice en cours ---------- */
 function isDarkNow() { var t = themePref(); if (t === 'dark') return true; if (t === 'light') return false; try { return window.matchMedia('(prefers-color-scheme:dark)').matches; } catch (e) { return true; } }
 function shellTitle() {
+  if (view.tab === 'studio' && !view.sub && st.screen === 'list' && st.exGroup) { var g0 = (D.exerciseGroups || []).filter(function (g) { return g.id === st.exGroup; })[0]; if (g0) return g0.nom; }
   if (view.tab === 'settings') return 'Réglages';
   for (var i = 0; i < TABS.length; i++) if (TABS[i][0] === view.tab) return view.tab === 'home' ? 'Agora' : TABS[i][1];
   return 'Agora';
@@ -458,6 +459,7 @@ function shellBanner() {
   var app = document.getElementById('app'); if (!app) return;
   var o = app.querySelector('.pgh0'); if (o) o.remove();
   var b = BAN[view.tab]; if (!b || view.sub) return;
+  if (view.tab === 'studio' && st.screen === 'list' && st.exGroup) { var g1 = (D.exerciseGroups || []).filter(function (g) { return g.id === st.exGroup; })[0]; if (g1) b = ['Catégorie', g1.d + ' Touche un exercice pour le lancer.']; }
   var d = document.createElement('div'); d.className = 'pgh0'; d.innerHTML = '<div class="eyebrow">' + esc(b[0]) + '</div><p>' + esc(b[1]) + '</p>';
   app.insertBefore(d, app.firstChild); shellScroll();
 }
