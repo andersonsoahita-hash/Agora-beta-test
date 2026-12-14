@@ -290,3 +290,21 @@ body{padding-bottom:calc(var(--tab-h,60px) + 70px + env(safe-area-inset-bottom,0
 .card.banner:not(.tap) .row{flex-wrap:nowrap;gap:2px}
 .stat3>div:last-child b{font-size:1.05rem;white-space:normal;line-height:1.15}
 .brand + .top{display:none}
+
+/* Accueil v55 : raccourcis ronds, accordéons */
+.qk{display:flex;gap:6px;justify-content:space-between;padding:4px 0}
+#app .qk .cat.qkb{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;box-shadow:none;padding:4px 0}
+.qki{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,var(--surface),var(--surface2));border:1px solid rgba(233,180,76,.55);color:var(--gold,#e9b44c)}
+.qki svg{width:24px;height:24px}
+.qkl{font-size:.7rem;color:var(--fg);font-weight:600;text-align:center}
+.sec0{margin:10px 2px 0}
+details.acc{border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+details.acc>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;cursor:pointer}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary span{display:flex;flex-direction:column}
+details.acc>summary small{color:var(--muted);font-size:.75rem;margin-top:2px}
+details.acc>summary i{font-style:normal;color:var(--muted);transition:transform .2s}
+details.acc[open]>summary i{transform:rotate(180deg)}
+details.acc .accb{padding:0 10px 12px;display:flex;flex-direction:column;gap:10px}
+details.acc .accb>.card{border:0;box-shadow:none;background:none;padding:6px}
+.qkl{font-size:.64rem;letter-spacing:-.01em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qk{gap:2px}

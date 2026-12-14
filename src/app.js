@@ -133,11 +133,14 @@ var CATS = [
   ['prep', 'Préparer', 'Écrire et structurer un discours', '']
 ];
 function catsHtml() {
-  return '<div class="card stack"><div class="eyebrow">Que veux-tu travailler ?</div><div class="cats">' + CATS.map(function (c) {
+  var IC = { studio: 'studio', gest: 'orators', 'ex:argumenter': 'prep', course: 'course', prep: 'proofs' };
+  return '<div class="qk">' + CATS.map(function (c) {
     var act = c[0] === 'gest' ? 'gest-open' : c[0].indexOf('ex:') === 0 ? 'ex-go' : 'tab', v = c[0] === 'gest' ? '' : c[0].indexOf('ex:') === 0 ? c[0].slice(3) : c[0];
-    return '<button class="cat" data-act="' + act + '" data-v="' + v + '"><b>' + c[1] + '</b><span>' + c[2] + '</span></button>';
-  }).join('') + '</div></div>';
+    var t = TABS.filter(function (x) { return x[0] === IC[c[0]]; })[0], svg = t ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + t[2] + '</svg>' : '';
+    return '<button class="cat qkb" data-act="' + act + '" data-v="' + v + '" aria-label="' + esc(c[1]) + '"><span class="qki">' + svg + '</span><span class="qkl">' + c[1] + '</span></button>';
+  }).join('') + '</div>';
 }
+function acc(t, sub, body) { return '<details class="acc"><summary><span><b>' + t + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span><i>⌄</i></summary><div class="accb">' + body + '</div></details>'; }
 var EX_GROUPS = [['S’échauffer', ['mot', 'qr']], ['Structurer', ['argumenter', 'connecteurs', 'recit']], ['Convaincre', ['debat']], ['Aller plus loin', ['discours', 'lecture', 'express']]];
 function exItemBtn(x) { var on = x.id === st.type; return '<button class="exitem' + (on ? ' on' : '') + '" data-act="st-type" data-v="' + x.id + '"' + (on ? ' aria-pressed="true"' : '') + '><b>' + esc(x.nom) + (on ? ' <em>✓</em>' : '') + '</b></button>'; }
 function exGroupsHtml() {
@@ -168,16 +171,17 @@ function vHome() {
   h += '<button class="card tap rec0" data-act="reco" data-v="' + esc(JSON.stringify(r.go)) + '"><div class="hw" aria-hidden="true">' + new Array(33).join('<i></i>') + '</div><div class="eyebrow">Commence ici</div><h3>' + esc(r.t) + '</h3><p class="muted small" style="margin:6px 0 0">' + esc(r.d) + '</p><span class="cta0">▶ Commencer</span></button>';
   h += '<div class="stat3"><div><b>' + streak() + '</b><span>Série</span></div><div><b>' + S.xp + '</b><span>Points</span></div><div><b>' + esc(rankInfo().r.n) + '</b><span>Rang</span></div></div>';
   h += catsHtml();
-  h += gestCardHtml();
-  h += vRank();
-  h += '<div class="card"><div class="row" style="justify-content:space-between"><h3>Cours</h3><span class="muted small">' + doneN + ' / ' + total + '</span></div><div class="bar" style="margin-top:8px"><i style="width:' + Math.round(100 * doneN / total) + '%"></i></div></div>';
-  if (last) {
-    h += '<div class="card"><div class="eyebrow">Dernière séance · ' + esc(last.date) + '</div><h3>' + esc(last.sujet) + '</h3>' + pillarsHtml(last.pil) + '<div class="row" style="margin-top:10px"><button class="btn small ghost" data-act="open-session" data-v="' + esc(last.id) + '">Revoir</button></div></div>';
-  }
   h += homeDaily();
-  h += goalsHtml();
-  h += vBadges();
-  h += histCard();
+  h += '<div class="eyebrow sec0">Ta progression</div>';
+  h += acc('Rang', 'Ton niveau', vRank());
+  h += acc('Analyse gestuelle', 'Ta dernière caméra', gestCardHtml());
+  h += acc('Cours', doneN + ' / ' + total + ' leçons', '<div class="card"><div class="row" style="justify-content:space-between"><h3>Cours</h3><span class="muted small">' + doneN + ' / ' + total + '</span></div><div class="bar" style="margin-top:8px"><i style="width:' + Math.round(100 * doneN / total) + '%"></i></div></div>');
+  if (last) {
+    h += acc('Dernière séance', esc(last.date), '<div class="card"><div class="eyebrow">Dernière séance · ' + esc(last.date) + '</div><h3>' + esc(last.sujet) + '</h3>' + pillarsHtml(last.pil) + '<div class="row" style="margin-top:10px"><button class="btn small ghost" data-act="open-session" data-v="' + esc(last.id) + '">Revoir</button></div></div>');
+  }
+  h += acc('Objectifs', 'Ce que tu vises', goalsHtml());
+  h += acc('Récompenses', 'Tes badges', vBadges());
+  h += acc('Historique', 'Tes séances', histCard());
   h += whyHtml();
   h += '</div>';
   return h;
