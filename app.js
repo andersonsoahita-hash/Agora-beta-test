@@ -1,4 +1,4 @@
-window.AGORA_BUILD='6124ce879b';
+window.AGORA_BUILD='176937a594';
 /* ============================================================
    Analyse de la voix (signal) et du texte (transcription)
    Tout se calcule dans la page. Aucun audio n'est envoyé nulle part.
@@ -6242,17 +6242,10 @@ function shellBanner() {
   var d = document.createElement('div'); d.className = 'pgh0'; d.innerHTML = '<div class="eyebrow">' + esc(b[0]) + '</div><p>' + esc(b[1]) + '</p>';
   app.insertBefore(d, app.firstChild); shellScroll();
 }
-function shellScroll() { var d = document.querySelector('#app .pgh0'); if (d) d.classList.toggle('sm', window.scrollY > 40); }
+function shellScroll() { var d = document.querySelector('#app .pgh0'); if (d) d.classList.remove('sm'); }
 window.addEventListener('scroll', function () { try { shellScroll(); } catch (e) {} }, { passive: true });
 
 function shellFx() {
-  document.querySelectorAll('.exgcs').forEach(function (el) {
-    var vh = window.innerHeight, c0 = vh / 2 - 20;
-    [].forEach.call(el.children, function (k) {
-      var b = k.getBoundingClientRect(), d = Math.max(-2, Math.min(2, ((b.top + b.height / 2) - c0) / (b.height + 12))), a = Math.min(1, Math.abs(d));
-      k.style.transform = 'translateX(' + (a * 14).toFixed(1) + 'px) scale(' + (1 - a * .06).toFixed(3) + ')'; k.style.opacity = (1 - a * .5).toFixed(2); k.classList.toggle('cur', a < .5);
-    });
-  });
   document.querySelectorAll('.exlist').forEach(cfFx);
 }
 function cfFx(el) {
@@ -6260,7 +6253,7 @@ function cfFx(el) {
   var c0 = el.scrollLeft + el.clientWidth / 2;
   [].forEach.call(el.children, function (k) {
     var c = k.offsetLeft + k.offsetWidth / 2, d = Math.max(-2, Math.min(2, (c - c0) / k.offsetWidth)), a = Math.min(1, Math.abs(d));
-    k.style.transform = 'perspective(900px) translateZ(' + (-a * 70) + 'px) rotateY(' + (-d * 34).toFixed(1) + 'deg) scale(' + (1 - a * .1).toFixed(3) + ')'; k.style.opacity = (1 - a * .4).toFixed(2); k.style.zIndex = String(10 - Math.round(a * 5)); k.classList.toggle('cur', a < .5);
+    k.style.transform = 'scale(' + (1 - a * .06).toFixed(3) + ')'; k.style.opacity = (1 - a * .35).toFixed(2); k.classList.toggle('cur', a < .5);
   });
 }
 window.addEventListener('scroll', function () { try { requestAnimationFrame(shellFx); } catch (e) {} }, { passive: true });
@@ -6901,7 +6894,7 @@ function exListHtml() {
   cur.ids.forEach(function (id, xi) {
     var x = get(id); if (!x) return;
     var lv = null; try { lv = exLevel(x.id); } catch (e) {}
-    var d = lv ? (lv.next ? 'Encore ' + lv.left + ' séance' + (lv.left > 1 ? 's' : '') + ' pour « ' + TIER_NAMES[lv.lvl + 1] + ' »' : 'Niveau maximum') : (x.id === 'discours' ? '3 min et +' : '1 min');
+    var d = lv ? (lv.next ? 'Encore ' + lv.left + ' séance' + (lv.left > 1 ? 's' : '') + ' pour «\u00a0' + TIER_NAMES[lv.lvl + 1] + '\u00a0»' : 'Niveau maximum') : (x.id === 'discours' ? '3 min et +' : '1 min');
     var pill = lv ? '<span class="lvp l' + lv.lvl + '">' + esc(lv.name) + '</span> ' : '';
     o += '<button class="excard cfc h' + (xi % 4) + '" data-act="st-type" data-v="' + x.id + '"><span class="exnum cfn">' + (xi < 9 ? '0' : '') + (xi + 1) + '</span><b class="excn">' + esc(x.nom) + '</b>' + (d ? '<span class="excd cfd">' + d + '</span>' : '') + '<small class="excg">' + pill + 'Commencer ›</small></button>';
   });
@@ -6993,7 +6986,7 @@ function vStudio() {
   var grp0 = (D.exerciseGroups || []).filter(function (g) { return g.ids.indexOf(st.type) >= 0; })[0];
   var ambB = '<button class="card tap ambbtn' + (AGAMB.on() ? ' on' : '') + '" data-act="amb-toggle" aria-pressed="' + (AGAMB.on() ? 'true' : 'false') + '"><span>' + (AGAMB.on() ? '🎵' : '🔇') + '</span><b>Ambiance sonore · ' + AGAMB.name(st.type) + '</b><span class="muted small">' + (AGAMB.on() ? 'Activée, coupée quand tu enregistres' : 'Pour te mettre dans l’état d’esprit') + '</span></button>';
   var wv0 = '<div class="hw sw0" aria-hidden="true">' + new Array(37).join('<i></i>') + '</div>';
-  var h = '<div class="top" style="display:none"></div><div class="stack ses0"><div class="sesbar"><button class="back sesx" data-act="st-screen" data-v="list" aria-label="Fermer">✕</button><div class="dash0" aria-hidden="true"><i class="on"></i><i></i><i></i></div></div><div class="sesrow"><span class="eyebrow">' + esc(grp0 ? grp0.nom : 'Exercice') + '</span><button class="chg0" data-act="st-screen" data-v="list">Changer ›</button></div>' + wv0 + '<h1 class="sesh">' + esc(curEx ? curEx.nom : 'Choisir') + '</h1><p class="sesd">' + (function () { try { var lv = exLevel(st.type); return '<span class="lvp l' + lv.lvl + '">' + esc(lv.name) + '</span> ' + (lv.next ? 'Encore ' + lv.left + ' séance' + (lv.left > 1 ? 's' : '') + ' pour « ' + TIER_NAMES[lv.lvl + 1] + ' ». ' : ''); } catch (e) { return ''; } })() + esc(t.aide || '') + '</p>';
+  var h = '<div class="top" style="display:none"></div><div class="stack ses0"><div class="sesbar"><button class="back sesx" data-act="st-screen" data-v="list" aria-label="Fermer">✕</button><div class="dash0" aria-hidden="true"><i class="on"></i><i></i><i></i></div></div><div class="sesrow"><span class="eyebrow">' + esc(grp0 ? grp0.nom : 'Exercice') + '</span><button class="chg0" data-act="st-screen" data-v="list">Changer ›</button></div>' + wv0 + '<h1 class="sesh">' + esc(curEx ? curEx.nom : 'Choisir') + '</h1><p class="sesd">' + (function () { try { var lv = exLevel(st.type); return '<span class="lvp l' + lv.lvl + '">' + esc(lv.name) + '</span> ' + (lv.next ? 'Encore ' + lv.left + ' séance' + (lv.left > 1 ? 's' : '') + ' pour «\u00a0' + TIER_NAMES[lv.lvl + 1] + '\u00a0». ' : ''); } catch (e) { return ''; } })() + esc(t.aide || '') + '</p>';
   if (st.type === 'lecture') return h + '<div class="card stack"><div class="eyebrow">Avec la caméra</div><p class="muted small" style="margin:0">Lis un discours prêt à l’emploi au prompteur en te filmant : gestes, posture, regard et voix sont analysés.</p><button class="btn" data-act="gest-lec">🎥 Lire un discours avec la caméra</button></div>' + AGDISC.pickerHTML() + '</div>';
   h += '<div class="card stack ses1"><div class="eyebrow">Choisis ton thème</div>';
   if (st.type !== 'express') h += '<div class="row">' + D.durations.map(function (d) { return '<button class="chip' + (d === st.dur ? ' on' : '') + '" data-act="st-dur" data-v="' + d + '">' + durLabel(d) + '</button>'; }).join('') + '</div>';

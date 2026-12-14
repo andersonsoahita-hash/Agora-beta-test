@@ -666,3 +666,15 @@ mark.vag,.lg .vag{background:rgba(110,150,230,.28)}
 .dri small{font-size:12px;white-space:nowrap}
 .dri.cur,.dri.cur b{color:var(--fg)}
 .dri.cur small{color:var(--gold)}
+
+/* Studio : stable, sans animation parasite, moins d'informations */
+#app .pgh0,:root[data-theme="dark"] #app .pgh0{position:static!important;top:auto!important;transition:none!important}
+.pgh0.sm p{max-height:none!important;opacity:1!important;margin:4px 0 0!important}
+button.pgp{will-change:auto!important;transform:none!important;opacity:1!important}
+button.pgp.exgc{min-height:0;padding:20px 18px}
+button.pgp.exgc .pgc{display:none}
+button.pgp.exgc .pgb>span:not(.pgc){font-size:14.5px;line-height:1.45;opacity:.9}
+button.pgp.exgc .exnum.pgn{align-self:center}
+.exgcs{gap:12px}
+#app .exlist{min-height:0}
+#app .exlist .cfc{height:260px;min-height:0;max-height:none}
