@@ -655,3 +655,14 @@ mark.vag,.lg .vag{background:rgba(110,150,230,.28)}
 :root[data-theme="light"] .pgh0 p,:root[data-theme="light"] #app .pgh0 p{color:#3a1a14!important}
 :root[data-theme="light"] .pgh0 .eyebrow{color:#b5341e}
 :root[data-theme="light"] .pgh0{background:linear-gradient(165deg,#fff4ef,#fbe3da);border-color:rgba(181,52,30,.22);box-shadow:0 10px 26px rgba(120,40,20,.12)}
+
+/* Roue défilante v55 */
+.drumw{position:relative;margin:4px 0 2px}
+.drumw::before{content:"";position:absolute;left:0;right:0;top:50%;height:58px;transform:translateY(-50%);border-radius:18px;border:1.5px solid var(--gold);box-shadow:0 0 28px rgba(240,170,60,.25);pointer-events:none;z-index:2}
+.drum{height:174px;overflow-y:auto;scroll-snap-type:y mandatory;padding:58px 0;scrollbar-width:none;touch-action:pan-y;overscroll-behavior:contain;-webkit-mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent)}
+.drum::-webkit-scrollbar{display:none}
+.dri{height:58px;scroll-snap-align:center;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 18px;color:var(--muted)}
+.dri b{font:600 18px/1.15 var(--serif);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dri small{font-size:12px;white-space:nowrap}
+.dri.cur,.dri.cur b{color:var(--fg)}
+.dri.cur small{color:var(--gold)}

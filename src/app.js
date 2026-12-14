@@ -283,8 +283,8 @@ function exTextHtml() {
   if (mode !== 'read') return h;
   var s = txStat(tx), fits = txIdx(L), over = s.sec > st.dur * 1.05, under = s.sec < st.dur * 0.4;
   var verdict = tx.d ? (txFit(tx) ? 'Écrit pour ' + durLabel(tx.d) + ' : prêt à lire tel quel.' : 'Écrit pour ' + durLabel(tx.d) + '. Choisis cette durée ou passe au texte suivant.') : over ? 'Trop long pour ' + durLabel(st.dur) + ' : lis jusqu’au trait doré, ou choisis une durée plus longue.' : under ? 'Court pour ' + durLabel(st.dur) + ' : lis-le deux fois en changeant le ton, ou passe au texte suivant.' : 'Adapté à ' + durLabel(st.dur) + '.';
-  var nn = L.length, pv = L[(ti - 1 + nn) % nn], nx = L[(ti + 1) % nn];
-  h += '<div class="eyebrow" style="margin-top:6px">Choisis ton texte</div><div class="wheel"><button class="wr" data-act="st-text" data-v="-1"><span>' + esc(pv.t) + '</span><small>' + txStat(pv).words + ' mots</small></button><div class="wr cur"><span>' + esc(tx.t) + '</span><small>' + s.words + ' mots</small></div><button class="wr" data-act="st-text" data-v="1"><span>' + esc(nx.t) + '</span><small>' + txStat(nx).words + ' mots</small></button></div><p class="wfit">' + (over ? 'Trop long pour ' + durLabel(st.dur) + ' : lis jusqu’au trait doré.' : 'Tient dans ' + durLabel(st.dur) + ' (≈ ' + fmt(s.sec) + ').') + '</p>';
+  var nn = L.length, items = L.map(function (x, i) { return '<div class="dri" data-i="' + i + '"><b>' + esc(x.t) + '</b><small>' + txStat(x).words + ' mots</small></div>'; });
+  h += '<div class="eyebrow" style="margin-top:6px">Choisis ton texte</div><div class="drumw"><div class="drum" data-n="' + nn + '" data-start="' + ti + '">' + items.concat(items, items).join('') + '</div></div><p class="wfit">' + (over ? 'Trop long pour ' + durLabel(st.dur) + ' : lis jusqu’au trait doré.' : 'Tient dans ' + durLabel(st.dur) + ' (≈ ' + fmt(s.sec) + ').') + '</p>';
   h += '<details class="acc plus0"><summary><span><b>Lire le texte avant de parler</b><small>' + s.words + ' mots · ≈ ' + fmt(s.sec) + '</small></span><i class="chv"></i></summary><div class="accb">';
   h += '<div class="extx"><div class="eyebrow">Texte ' + (ti + 1) + ' / ' + L.length + (fits.length ? ' · ' + fits.length + ' adaptés à ' + durLabel(st.dur) : '') + '</div><h2>' + esc(tx.t) + '</h2>';
   h += '<div class="exmeta"><span>' + s.words + ' mots</span><span>≈ ' + fmt(s.sec) + ' à voix posée</span>' + (s.pauses ? '<span>' + s.pauses + ' silence' + (s.pauses > 1 ? 's' : '') + ' à tenir</span>' : '') + '</div>';
@@ -772,6 +772,7 @@ document.addEventListener('click', function (ev) {
     case 'st-type': setExType(v); render(); window.scrollTo(0, 0); break;
     case 'st-group': if (v === 'banque') { st.screen = 'bank'; render(); window.scrollTo(0, 0); break; } st.exGroup = v || null; render(); window.scrollTo(0, 0); break;
     case 'st-mode': st.mode = v; render(); break;
+    case 'st-textset': st.ti = +v; render(); break;
     case 'st-text': var _L = exTexts() || []; if (_L.length) { var _f = txIdx(_L); var _p = _f.length > 1 ? _f : _L.map(function (x, i) { return i; }); var _c = _p.indexOf((st.ti || 0) % _L.length); if (v === 'r') st.ti = _p[Math.floor(Math.random() * _p.length)]; else st.ti = _p[((_c < 0 ? 0 : _c) + (+v) + _p.length) % _p.length]; } render(); break;
     case 'bk-tab': st.bk = v; render(); break;
     case 'bk-fav': var _f = bkFavs(), _i = _f.indexOf(v); if (_i > -1) _f.splice(_i, 1); else _f.push(v); bkSet('ab_carnet_fav', _f); render(); break;

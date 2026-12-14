@@ -898,3 +898,16 @@ function recCount(go) {
   var iv = setInterval(function () { n--; if (n <= 0) { clearInterval(iv); el.remove(); cdBusy = false; go(); } else draw(); }, 1000);
   el.addEventListener('click', function (e) { if (e.target.closest('[data-cd=x]')) { clearInterval(iv); el.remove(); cdBusy = false; } });
 }
+
+/* Roue défilante en boucle (comme v55) */
+function drUpdate(el) { var c0 = el.scrollTop + el.clientHeight / 2; [].forEach.call(el.children, function (k) { var c = k.offsetTop + k.offsetHeight / 2, d = Math.max(-3, Math.min(3, (c - c0) / k.offsetHeight)), a = Math.min(1, Math.abs(d)); k.style.transform = 'perspective(500px) rotateX(' + (d * 30).toFixed(1) + 'deg) scale(' + (1 - a * .08).toFixed(3) + ')'; k.style.opacity = (1 - Math.min(.75, Math.abs(d) * .32)).toFixed(2); k.classList.toggle('cur', a < .5); }); }
+function drInit(el) { var n = +el.dataset.n; if (!n || el.children.length < n * 2) return; var k = el.children[n + (+el.dataset.start || 0)]; el.style.scrollSnapType = 'none'; el.scrollTop = k.offsetTop + k.offsetHeight / 2 - el.clientHeight / 2; requestAnimationFrame(function () { el.style.scrollSnapType = ''; drUpdate(el); }); }
+function drSettle(el) {
+  var n = +el.dataset.n; if (!n || el.children.length < n * 2) return;
+  var c0 = el.scrollTop + el.clientHeight / 2, a = el.children[n], b = el.children[2 * n], W = b.offsetTop - a.offsetTop;
+  if (c0 < a.offsetTop || c0 >= b.offsetTop) { el.scrollTop += c0 < a.offsetTop ? W : -W; c0 = el.scrollTop + el.clientHeight / 2; drUpdate(el); }
+  var bi = 0, bd = 1e9; [].forEach.call(el.children, function (k, i) { var d = Math.abs(k.offsetTop + k.offsetHeight / 2 - c0); if (d < bd) { bd = d; bi = i; } });
+  var idx = bi % n; if (idx !== (+el.dataset.start || 0)) { el.dataset.start = idx; var bt = document.createElement('button'); bt.setAttribute('data-act', 'st-textset'); bt.setAttribute('data-v', idx); bt.style.display = 'none'; document.body.appendChild(bt); bt.click(); bt.remove(); }
+}
+document.addEventListener('scroll', function (e) { var t = e.target; if (t && t.classList && t.classList.contains('drum')) { requestAnimationFrame(function () { drUpdate(t); }); clearTimeout(t._t); t._t = setTimeout(function () { drSettle(t); }, 140); } }, true);
+new MutationObserver(function () { [].forEach.call(document.querySelectorAll('.drum:not([data-ini])'), function (e) { e.setAttribute('data-ini', '1'); drInit(e); }); }).observe(document.documentElement, { childList: true, subtree: true });
