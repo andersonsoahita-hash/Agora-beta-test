@@ -485,7 +485,7 @@ function vwStart(s) {
   (function loop() {
     if (!st.rec) { try { ctx.close(); } catch (e) {} return; }
     an.getByteFrequencyData(buf); var sum = 0, n = 24; for (var i = 2; i < n; i++) sum += buf[i]; var lv = Math.min(1, sum / (n - 2) / 140);
-    hist.push(lv); if (hist.length > 40) hist.shift();
+    hist.push(lv); if (hist.length > 40) hist.shift(); window.__agLv = lv;
     var bars = document.querySelectorAll('#vw i'); for (var b = 0; b < bars.length; b++) { var v = hist[hist.length - bars.length + b] || 0; bars[b].style.height = (4 + Math.round(v * 56)) + 'px'; }
     var tb = document.querySelectorAll('#top0 .tw i'); document.querySelectorAll('#top0 .tw').forEach(function (e) { e.classList.add('live'); });
     for (var t = 0; t < tb.length; t++) { var w = hist[hist.length - tb.length + t] || 0; tb[t].style.height = (4 + Math.round(w * 18)) + 'px'; }
@@ -598,12 +598,27 @@ function tl(l, v, u, cls, extra) { return '<div class="tl2 ' + (cls || '') + '">
 function scale(v, lo, hi, a, b, c) { var p = Math.max(2, Math.min(98, (v - lo) / (hi - lo) * 100)); return '<div class="sc"><i style="left:' + p + '%"></i></div><div class="scl"><span>' + a + '</span><span>' + b + '</span><span>' + c + '</span></div>'; }
 function secH(id, t, em, small) { return '<div id="' + id + '" class="sec"><h3>' + t + ' <em>' + em + '</em></h3>' + (small ? '<small>' + small + '</small>' : '') + '</div>'; }
 function m(label, val, cls) { return '<div class="metric"><span>' + label + '</span><b class="' + (cls || '') + '">' + val + '</b></div>'; }
+function clairHtml(s) {
+  var a = s.sig, t = s.txt, it = [];
+  function add(ic, lab, word, tone, txt) { it.push('<div class="cl ' + tone + '"><span class="clic">' + ic + '</span><div><small>' + lab + '</small><b>' + word + '</b><p>' + txt + '</p></div></div>'); }
+  var wpm = t && t.wpm ? t.wpm : (a && a.rhythm ? Math.round(a.rhythm.syllPerSec * 60 / 1.6) : 0);
+  if (wpm) add('⏱', 'Rythme', wpm < 110 ? 'Un peu lent' : wpm > 165 ? 'Un peu rapide' : 'Bon rythme', wpm < 110 || wpm > 165 ? 'mid' : 'ok', wpm < 110 ? 'Tu parles à environ ' + wpm + ' mots par minute. Accélère légèrement pour garder l’attention.' : wpm > 165 ? 'Environ ' + wpm + ' mots par minute : on risque de te perdre. Ralentis aux idées importantes.' : 'Environ ' + wpm + ' mots par minute : facile à suivre.');
+  if (a && a.pitch) { var sd = a.pitch.sdSemitones; add('〰', 'Voix', sd < 2 ? 'Plutôt plate' : sd > 4 ? 'Très expressive' : 'Vivante', sd < 2 ? 'bad' : 'ok', sd < 2 ? 'Ta voix bouge peu. Monte et descends davantage pour marquer les idées.' : sd > 4 ? 'Ta voix varie beaucoup : c’est expressif, garde le contrôle.' : 'Ta voix monte et descend naturellement : c’est ce qui garde l’attention.'); }
+  if (a && a.pauses) { var bl = a.pauses.blank; add('⏸', 'Pauses', bl ? bl + ' blanc' + (bl > 1 ? 's' : '') : 'Bien placées', bl > 2 ? 'bad' : bl ? 'mid' : 'ok', bl ? 'Un blanc est un silence trop long. Remplace-le par une pause courte et une respiration.' : 'Tes silences sont courts et maîtrisés : ils laissent le temps de comprendre.'); }
+  if (t && t.fillers) { var f = t.fillers.total; add('✋', 'Mots parasites', f ? f + ' relevé' + (f > 1 ? 's' : '') : 'Aucun', t.fillers.per100 > 3 ? 'bad' : f ? 'mid' : 'ok', f ? 'Ce sont les « euh », « donc », « voilà ». Remplace-les par un silence.' : 'Ton discours est propre, sans remplissage.'); }
+  if (a && a.endings) { var fd = Math.round(a.endings.fadingShare * 100); add('↘', 'Fins de phrase', fd > 50 ? 'Elles retombent' : 'Bien tenues', fd > 50 ? 'mid' : 'ok', fd > 50 ? 'Ta voix s’éteint à la fin de ' + fd + ' % des phrases. Garde de l’énergie jusqu’au dernier mot.' : 'Tu gardes de l’énergie jusqu’au bout des phrases.'); }
+  if (!it.length) return '';
+  var good = it.filter(function (x) { return x.indexOf('cl ok') > -1; }).length;
+  var head = good === it.length ? 'Très bonne prise de parole' : good >= Math.ceil(it.length / 2) ? 'Une bonne base, quelques points à améliorer' : 'Des points clairs à travailler';
+  return '<div id="rs-clair" class="card clair"><div class="eyebrow">En clair</div><h3>' + head + '</h3><p class="cap">' + good + ' point' + (good > 1 ? 's' : '') + ' réussi' + (good > 1 ? 's' : '') + ' sur ' + it.length + '. Vert : bien. Doré : à surveiller. Rouge : à travailler.</p><div class="cls">' + it.join('') + '</div></div>';
+}
 function vResult(id) {
   var s = byId(S.sessions, id);
   if (!s) return '<p>Séance introuvable.</p><button class="btn" data-act="back">Retour</button>';
   var a = s.sig, t = s.txt, h = '<div class="top"><div><div class="eyebrow">' + esc(s.date) + ' · ' + esc(durLabel(s.dur)) + '</div><h1>Résultat</h1></div><button class="btn small ghost" data-act="back">Fermer</button></div><div class="stack">' + (window.AGREF_howBtn ? AGREF_howBtn(s.type) : '');
   h += '<div class="jump"><a href="#" data-jump="rs-prio">À travailler</a>' + (a ? '<a href="#" data-jump="rs-voix">Voix</a><a href="#" data-jump="rs-courbes">Courbes</a>' : '') + (t ? '<a href="#" data-jump="rs-mots">Mots</a><a href="#" data-jump="rs-tx">Transcription</a>' : '') + '<a href="#" data-jump="aiBox">Coach</a></div>';
   h += '<div class="card hero red res0"><div class="eyebrow">Ta prise de parole</div><div class="sj">' + esc(s.sujet) + '</div>' + pillarsHtml(s.pil) + pilEvHtml(s) + '</div>';
+  h += clairHtml(s);
   h += discResultHtml(s);
   if (s.gest) h += '<div class="card"><div class="eyebrow">Gestuelle</div><h3>' + s.gest.score + ' / 100</h3>' + (s.gest.prio && s.gest.prio.length ? '<p class="muted small" style="margin:0 0 8px">À corriger : ' + s.gest.prio.map(esc).join(' · ') + '</p>' : '') + '<button class="btn" data-act="gest-view" data-v="' + s.gest.id + '">Voir la vidéo et les moments à corriger</button></div>';
   h += exResultHtml(s);

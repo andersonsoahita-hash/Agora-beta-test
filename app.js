@@ -1,4 +1,4 @@
-window.AGORA_BUILD='2c011299ca';
+window.AGORA_BUILD='66dde5bb39';
 /* ============================================================
    Analyse de la voix (signal) et du texte (transcription)
    Tout se calcule dans la page. Aucun audio n'est envoyé nulle part.
@@ -6653,13 +6653,44 @@ document.addEventListener('click', function (e) {
     if (!live) { if (el) { el.remove(); document.body.classList.remove('recing'); } return; }
     if (!el) {
       el = document.createElement('div'); el.id = 'recov';
-      el.innerHTML = '<div class="rv-eb">' + esc(title()) + '</div><div class="rv-ring"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="62" fill="none" stroke="rgba(226,73,47,.25)" stroke-width="4"/><circle id="rvArc" cx="70" cy="70" r="62" fill="none" stroke="#e2492f" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="0" transform="rotate(-90 70 70)"/></svg><div class="rv-in"><b id="rvT">0:00</b><span>Enregistrement</span></div></div><div class="rv-wave" aria-hidden="true">' + new Array(41).join('<i></i>') + '</div><div class="rv-tx">' + lines().map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div><button class="rv-stop" data-act="rec-toggle" type="button">Stop</button>';
+      el.innerHTML = '<div class="rv-eb">' + esc(title()) + '</div><div class="rv-ring"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="62" fill="none" stroke="rgba(226,73,47,.25)" stroke-width="4"/><circle id="rvArc" cx="70" cy="70" r="62" fill="none" stroke="#e2492f" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="0" transform="rotate(-90 70 70)"/></svg><div class="rv-in"><b id="rvT">0:00</b><span>Enregistrement</span></div></div><div class="rv-sp" aria-hidden="true"><svg viewBox="0 0 260 96"><circle id="rvHalo" cx="70" cy="44" r="30" fill="#e2492f" opacity=".12"/><circle cx="70" cy="40" r="17" fill="#f7ede6" opacity=".92"/><path d="M34 96c2-24 16-34 36-34s34 10 36 34z" fill="#f7ede6" opacity=".92"/><path d="M86 46q4 2 8 0" stroke="#2a110c" stroke-width="2.4" fill="none" stroke-linecap="round"/><g fill="none" stroke="#e2492f" stroke-linecap="round" stroke-width="4"><path class="rvA" d="M108 34q10 12 0 24"/><path class="rvA" d="M124 26q16 18 0 40"/><path class="rvA" d="M142 18q22 26 0 56"/><path class="rvA" d="M162 10q28 34 0 72"/><path class="rvA" d="M184 4q34 42 0 88"/></g></svg></div><div class="rv-wave" aria-hidden="true">' + new Array(41).join('<i></i>') + '</div><div class="rv-tx">' + lines().map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div><button class="rv-stop" data-act="rec-toggle" type="button">Stop</button>';
       document.body.appendChild(el); document.body.classList.add('recing');
     }
     var left = Math.max(0, st.dur - st.recSec), t = document.getElementById('rvT'); if (t) t.textContent = fmt(Math.ceil(left));
     var a = document.getElementById('rvArc'); if (a) a.setAttribute('stroke-dashoffset', (C * Math.min(1, st.recSec / st.dur)).toFixed(1));
   }
-  setInterval(function () { try { paint(); } catch (e) {} }, 250);
+  var sm = 0, raf = 0;
+  function fx() {
+    var e = document.getElementById('recov'); if (!e) { raf = 0; return; }
+    sm = sm * .7 + (window.__agLv || 0) * .3;
+    var arcs = e.querySelectorAll('.rvA'), h = document.getElementById('rvHalo');
+    for (var i = 0; i < arcs.length; i++) { var o = Math.max(.1, Math.min(1, sm * 3.2 - i * .38)); arcs[i].style.opacity = o.toFixed(2); arcs[i].style.transform = 'translateX(' + (sm * 6 * i).toFixed(1) + 'px)'; }
+    if (h) { h.setAttribute('r', (30 + sm * 26).toFixed(1)); h.setAttribute('opacity', (.12 + sm * .5).toFixed(2)); }
+    raf = requestAnimationFrame(fx);
+  }
+  var wasLive = false, anT = 0;
+  function liveNow() { return !!(st.rec && st.timerOn && !st.vid && view && view.tab === 'studio'); }
+  function anShow() {
+    if (document.getElementById('anov') || !st.blob || st.rec) return;
+    var el = document.createElement('div'); el.id = 'anov';
+    el.innerHTML = '<div class="an-ic"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="none" stroke="#6fbf93" stroke-width="3"/><path d="M14 25l7 7 13-15" fill="none" stroke="#6fbf93" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2>Bien joué !</h2><p>Ton enregistrement est prêt' + (st.audioLen ? ' (' + fmt(st.audioLen) + ')' : '') + '. Lance l’analyse pour voir ta voix, tes mots et quoi travailler en premier.</p><button type="button" class="an-go" data-act="analyse" data-an="go">Analyser ma prise de parole</button><button type="button" class="an-sec" data-an="listen">Réécouter</button><button type="button" class="an-sec" data-an="later">Plus tard</button>';
+    document.body.appendChild(el);
+    el.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-an]'); if (!b) return; var k = b.getAttribute('data-an');
+      if (k === 'listen') { try { if (el._a) { el._a.pause(); el._a = null; b.textContent = 'Réécouter'; } else { el._a = new Audio(URL.createObjectURL(st.blob)); el._a.onended = function () { el._a = null; b.textContent = 'Réécouter'; }; el._a.play(); b.textContent = 'Arrêter'; } } catch (e) {} return; }
+      try { if (el._a) el._a.pause(); } catch (e) {} el.remove();
+    });
+  }
+  setInterval(function () {
+    try {
+      paint();
+      var l = liveNow(); if (l && !raf) raf = requestAnimationFrame(fx);
+      if (wasLive && !l) { anT = 12; }
+      wasLive = l;
+      if (anT > 0) { anT--; if (st.blob && !st.rec) { anT = 0; setTimeout(anShow, 250); } }
+      if (document.body.classList.contains('sess') === false && view && view.tab !== 'studio') { var o = document.getElementById('anov'); if (o) o.remove(); }
+    } catch (e) {}
+  }, 250);
 })();
 
 /* Compte à rebours « Prépare-toi » avant l'enregistrement (comme v55) */
@@ -7131,7 +7162,7 @@ function vwStart(s) {
   (function loop() {
     if (!st.rec) { try { ctx.close(); } catch (e) {} return; }
     an.getByteFrequencyData(buf); var sum = 0, n = 24; for (var i = 2; i < n; i++) sum += buf[i]; var lv = Math.min(1, sum / (n - 2) / 140);
-    hist.push(lv); if (hist.length > 40) hist.shift();
+    hist.push(lv); if (hist.length > 40) hist.shift(); window.__agLv = lv;
     var bars = document.querySelectorAll('#vw i'); for (var b = 0; b < bars.length; b++) { var v = hist[hist.length - bars.length + b] || 0; bars[b].style.height = (4 + Math.round(v * 56)) + 'px'; }
     var tb = document.querySelectorAll('#top0 .tw i'); document.querySelectorAll('#top0 .tw').forEach(function (e) { e.classList.add('live'); });
     for (var t = 0; t < tb.length; t++) { var w = hist[hist.length - tb.length + t] || 0; tb[t].style.height = (4 + Math.round(w * 18)) + 'px'; }
@@ -7244,12 +7275,27 @@ function tl(l, v, u, cls, extra) { return '<div class="tl2 ' + (cls || '') + '">
 function scale(v, lo, hi, a, b, c) { var p = Math.max(2, Math.min(98, (v - lo) / (hi - lo) * 100)); return '<div class="sc"><i style="left:' + p + '%"></i></div><div class="scl"><span>' + a + '</span><span>' + b + '</span><span>' + c + '</span></div>'; }
 function secH(id, t, em, small) { return '<div id="' + id + '" class="sec"><h3>' + t + ' <em>' + em + '</em></h3>' + (small ? '<small>' + small + '</small>' : '') + '</div>'; }
 function m(label, val, cls) { return '<div class="metric"><span>' + label + '</span><b class="' + (cls || '') + '">' + val + '</b></div>'; }
+function clairHtml(s) {
+  var a = s.sig, t = s.txt, it = [];
+  function add(ic, lab, word, tone, txt) { it.push('<div class="cl ' + tone + '"><span class="clic">' + ic + '</span><div><small>' + lab + '</small><b>' + word + '</b><p>' + txt + '</p></div></div>'); }
+  var wpm = t && t.wpm ? t.wpm : (a && a.rhythm ? Math.round(a.rhythm.syllPerSec * 60 / 1.6) : 0);
+  if (wpm) add('⏱', 'Rythme', wpm < 110 ? 'Un peu lent' : wpm > 165 ? 'Un peu rapide' : 'Bon rythme', wpm < 110 || wpm > 165 ? 'mid' : 'ok', wpm < 110 ? 'Tu parles à environ ' + wpm + ' mots par minute. Accélère légèrement pour garder l’attention.' : wpm > 165 ? 'Environ ' + wpm + ' mots par minute : on risque de te perdre. Ralentis aux idées importantes.' : 'Environ ' + wpm + ' mots par minute : facile à suivre.');
+  if (a && a.pitch) { var sd = a.pitch.sdSemitones; add('〰', 'Voix', sd < 2 ? 'Plutôt plate' : sd > 4 ? 'Très expressive' : 'Vivante', sd < 2 ? 'bad' : 'ok', sd < 2 ? 'Ta voix bouge peu. Monte et descends davantage pour marquer les idées.' : sd > 4 ? 'Ta voix varie beaucoup : c’est expressif, garde le contrôle.' : 'Ta voix monte et descend naturellement : c’est ce qui garde l’attention.'); }
+  if (a && a.pauses) { var bl = a.pauses.blank; add('⏸', 'Pauses', bl ? bl + ' blanc' + (bl > 1 ? 's' : '') : 'Bien placées', bl > 2 ? 'bad' : bl ? 'mid' : 'ok', bl ? 'Un blanc est un silence trop long. Remplace-le par une pause courte et une respiration.' : 'Tes silences sont courts et maîtrisés : ils laissent le temps de comprendre.'); }
+  if (t && t.fillers) { var f = t.fillers.total; add('✋', 'Mots parasites', f ? f + ' relevé' + (f > 1 ? 's' : '') : 'Aucun', t.fillers.per100 > 3 ? 'bad' : f ? 'mid' : 'ok', f ? 'Ce sont les « euh », « donc », « voilà ». Remplace-les par un silence.' : 'Ton discours est propre, sans remplissage.'); }
+  if (a && a.endings) { var fd = Math.round(a.endings.fadingShare * 100); add('↘', 'Fins de phrase', fd > 50 ? 'Elles retombent' : 'Bien tenues', fd > 50 ? 'mid' : 'ok', fd > 50 ? 'Ta voix s’éteint à la fin de ' + fd + ' % des phrases. Garde de l’énergie jusqu’au dernier mot.' : 'Tu gardes de l’énergie jusqu’au bout des phrases.'); }
+  if (!it.length) return '';
+  var good = it.filter(function (x) { return x.indexOf('cl ok') > -1; }).length;
+  var head = good === it.length ? 'Très bonne prise de parole' : good >= Math.ceil(it.length / 2) ? 'Une bonne base, quelques points à améliorer' : 'Des points clairs à travailler';
+  return '<div id="rs-clair" class="card clair"><div class="eyebrow">En clair</div><h3>' + head + '</h3><p class="cap">' + good + ' point' + (good > 1 ? 's' : '') + ' réussi' + (good > 1 ? 's' : '') + ' sur ' + it.length + '. Vert : bien. Doré : à surveiller. Rouge : à travailler.</p><div class="cls">' + it.join('') + '</div></div>';
+}
 function vResult(id) {
   var s = byId(S.sessions, id);
   if (!s) return '<p>Séance introuvable.</p><button class="btn" data-act="back">Retour</button>';
   var a = s.sig, t = s.txt, h = '<div class="top"><div><div class="eyebrow">' + esc(s.date) + ' · ' + esc(durLabel(s.dur)) + '</div><h1>Résultat</h1></div><button class="btn small ghost" data-act="back">Fermer</button></div><div class="stack">' + (window.AGREF_howBtn ? AGREF_howBtn(s.type) : '');
   h += '<div class="jump"><a href="#" data-jump="rs-prio">À travailler</a>' + (a ? '<a href="#" data-jump="rs-voix">Voix</a><a href="#" data-jump="rs-courbes">Courbes</a>' : '') + (t ? '<a href="#" data-jump="rs-mots">Mots</a><a href="#" data-jump="rs-tx">Transcription</a>' : '') + '<a href="#" data-jump="aiBox">Coach</a></div>';
   h += '<div class="card hero red res0"><div class="eyebrow">Ta prise de parole</div><div class="sj">' + esc(s.sujet) + '</div>' + pillarsHtml(s.pil) + pilEvHtml(s) + '</div>';
+  h += clairHtml(s);
   h += discResultHtml(s);
   if (s.gest) h += '<div class="card"><div class="eyebrow">Gestuelle</div><h3>' + s.gest.score + ' / 100</h3>' + (s.gest.prio && s.gest.prio.length ? '<p class="muted small" style="margin:0 0 8px">À corriger : ' + s.gest.prio.map(esc).join(' · ') + '</p>' : '') + '<button class="btn" data-act="gest-view" data-v="' + s.gest.id + '">Voir la vidéo et les moments à corriger</button></div>';
   h += exResultHtml(s);

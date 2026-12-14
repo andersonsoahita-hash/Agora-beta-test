@@ -881,13 +881,44 @@ document.addEventListener('click', function (e) {
     if (!live) { if (el) { el.remove(); document.body.classList.remove('recing'); } return; }
     if (!el) {
       el = document.createElement('div'); el.id = 'recov';
-      el.innerHTML = '<div class="rv-eb">' + esc(title()) + '</div><div class="rv-ring"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="62" fill="none" stroke="rgba(226,73,47,.25)" stroke-width="4"/><circle id="rvArc" cx="70" cy="70" r="62" fill="none" stroke="#e2492f" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="0" transform="rotate(-90 70 70)"/></svg><div class="rv-in"><b id="rvT">0:00</b><span>Enregistrement</span></div></div><div class="rv-wave" aria-hidden="true">' + new Array(41).join('<i></i>') + '</div><div class="rv-tx">' + lines().map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div><button class="rv-stop" data-act="rec-toggle" type="button">Stop</button>';
+      el.innerHTML = '<div class="rv-eb">' + esc(title()) + '</div><div class="rv-ring"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="62" fill="none" stroke="rgba(226,73,47,.25)" stroke-width="4"/><circle id="rvArc" cx="70" cy="70" r="62" fill="none" stroke="#e2492f" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="0" transform="rotate(-90 70 70)"/></svg><div class="rv-in"><b id="rvT">0:00</b><span>Enregistrement</span></div></div><div class="rv-sp" aria-hidden="true"><svg viewBox="0 0 260 96"><circle id="rvHalo" cx="70" cy="44" r="30" fill="#e2492f" opacity=".12"/><circle cx="70" cy="40" r="17" fill="#f7ede6" opacity=".92"/><path d="M34 96c2-24 16-34 36-34s34 10 36 34z" fill="#f7ede6" opacity=".92"/><path d="M86 46q4 2 8 0" stroke="#2a110c" stroke-width="2.4" fill="none" stroke-linecap="round"/><g fill="none" stroke="#e2492f" stroke-linecap="round" stroke-width="4"><path class="rvA" d="M108 34q10 12 0 24"/><path class="rvA" d="M124 26q16 18 0 40"/><path class="rvA" d="M142 18q22 26 0 56"/><path class="rvA" d="M162 10q28 34 0 72"/><path class="rvA" d="M184 4q34 42 0 88"/></g></svg></div><div class="rv-wave" aria-hidden="true">' + new Array(41).join('<i></i>') + '</div><div class="rv-tx">' + lines().map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div><button class="rv-stop" data-act="rec-toggle" type="button">Stop</button>';
       document.body.appendChild(el); document.body.classList.add('recing');
     }
     var left = Math.max(0, st.dur - st.recSec), t = document.getElementById('rvT'); if (t) t.textContent = fmt(Math.ceil(left));
     var a = document.getElementById('rvArc'); if (a) a.setAttribute('stroke-dashoffset', (C * Math.min(1, st.recSec / st.dur)).toFixed(1));
   }
-  setInterval(function () { try { paint(); } catch (e) {} }, 250);
+  var sm = 0, raf = 0;
+  function fx() {
+    var e = document.getElementById('recov'); if (!e) { raf = 0; return; }
+    sm = sm * .7 + (window.__agLv || 0) * .3;
+    var arcs = e.querySelectorAll('.rvA'), h = document.getElementById('rvHalo');
+    for (var i = 0; i < arcs.length; i++) { var o = Math.max(.1, Math.min(1, sm * 3.2 - i * .38)); arcs[i].style.opacity = o.toFixed(2); arcs[i].style.transform = 'translateX(' + (sm * 6 * i).toFixed(1) + 'px)'; }
+    if (h) { h.setAttribute('r', (30 + sm * 26).toFixed(1)); h.setAttribute('opacity', (.12 + sm * .5).toFixed(2)); }
+    raf = requestAnimationFrame(fx);
+  }
+  var wasLive = false, anT = 0;
+  function liveNow() { return !!(st.rec && st.timerOn && !st.vid && view && view.tab === 'studio'); }
+  function anShow() {
+    if (document.getElementById('anov') || !st.blob || st.rec) return;
+    var el = document.createElement('div'); el.id = 'anov';
+    el.innerHTML = '<div class="an-ic"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="none" stroke="#6fbf93" stroke-width="3"/><path d="M14 25l7 7 13-15" fill="none" stroke="#6fbf93" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2>Bien joué !</h2><p>Ton enregistrement est prêt' + (st.audioLen ? ' (' + fmt(st.audioLen) + ')' : '') + '. Lance l’analyse pour voir ta voix, tes mots et quoi travailler en premier.</p><button type="button" class="an-go" data-act="analyse" data-an="go">Analyser ma prise de parole</button><button type="button" class="an-sec" data-an="listen">Réécouter</button><button type="button" class="an-sec" data-an="later">Plus tard</button>';
+    document.body.appendChild(el);
+    el.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-an]'); if (!b) return; var k = b.getAttribute('data-an');
+      if (k === 'listen') { try { if (el._a) { el._a.pause(); el._a = null; b.textContent = 'Réécouter'; } else { el._a = new Audio(URL.createObjectURL(st.blob)); el._a.onended = function () { el._a = null; b.textContent = 'Réécouter'; }; el._a.play(); b.textContent = 'Arrêter'; } } catch (e) {} return; }
+      try { if (el._a) el._a.pause(); } catch (e) {} el.remove();
+    });
+  }
+  setInterval(function () {
+    try {
+      paint();
+      var l = liveNow(); if (l && !raf) raf = requestAnimationFrame(fx);
+      if (wasLive && !l) { anT = 12; }
+      wasLive = l;
+      if (anT > 0) { anT--; if (st.blob && !st.rec) { anT = 0; setTimeout(anShow, 250); } }
+      if (document.body.classList.contains('sess') === false && view && view.tab !== 'studio') { var o = document.getElementById('anov'); if (o) o.remove(); }
+    } catch (e) {}
+  }, 250);
 })();
 
 /* Compte à rebours « Prépare-toi » avant l'enregistrement (comme v55) */

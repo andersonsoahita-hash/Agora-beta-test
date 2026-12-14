@@ -704,3 +704,33 @@ button.pgp.exgc .exnum.pgn{align-self:center}
 #app .exlist .cfc b{font-size:36px}
 #app .exlist .cfc .cfd{font-size:15px}
 #app .dc-r span{align-self:flex-start;text-align:left}
+
+/* Illustration : une personne qui parle, ondes réelles du micro */
+#recov .rv-sp{width:100%;max-width:300px;margin:14px auto 0;flex:none}
+#recov .rv-sp svg{width:100%;height:auto;display:block;overflow:visible}
+#recov .rvA{opacity:.1;transition:none}
+/* Juste après avoir parlé : bouton Analyser bien visible */
+#anov{position:fixed;inset:0;z-index:310;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px 22px calc(28px + env(safe-area-inset-bottom,0px));text-align:center;background:radial-gradient(120% 90% at 50% 0%,#5a1409,#0d0605 70%);color:#f7ede6;animation:cin .3s ease-out both}
+#anov .an-ic svg{width:84px;height:84px}
+#anov h2{font:600 34px/1.1 var(--serif);margin:0}
+#anov p{margin:0;max-width:22em;font-size:16px;line-height:1.5;color:#ffe3d0}
+#anov .an-go{width:100%;max-width:420px;min-height:64px;margin-top:10px;border:0;border-radius:20px;background:#e2492f;color:#fff;font:800 17px var(--sans);letter-spacing:.04em;box-shadow:0 6px 0 #8a1f10;cursor:pointer}
+#anov .an-go:active{transform:translateY(3px);box-shadow:0 3px 0 #8a1f10}
+#anov .an-sec{width:100%;max-width:420px;min-height:50px;border-radius:16px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#f7ede6;font:700 15px var(--sans);cursor:pointer}
+/* Résultat : « En clair » */
+.card.clair h3{font:600 26px/1.15 var(--serif);margin:4px 0 6px}
+.clair .cls{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.clair .cl{display:flex;gap:14px;align-items:flex-start;padding:14px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.03);border-left:5px solid #6fbf93}
+.clair .cl.mid{border-left-color:#e9b949}.clair .cl.bad{border-left-color:#e2492f}
+.clair .clic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:rgba(111,191,147,.16);color:#6fbf93}
+.clair .cl.mid .clic{background:rgba(233,185,73,.16);color:#e9b949}.clair .cl.bad .clic{background:rgba(226,73,47,.16);color:#e2492f}
+.clair .cl small{display:block;font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.clair .cl b{display:block;font:600 21px/1.2 var(--serif);margin:2px 0 4px;color:var(--fg)}
+.clair .cl p{margin:0;font-size:14.5px;line-height:1.45;color:var(--muted)}
+/* Affiches des exercices : grandes, pleine largeur, empilées */
+#app .exlist{display:flex;flex-direction:column;gap:14px;overflow:visible;scroll-snap-type:none;padding:6px 0 20px;margin:0;min-height:0}
+#app .exlist .cfc{flex:none;width:100%;height:auto;min-height:230px;max-height:none;margin:0;padding:24px;transform:none!important;opacity:1!important;scroll-snap-align:none}
+#app .exlist .cfc b{font-size:38px}
+#app .exlist .cfc .cfd{font-size:17px}
+#app .exlist .cfc small{font-size:16px;margin-top:auto;padding-top:18px}
+#app .exlist .cfc.cur{box-shadow:none!important}
