@@ -937,3 +937,12 @@ button.pgp.exgc .exnum.pgn{align-self:center}
 #recov .rv-stop i{width:26px;height:26px;border-radius:7px;background:#fff}
 #recov .rv-lb{font-size:11.5px;color:var(--muted);margin-top:12px;letter-spacing:.06em}
 #codeov input,#app input[type=password]{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;color:var(--fg);height:48px;padding:0 14px;width:100%}
+/* Alignement v55 : barres d'en-tête, pastilles Préparer, notes, espacements */
+#top0 .tw{width:96px;height:30px;gap:3px;overflow:visible;align-items:flex-end;padding-bottom:3px}
+#top0 .tw i{width:4px;opacity:1;background:linear-gradient(180deg,#f0aa3c,#e8482c);animation:none;height:10px}
+#top0 .tw i:nth-child(1){height:6px}#top0 .tw i:nth-child(2){height:14px}#top0 .tw i:nth-child(3){height:22px}#top0 .tw i:nth-child(4){height:18px}#top0 .tw i:nth-child(5){height:9px}#top0 .tw i:nth-child(6){height:7px}#top0 .tw i:nth-child(7){height:12px}#top0 .tw i:nth-child(8){height:26px}#top0 .tw i:nth-child(9){height:17px}#top0 .tw i:nth-child(10){height:8px}#top0 .tw i:nth-child(11){height:20px}#top0 .tw i:nth-child(12){height:14px}#top0 .tw i:nth-child(13){height:9px}#top0 .tw i:nth-child(14){height:6px}
+@media (prefers-reduced-motion:no-preference){#top0 .tw i{animation:tbw 1.4s ease-in-out infinite}#top0 .tw i:nth-child(2n){animation-delay:-.4s}#top0 .tw i:nth-child(3n){animation-delay:-.8s}}
+#app .stack>.card+.card,#app .stack>.note+.card,#app .stack>.card+.note{margin-top:2px}
+#app .row .chip,#app .chips .chip{min-height:44px;padding:0 20px;font-size:16px;font-weight:700}
+#app p.demo,#app .foot,#app p.foot{font-size:12.5px;line-height:1.5;color:var(--muted);text-align:center;padding:0 10px}
+#top0 .tw i{opacity:.8;width:3px}
