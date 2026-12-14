@@ -1,5 +1,5 @@
 /* Agora — service worker (généré par build.js, ne pas éditer à la main) */
-const CACHE = 'abeta-b57d9605ca';
+const CACHE = 'abeta-fb37a30243';
 const FILES = [
  "./",
  "index.html",
@@ -11,8 +11,16 @@ const FILES = [
  "fonts/dm-sans-latin-400-normal.woff2",
  "fonts/dm-sans-latin-500-normal.woff2",
  "fonts/dm-sans-latin-700-normal.woff2",
+ "fonts/fraunces-latin-500-italic.woff2",
  "fonts/fraunces-latin-500-normal.woff2",
+ "fonts/fraunces-latin-600-italic.woff2",
  "fonts/fraunces-latin-600-normal.woff2",
+ "fonts/fraunces-latin-700-normal.woff2",
+ "fonts/hanken-grotesk-latin-400-normal.woff2",
+ "fonts/hanken-grotesk-latin-500-normal.woff2",
+ "fonts/hanken-grotesk-latin-600-normal.woff2",
+ "fonts/hanken-grotesk-latin-700-normal.woff2",
+ "fonts/hanken-grotesk-latin-800-normal.woff2",
  "icons/icon-192.png",
  "icons/icon-512.png",
  "icons/icon-maskable-512.png",

@@ -1,4 +1,4 @@
-window.AGORA_BUILD='b57d9605ca';
+window.AGORA_BUILD='fb37a30243';
 /* ============================================================
    Analyse de la voix (signal) et du texte (transcription)
    Tout se calcule dans la page. Aucun audio n'est envoyé nulle part.
