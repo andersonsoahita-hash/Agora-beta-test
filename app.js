@@ -1,4 +1,4 @@
-window.AGORA_BUILD='509b3f451f';
+window.AGORA_BUILD='c900e743f0';
 /* ============================================================
    Analyse de la voix (signal) et du texte (transcription)
    Tout se calcule dans la page. Aucun audio n'est envoyé nulle part.
@@ -6855,9 +6855,9 @@ function vStudio() {
   if (view.sub && view.sub.result) return vResult(view.sub.result);
   if (!st.screen) st.screen = 'list';
   if (st.screen === 'bank') return vBank();
-  if (st.screen === 'list') var top0 = st.exGroup ? '<div class="top tcol"><button class="back" data-act="st-screen" data-v="ex" aria-label="Retour">‹ Retour</button><h1>Exercices</h1></div>' : '<div class="top" style="display:none"></div>';
+  if (st.screen === 'list') { var top0 = st.exGroup ? '<div class="top tcol"><button class="back" data-act="st-screen" data-v="ex" aria-label="Retour">‹ Retour</button><h1>Exercices</h1></div>' : '<div class="top" style="display:none"></div>';
     var intro0 = st.exGroup ? '' : gestHero() + '<div class="card vcard0"><div class="eyebrow">Sans caméra, juste ta voix</div><h2>Ta voix, <i>mesurée.</i></h2><p class="muted">Une minute à voix haute : rythme, pauses, mots parasites.</p><button class="btn" data-act="st-screen" data-v="ex">Commencer · 1 min</button></div><div><div class="eyebrow">Exercices</div><p class="muted" style="margin:4px 0 0">Fais défiler les catégories vers le haut ou le bas, touche celle qui te parle.</p></div>';
-    return top0 + '<div class="stack">' + exResume() + intro0 + exListHtml() + '</div>';
+    return top0 + '<div class="stack">' + exResume() + intro0 + exListHtml() + '</div>'; }
   if (!st.sujet) newSubject();
   var t = byId(D.exerciseTypes, st.type);
   var curEx = byId(exOrdered(), st.type);
@@ -6869,20 +6869,20 @@ function vStudio() {
     if (!st.vid) o += '<div class="card stack"><div class="eyebrow">Transcription (pour analyser les mots)</div><textarea id="trIn" placeholder="' + (SR_API && CAN_MIC && S.set && S.set.sr ? 'Elle se remplit pendant l’enregistrement. Tu peux la corriger.' : 'Écris ou colle ici le texte de ce que tu as dit. Sans texte, seule la voix est analysée.') + '">' + esc(st.transcript) + '</textarea></div>';
     return o + '</div>';
   }
-  var h = '<div class="top"><h1>Studio</h1></div><div class="stack">' + gestHero() + '<button class="card tap exsel" data-act="st-screen" data-v="list"><span class="eyebrow">Exercice</span><b>' + esc(curEx ? curEx.nom : 'Choisir') + '</b><span class="excg">Changer ›</span></button><button class="card tap ambbtn' + (AGAMB.on() ? ' on' : '') + '" data-act="amb-toggle" aria-pressed="' + (AGAMB.on() ? 'true' : 'false') + '"><span>' + (AGAMB.on() ? '🎵' : '🔇') + '</span><b>Ambiance sonore · ' + AGAMB.name(st.type) + '</b><span class="muted small">' + (AGAMB.on() ? 'Activée, coupée quand tu enregistres' : 'Pour te mettre dans l’état d’esprit') + '</span></button>';
+  var grp0 = (D.exerciseGroups || []).filter(function (g) { return g.ids.indexOf(st.type) >= 0; })[0];
+  var ambB = '<button class="card tap ambbtn' + (AGAMB.on() ? ' on' : '') + '" data-act="amb-toggle" aria-pressed="' + (AGAMB.on() ? 'true' : 'false') + '"><span>' + (AGAMB.on() ? '🎵' : '🔇') + '</span><b>Ambiance sonore · ' + AGAMB.name(st.type) + '</b><span class="muted small">' + (AGAMB.on() ? 'Activée, coupée quand tu enregistres' : 'Pour te mettre dans l’état d’esprit') + '</span></button>';
+  var wv0 = '<div class="hw sw0" aria-hidden="true">' + new Array(37).join('<i></i>') + '</div>';
+  var h = '<div class="top" style="display:none"></div><div class="stack ses0"><div class="dash0" aria-hidden="true"><i class="on"></i><i></i><i></i></div><div class="sesrow"><span class="eyebrow">' + esc(grp0 ? grp0.nom : 'Exercice') + '</span><button class="chg0" data-act="st-screen" data-v="list">Changer ›</button></div>' + wv0 + '<h1 class="sesh">' + esc(curEx ? curEx.nom : 'Choisir') + '</h1><p class="sesd">' + esc(t.aide || '') + '</p>';
   if (st.type === 'lecture') return h + '<div class="card stack"><div class="eyebrow">Avec la caméra</div><p class="muted small" style="margin:0">Lis un discours prêt à l’emploi au prompteur en te filmant : gestes, posture, regard et voix sont analysés.</p><button class="btn" data-act="gest-lec">🎥 Lire un discours avec la caméra</button></div>' + AGDISC.pickerHTML() + '</div>';
-  h += '<div class="card stack"><div class="eyebrow">Prépare-toi</div>';
+  h += '<div class="card stack ses1"><div class="eyebrow">Choisis ton thème</div>';
   if (st.type !== 'express') h += '<div class="row">' + D.durations.map(function (d) { return '<button class="chip' + (d === st.dur ? ' on' : '') + '" data-act="st-dur" data-v="' + d + '">' + durLabel(d) + '</button>'; }).join('') + '</div>';
   if (st.type !== 'express' && exTexts()) h += exTextHtml();
   if (st.type !== 'express' && !(exTexts() && (st.mode || 'read') === 'read')) h += '<div><div class="eyebrow">' + (st.type === 'mot' ? 'Ton mot' : 'Sujet') + '</div><h2>' + esc(st.sujet) + '</h2>' + (st.type === 'debat' && st.stance ? '<p style="margin:6px 0 0">Tu défends : <span class="pill stance ' + (st.stance === 'POUR' ? 'pour' : 'contre') + '">' + st.stance + '</span></p>' : '') + '<div class="row" style="margin-top:6px"><button class="btn small ghost" data-act="st-new">' + (st.type === 'mot' ? 'Tirer au sort un autre mot' : st.type === 'debat' ? 'Autre sujet et autre camp' : 'Autre sujet') + '</button></div></div>';
-  h += '<div class="callout"><b>' + esc(t.modele) + '</b> — ' + esc(t.aide) + '</div>';
-  if (t.exemple) h += '<details class="callout"><summary><b>Voir un modèle</b></summary><p style="margin:8px 0 0;white-space:pre-line">' + esc(t.exemple) + '</p></details>';
   h += '</div>';
   if (st.type === 'express') { h += exPhaseHtml(); if (ex.phase !== 'speak') return h + '</div>'; }
   h += '<div class="card stack" id="recCard">' + recHtml() + '</div>';
+  h += '<details class="acc plus0"><summary><span><b>Plus d’options</b></span><i>⌄</i></summary><div class="accb">' + ambB + '<div class="callout"><b>' + esc(t.modele) + '</b> — ' + esc(t.aide) + '</div>' + (t.exemple ? '<details class="callout"><summary><b>Voir un modèle</b></summary><p style="margin:8px 0 0;white-space:pre-line">' + esc(t.exemple) + '</p></details>' : '') + '<button class="card tap optrow" data-act="st-screen" data-v="opts"><b>Options</b><span class="muted small">Objectif, aide, transcription</span><span class="excg">›</span></button></div></details>';
   if (!st.vid) h += '<button class="btn" id="goAnalyse" data-act="analyse"' + ((st.blob || st.transcript.trim()) ? '' : ' disabled') + '>Analyser</button><div id="stStatus" class="muted small">' + esc(st.status) + '</div>';
-  h += '<button class="card tap optrow" data-act="st-screen" data-v="opts"><b>Options</b><span class="muted small">Objectif, aide, transcription</span><span class="excg">›</span></button>';
-  h += '</div>';
   h += '</div>';
   return h;
 }

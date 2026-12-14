@@ -345,3 +345,20 @@ button.pgp.exgc b{font-size:23px}
 button.pgp.exgc .pgb{gap:5px}
 button.pgp.exgc .pgc{margin-top:6px}
 button.pgp.exgc .pga{position:static;margin:0;align-self:center;font-size:28px}
+
+/* Écran exercice façon v55 */
+.dash0{display:flex;gap:8px;margin:2px 0 4px}
+.dash0 i{flex:1;height:4px;border-radius:9px;background:rgba(255,255,255,.14)}
+.dash0 i.on{background:#e8482c}
+.sesrow{display:flex;justify-content:space-between;align-items:center}
+.sesrow .eyebrow{color:var(--gold,#e9b44c);margin:0}
+.chg0{background:none;border:0;color:var(--gold,#e9b44c);font-weight:800;font-size:.95rem;cursor:pointer;padding:6px 0}
+.sw0{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:56px;margin:2px 0 0;transform:scaleY(.82);transform-origin:bottom;position:static;opacity:1}
+.sw0 i{width:4px;border-radius:3px;background:linear-gradient(180deg,#f0aa3c,#e8482c)}
+.sesh{font-family:Fraunces,Georgia,serif;font-size:2.4rem;line-height:1.05;margin:0}
+.sesd{margin:0;color:var(--muted);font-size:1rem;line-height:1.45}
+.ses1{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.ses1>.eyebrow{color:var(--gold,#e9b44c)}
+details.plus0>summary b{font-size:1rem}
+#recCard{background:none;border:0;box-shadow:none;padding:0}
+.sw0 i:nth-child(1){height:22px}.sw0 i:nth-child(2){height:38px}.sw0 i:nth-child(3){height:56px}.sw0 i:nth-child(4){height:30px}.sw0 i:nth-child(5){height:64px}.sw0 i:nth-child(6){height:44px}.sw0 i:nth-child(7){height:28px}.sw0 i:nth-child(8){height:50px}.sw0 i:nth-child(9){height:66px}.sw0 i:nth-child(10){height:34px}.sw0 i:nth-child(11){height:24px}.sw0 i:nth-child(12){height:58px}.sw0 i:nth-child(13){height:42px}.sw0 i:nth-child(14){height:30px}.sw0 i:nth-child(15){height:62px}.sw0 i:nth-child(16){height:48px}.sw0 i:nth-child(17){height:26px}.sw0 i:nth-child(18){height:54px}.sw0 i:nth-child(19){height:68px}.sw0 i:nth-child(20){height:36px}.sw0 i:nth-child(21){height:28px}.sw0 i:nth-child(22){height:46px}.sw0 i:nth-child(23){height:60px}.sw0 i:nth-child(24){height:32px}.sw0 i:nth-child(25){height:22px}.sw0 i:nth-child(26){height:52px}.sw0 i:nth-child(27){height:64px}.sw0 i:nth-child(28){height:40px}.sw0 i:nth-child(29){height:30px}.sw0 i:nth-child(30){height:56px}.sw0 i:nth-child(31){height:44px}.sw0 i:nth-child(32){height:26px}.sw0 i:nth-child(33){height:60px}.sw0 i:nth-child(34){height:38px}.sw0 i:nth-child(35){height:24px}.sw0 i:nth-child(36){height:50px}
