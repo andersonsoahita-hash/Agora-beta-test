@@ -1,4 +1,4 @@
-window.AGORA_BUILD='3c76b52a1f';
+window.AGORA_BUILD='1c60b91db5';
 /* ============================================================
    Analyse de la voix (signal) et du texte (transcription)
    Tout se calcule dans la page. Aucun audio n'est envoyé nulle part.
@@ -7577,7 +7577,7 @@ document.addEventListener('click', function (ev) {
   var act = el.getAttribute('data-act'), v = el.getAttribute('data-v');
   if (exAct(act, v, el) || objAct(act, v, el) || pwaAct(act, v, el, ev) || prepAct(act, v, el) || eristAct(act, v)) return;
   switch (act) {
-    case 'tab': if (v === 'studio' && !st.rec && typeof ex !== 'undefined' && ex.phase !== 'setup' && !view.sub) { st.type = 'express'; st.screen = 'ex'; if (ex.phase === 'speak') exEnterSpeak(); go('studio'); break; }
+    case 'tab':
     case 'tab_': if (v === 'studio' && !st.rec) { st.screen = 'list'; if (window.AGDISC && AGDISC.reset) AGDISC.reset(); } go(v); break;
     case 'vid-set': st.vid = v === '1'; try { localStorage.setItem('ab_vid', st.vid ? '1' : '0'); } catch (e) {} render(); break;
     case 'gest-exo': AGAMB.stop(); gestLaunch({ exo: gestExoOpts() }); break;
