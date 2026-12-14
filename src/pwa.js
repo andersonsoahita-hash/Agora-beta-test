@@ -857,3 +857,25 @@ document.addEventListener('click', function (e) {
   e.preventDefault(); var el = document.getElementById(a.getAttribute('data-jump'));
   if (el) { var y = el.getBoundingClientRect().top + window.scrollY - 76; window.scrollTo({ top: y, behavior: 'smooth' }); }
 });
+
+/* ---------- Écran d'enregistrement (comme v55) : anneau, texte à lire, STOP ---------- */
+(function () {
+  var C = 2 * Math.PI * 62;
+  function lines() {
+    try { var L = exTexts(); if (L && (st.mode || 'read') === 'read') { var tx = L[(st.ti || 0) % L.length]; if (tx && tx.x) return tx.x; } } catch (e) {}
+    return st.sujet ? [st.sujet] : [];
+  }
+  function title() { try { var t = byId(D.exerciseTypes, st.type); return (t && (t.nom || t.name)) || 'Enregistrement'; } catch (e) { return 'Enregistrement'; } }
+  function paint() {
+    var live = !!(st.rec && st.timerOn && !st.vid && view && view.tab === 'studio'), el = document.getElementById('recov');
+    if (!live) { if (el) { el.remove(); document.body.classList.remove('recing'); } return; }
+    if (!el) {
+      el = document.createElement('div'); el.id = 'recov';
+      el.innerHTML = '<div class="rv-eb">' + esc(title()) + '</div><div class="rv-ring"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="62" fill="none" stroke="rgba(226,73,47,.25)" stroke-width="4"/><circle id="rvArc" cx="70" cy="70" r="62" fill="none" stroke="#e2492f" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="0" transform="rotate(-90 70 70)"/></svg><div class="rv-in"><b id="rvT">0:00</b><span>Enregistrement</span></div></div><div class="rv-wave" aria-hidden="true">' + new Array(41).join('<i></i>') + '</div><div class="rv-tx">' + lines().map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div><button class="rv-stop" data-act="rec-toggle" type="button">Stop</button>';
+      document.body.appendChild(el); document.body.classList.add('recing');
+    }
+    var left = Math.max(0, st.dur - st.recSec), t = document.getElementById('rvT'); if (t) t.textContent = fmt(Math.ceil(left));
+    var a = document.getElementById('rvArc'); if (a) a.setAttribute('stroke-dashoffset', (C * Math.min(1, st.recSec / st.dur)).toFixed(1));
+  }
+  setInterval(function () { try { paint(); } catch (e) {} }, 250);
+})();
