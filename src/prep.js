@@ -152,9 +152,9 @@ function vPrep() {
   h += '<div style="margin-top:14px"><button class="btn" data-act="prep-go"' + (prepUI.busy ? ' disabled' : '') + '>' + (prepUI.busy ? (prepUI.prog || 'Claude prépare…') : (prepUI.mode === 'debat' ? 'Préparer mon débat' : 'Écrire le discours')) + '</button></div>';
   if (prepUI.err) h += '<p class="tag-warn small" style="margin:10px 0 0">' + esc(prepUI.err) + '</p>';
   h += '</div>';
-  h += '<div class="callout info small">' + (cap.sample
+  h += '<p class="demo">' + (cap.sample
     ? 'Claude rédige la structure et les arguments des deux camps. <b>Il ne peut pas vérifier de chiffres en direct</b> : il n’en invente aucun et indique où chercher. Les chiffres vérifiés, c’est toi qui les saisis avec leur source, ou tu demandes un dossier chiffré dans la conversation avec Claude (bouton fourni dans chaque débat).'
-    : 'Dans cette version, l’appli te donne une <b>trame</b> (structure et angles à remplir), sans texte généré. Aucun chiffre n’est inventé : tu saisis les tiens avec leur source.') + '</div>';
+    : 'Dans cette version, l’appli te donne une trame (structure et angles à remplir). Aucun chiffre n’est inventé : tu ajoutes tes propres sources.') + '</p>';
   if (S.prep.length) {
     h += '<h2>Mes préparations</h2>';
     S.prep.forEach(function (it) {

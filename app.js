@@ -1,4 +1,4 @@
-window.AGORA_BUILD='1d82aa8864';
+window.AGORA_BUILD='f0e4104ede';
 /* ============================================================
    Analyse de la voix (signal) et du texte (transcription)
    Tout se calcule dans la page. Aucun audio n'est envoyé nulle part.
@@ -6225,9 +6225,9 @@ function pwaShell() {
 var BAN = {
   studio: ['Ton atelier', 'Ici tu t’entraînes : parle à voix haute, filme-toi ou choisis un exercice. Chaque séance dure 1 à 3 minutes.'],
   course: ['Apprendre', '12 modules, du souffle à la persuasion. Lis une leçon, puis mets-la en pratique tout de suite.'],
-  orators: ['Orateurs', 'Les grands orateurs décortiqués : ce qu’ils font, et ce que tu peux leur emprunter.'],
-  prep: ['Préparer', 'Écris et structure ton discours avant de le dire.'],
-  proofs: ['Preuves', 'Tes faits, chiffres et citations vérifiés, avec leur source, prêts à servir.'],
+  orators: ['S’inspirer', 'Des discours qui ont marqué l’histoire, à lire au prompteur pour sentir comment ils sont construits.'],
+  prep: ['Avant de parler', 'Donne ton thème : l’appli te propose une trame claire avec les angles à remplir.'],
+  proofs: ['Tes sources', 'Garde ici tes faits, chiffres et citations, avec leur source et leur date de vérification.'],
   settings: ['Réglages', 'Tes données, ton apparence et l’application.']
 };
 function shellBanner() {
@@ -6620,6 +6620,13 @@ function warmAct(a) {
   }
 }
 
+/* Résultat : liens rapides vers les sections */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('[data-jump]'); if (!a) return;
+  e.preventDefault(); var el = document.getElementById(a.getAttribute('data-jump'));
+  if (el) { var y = el.getBoundingClientRect().top + window.scrollY - 76; window.scrollTo({ top: y, behavior: 'smooth' }); }
+});
+
 
 /* ---------- navigation ---------- */
 var TABS = [
@@ -6797,15 +6804,15 @@ function goalsHtml() {
 }
 function pilEvHtml(s) {
   var ev = A.evidenceLines(s.txt), p = s.pil || {}, h = '';
-  if (ev) h += '<div class="small" style="margin-top:8px"><div><b style="color:var(--logos)">Logos</b> · ' + esc(ev.logos) + '</div><div><b style="color:var(--ethos)">Ethos</b> · ' + esc(ev.ethos) + '</div><div><b style="color:var(--pathos)">Pathos</b> · ' + esc(ev.pathos) + '</div></div>';
-  h += '<p class="muted small" style="margin:10px 0 0">Ces indices comptent ce que tu as réellement dit, d’après le texte transcrit : raisonnement (connecteurs, exemples, chiffres), crédibilité (ton expérience, tes sources), émotion (mots d’émotion, récit, questions). « Non observé » veut dire que rien n’a été trouvé : il n’y a pas de note par défaut. Une transcription incomplète donne un résultat incomplet. Ils ne mesurent pas l’effet sur un public.</p>';
+  if (ev) h += '<div class="ev"><div><b style="color:#7fb0ff">Logos</b> <span>· ' + esc(ev.logos) + '</span></div><div><b style="color:var(--gold)">Ethos</b> <span>· ' + esc(ev.ethos) + '</span></div><div><b style="color:#ff8f85">Pathos</b> <span>· ' + esc(ev.pathos) + '</span></div></div>';
+  h += '<p class="note2">Ces indices comptent ce que tu as réellement dit, d’après le texte transcrit : raisonnement (connecteurs, exemples, chiffres), crédibilité (ton expérience, tes sources), émotion (mots d’émotion, récit, questions). « Non observé » veut dire que rien n’a été trouvé : il n’y a pas de note par défaut. Une transcription incomplète donne un résultat incomplet. Ils ne mesurent pas l’effet sur un public.</p>';
   if ((p.partial || []).length) h += '<p class="small tag-warn">Pas de jugement : ' + esc(p.partial.join(', ')) + '.</p>';
   return h;
 }
 function pillarsHtml(p) {
   if (!p) return '';
-  function c(l, v, col) { return '<div class="pil"><b style="color:' + col + '">' + (v == null ? '<span class="small">Non observé</span>' : v) + '</b><span class="small muted">' + l + '</span></div>'; }
-  return '<div class="pillars" style="margin-top:8px">' + c('Logos', p.logos, 'var(--logos)') + c('Ethos', p.ethos, 'var(--ethos)') + c('Pathos', p.pathos, 'var(--pathos)') + '</div>';
+  function c(cl, l, v) { return '<div class="' + cl + '"><b>' + (v == null ? '<span class="nobs">—</span>' : v) + '</b><span>' + l + '</span></div>'; }
+  return '<div class="pil3">' + c('l', 'Logos', p.logos) + c('e', 'Ethos', p.ethos) + c('p', 'Pathos', p.pathos) + '</div>';
 }
 
 /* ---------- STUDIO ---------- */
@@ -7135,43 +7142,60 @@ function chart(vals, kind) {
     if (vals[i] == null || (kind === 'env' && vals[i] === 0)) { pts.push(null); continue; }
     pts.push([i / (n - 1) * W, H - (vals[i] - min) / (max - min || 1) * H]);
   }
-  var started = false;
-  pts.forEach(function (p) { if (!p) { started = false; return; } d += (started ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); started = true; });
-  var zero = kind === 'pitch' ? '<line x1="0" x2="' + W + '" y1="' + (H - (0 - min) / (max - min) * H) + '" y2="' + (H - (0 - min) / (max - min) * H) + '" stroke="var(--line)" stroke-dasharray="3 3"/>' : '';
-  return '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img">' + zero + '<path d="' + d + '" fill="none" stroke="' + (kind === 'pitch' ? 'var(--accent)' : 'var(--logos)') + '" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
+  var runs = [], cur = null;
+  pts.forEach(function (p) { if (!p) { cur = null; return; } if (!cur) { cur = []; runs.push(cur); } cur.push(p); });
+  var base = kind === 'pitch' ? H - (0 - min) / (max - min) * H : H, col = kind === 'pitch' ? '#e2492f' : '#6aa4ff', gid = 'g' + kind, line = '', area = '';
+  runs.forEach(function (r) {
+    var dd = 'M' + r.map(function (q) { return q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join('L');
+    line += dd; area += dd + 'L' + r[r.length - 1][0].toFixed(1) + ' ' + base.toFixed(1) + 'L' + r[0][0].toFixed(1) + ' ' + base.toFixed(1) + 'Z';
+  });
+  var zero = kind === 'pitch' ? '<line x1="0" x2="' + W + '" y1="' + base + '" y2="' + base + '" stroke="currentColor" stroke-opacity=".3" stroke-dasharray="3 4"/>' : '';
+  return '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img"><defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + col + '" stop-opacity=".45"/><stop offset="1" stop-color="' + col + '" stop-opacity="0"/></linearGradient></defs>' + zero + '<path d="' + area + '" fill="url(#' + gid + ')"/><path d="' + line + '" fill="none" stroke="' + col + '" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';
 }
+function chartBox(vals, kind, sec) { var c = chart(vals, kind); return c ? '<div class="chartbox">' + c + '<div class="ct"><span>0:00</span><span>' + fmt(sec / 2) + '</span><span>' + fmt(sec) + '</span></div></div>' : ''; }
+function tl(l, v, u, cls, extra) { return '<div class="tl2 ' + (cls || '') + '"><label>' + l + '</label><b' + (u == null ? '' : '') + '>' + v + (u ? '<small>' + u + '</small>' : '') + '</b>' + (extra || '') + '</div>'; }
+function scale(v, lo, hi, a, b, c) { var p = Math.max(2, Math.min(98, (v - lo) / (hi - lo) * 100)); return '<div class="sc"><i style="left:' + p + '%"></i></div><div class="scl"><span>' + a + '</span><span>' + b + '</span><span>' + c + '</span></div>'; }
+function secH(id, t, em, small) { return '<div id="' + id + '" class="sec"><h3>' + t + ' <em>' + em + '</em></h3>' + (small ? '<small>' + small + '</small>' : '') + '</div>'; }
 function m(label, val, cls) { return '<div class="metric"><span>' + label + '</span><b class="' + (cls || '') + '">' + val + '</b></div>'; }
 function vResult(id) {
   var s = byId(S.sessions, id);
   if (!s) return '<p>Séance introuvable.</p><button class="btn" data-act="back">Retour</button>';
   var a = s.sig, t = s.txt, h = '<div class="top"><div><div class="eyebrow">' + esc(s.date) + ' · ' + esc(durLabel(s.dur)) + '</div><h1>Résultat</h1></div><button class="btn small ghost" data-act="back">Fermer</button></div><div class="stack">' + (window.AGREF_howBtn ? AGREF_howBtn(s.type) : '');
-  h += '<div class="card res0"><h3>' + esc(s.sujet) + '</h3>' + pillarsHtml(s.pil) + pilEvHtml(s) + '</div>';
+  h += '<div class="jump"><a href="#" data-jump="rs-prio">À travailler</a>' + (a ? '<a href="#" data-jump="rs-voix">Voix</a><a href="#" data-jump="rs-courbes">Courbes</a>' : '') + (t ? '<a href="#" data-jump="rs-mots">Mots</a><a href="#" data-jump="rs-tx">Transcription</a>' : '') + '<a href="#" data-jump="aiBox">Coach</a></div>';
+  h += '<div class="card hero red res0"><div class="eyebrow">Ta prise de parole</div><div class="sj">' + esc(s.sujet) + '</div>' + pillarsHtml(s.pil) + pilEvHtml(s) + '</div>';
   h += discResultHtml(s);
   if (s.gest) h += '<div class="card"><div class="eyebrow">Gestuelle</div><h3>' + s.gest.score + ' / 100</h3>' + (s.gest.prio && s.gest.prio.length ? '<p class="muted small" style="margin:0 0 8px">À corriger : ' + s.gest.prio.map(esc).join(' · ') + '</p>' : '') + '<button class="btn" data-act="gest-view" data-v="' + s.gest.id + '">Voir la vidéo et les moments à corriger</button></div>';
   h += exResultHtml(s);
   h += objResultHtml(s);
-  h += '<div class="card"><h3>À travailler en premier</h3>' + adviceList(a, t).slice(0, 3).map(function (x, i) { return '<div class="metric prio0"><span class="exnum sm">' + (i + 1) + '</span><span><b>' + esc(x[0]) + '</b><br><span class="muted small">' + esc(x[1]) + '</span></span></div>'; }).join('') + (function () { var n = nextExFor(adviceList(a, t)); return '<div class="callout" style="margin-top:10px"><b>Exercice conseillé : ' + esc(n[1]) + '</b><br>' + esc(n[2]) + '</div><button class="btn" style="margin-top:8px" data-act="ex-go" data-v="' + n[0] + '">Faire cet exercice</button>'; })() + '</div>';
+  h += '<div id="rs-prio" class="card hi"><div class="eyebrow">À travailler en premier</div><div class="prio">' + adviceList(a, t).slice(0, 3).map(function (x, i) { return '<div class="it"><div class="n">' + (i + 1) + '</div><div><b>' + esc(x[0]) + '</b><p>' + esc(x[1]) + '</p></div></div>'; }).join('') + '</div>' + (function () { var n = nextExFor(adviceList(a, t)); return '<div class="recx"><b>Exercice conseillé : ' + esc(n[1]) + '</b><p>' + esc(n[2]) + '</p><button class="btn" data-act="ex-go" data-v="' + n[0] + '">Faire cet exercice</button></div>'; })() + '</div>';
   if (a) {
-    h += '<div class="card"><h3>Voix</h3>';
-    h += m('Durée (parole)', fmt(a.spanSec) + ' · ' + a.speechSec + ' s de voix');
-    if (a.pitch) h += m('Hauteur médiane', a.pitch.medianHz + ' Hz') + m('Variation de hauteur', a.pitch.sdSemitones + ' demi-tons', a.pitch.sdSemitones < 2 ? 'tag-warn' : 'tag-ok') + m('Étendue (p10–p90)', a.pitch.rangeSemitones + ' demi-tons');
-    h += m('Variation de volume', a.volume.sdDb + ' dB');
-    h += m('Débit syllabique', a.rhythm.syllPerSec + ' syll/s');
-    h += m('Pauses', a.pauses.count + ' (courtes ' + a.pauses.short + ' · longues ' + a.pauses.long + ' · blancs ' + a.pauses.blank + ')', a.pauses.blank ? 'tag-warn' : '') + m('Plus longue pause', a.pauses.longest + ' s');
-    h += m('Fins montantes', Math.round(a.endings.risingShare * 100) + ' %') + m('Fins qui s’éteignent', Math.round(a.endings.fadingShare * 100) + ' %');
-    h += '<p class="muted small" style="margin:8px 0 0">Repères de l’appli (pas des normes scientifiques) : variation de hauteur &lt; 2 plat, 2–4 vivant, &gt; 4 très marqué.</p></div>';
-    h += '<div class="card"><h3>Courbe de hauteur</h3><p class="muted small">Écart à ta hauteur médiane, en demi-tons, sur toute la durée.</p>' + chart(a.series.pitch, 'pitch') + '<h3 style="margin-top:12px">Énergie de la voix</h3>' + chart(a.series.env, 'env') + '</div>';
+    var T = [];
+    T.push(tl('Durée (parole)', fmt(a.spanSec), '', '', '<div class="cap">' + a.speechSec + ' s de voix</div>'));
+    if (a.pitch) {
+      T.push(tl('Hauteur médiane', a.pitch.medianHz, 'Hz'));
+      T.push(tl('Variation de hauteur', a.pitch.sdSemitones, 'demi-tons', a.pitch.sdSemitones < 2 ? 'warn wide' : 'ok wide', scale(a.pitch.sdSemitones, 0, 6, 'plat &lt; 2', 'vivant 2–4', 'très marqué &gt; 4')));
+      T.push(tl('Étendue (p10–p90)', a.pitch.rangeSemitones, 'demi-tons'));
+    }
+    T.push(tl('Variation de volume', a.volume.sdDb, 'dB'));
+    T.push(tl('Débit syllabique', a.rhythm.syllPerSec, 'syll/s'));
+    T.push(tl('Plus longue pause', a.pauses.longest, 's'));
+    var pc = a.pauses, pt = Math.max(1, pc.short + pc.long + pc.blank);
+    T.push(tl('Pauses', pc.count, '', pc.blank ? 'warn wide' : 'wide', '<div class="stkb"><i style="flex:' + pc.short + ';background:#6fbf93"></i><i style="flex:' + pc.long + ';background:#e9b949"></i><i style="flex:' + pc.blank + ';background:#e2492f"></i></div><div class="stkl"><span><i style="background:#6fbf93"></i>courtes ' + pc.short + '</span><span><i style="background:#e9b949"></i>longues ' + pc.long + '</span><span><i style="background:#e2492f"></i>blancs ' + pc.blank + '</span></div>'));
+    T.push(tl('Fins montantes', Math.round(a.endings.risingShare * 100), '%', '', '<div class="rmini"><i style="width:' + Math.round(a.endings.risingShare * 100) + '%;background:#6fbf93"></i></div>'));
+    T.push(tl('Fins qui s’éteignent', Math.round(a.endings.fadingShare * 100), '%', '', '<div class="rmini"><i style="width:' + Math.round(a.endings.fadingShare * 100) + '%;background:#e9b949"></i></div>'));
+    h += secH('rs-voix', 'Ta', 'voix', 'mesurée sur l’enregistrement') + '<div class="card"><div class="tiles">' + T.join('') + '</div><p class="note2">Repères de l’appli (pas des normes scientifiques) : variation de hauteur &lt; 2 plat, 2–4 vivant, &gt; 4 très marqué.</p></div>';
+    h += secH('rs-courbes', 'Courbes de', 'voix') + '<div class="card"><div class="lbl" style="margin-top:0">Courbe de hauteur</div><p class="cap">Écart à ta hauteur médiane, en demi-tons, sur toute la durée.</p>' + chartBox(a.series.pitch, 'pitch', a.spanSec) + '<div class="lbl">Énergie de la voix</div>' + chartBox(a.series.env, 'env', a.spanSec) + '</div>';
   }
   if (t) {
-    h += '<div class="card"><h3>Mots</h3>';
-    h += m('Mots', t.words + (t.wpm ? ' · ' + t.wpm + ' mots/min' : ''), t.wpm && (t.wpm < 110 || t.wpm > 160) ? 'tag-warn' : '');
-    h += m('Tics', t.fillers.total + (t.fillers.top.length ? ' (' + t.fillers.top.map(function (x) { return x[0] + ' ×' + x[1]; }).join(', ') + ')' : ''), t.fillers.per100 > 3 ? 'tag-bad' : '');
-    h += m('Atténuations', t.hedges.total) + m('Mots vagues', t.vague.total) + m('Connecteurs logiques', t.connectors.total) + m('Preuves (chiffres, sources)', t.evidence.total) + m('Marqueurs de récit', t.story.total);
-    h += m('Annonce du plan', t.planAnnounced ? 'oui' : 'non', t.planAnnounced ? 'tag-ok' : 'tag-warn') + m('Questions posées', t.questions) + m('Je / vous-nous', t.address.je + ' / ' + t.address.vous);
-    if (t.repeats && t.repeats.length) h += m('Mots répétés', esc(t.repeats.join(', ')));
-    h += '</div>';
+    var M = [];
+    M.push(tl('Mots', t.words, '', t.wpm && (t.wpm < 110 || t.wpm > 160) ? 'warn' : '', t.wpm ? '<div class="cap">' + t.wpm + ' mots/min</div>' : ''));
+    M.push(tl('Tics', t.fillers.total + (t.fillers.top.length ? '' : ''), '', t.fillers.per100 > 3 ? 'bad' : 'ok', t.fillers.top.length ? '<div class="cap">' + t.fillers.top.map(function (x) { return esc(x[0]) + ' ×' + x[1]; }).join(', ') + '</div>' : ''));
+    M.push(tl('Atténuations', t.hedges.total)); M.push(tl('Mots vagues', t.vague.total)); M.push(tl('Connecteurs logiques', t.connectors.total)); M.push(tl('Preuves (chiffres, sources)', t.evidence.total)); M.push(tl('Marqueurs de récit', t.story.total));
+    M.push(tl('Annonce du plan', t.planAnnounced ? 'oui' : 'non', '', t.planAnnounced ? 'ok' : 'warn')); M.push(tl('Questions posées', t.questions)); M.push(tl('Je / vous-nous', t.address.je + ' / ' + t.address.vous));
+    if (t.repeats && t.repeats.length) M.push('<div class="tl2 wide"><label>Mots répétés</label><b style="font-size:19px">' + esc(t.repeats.join(' · ')) + '</b></div>');
+    h += secH('rs-mots', 'Tes', 'mots', t.words + ' mots') + '<div class="card"><div class="tiles">' + M.join('') + '</div></div>';
     if (s.type === 'connecteurs') h += stepsHtml(t);
-    h += '<div class="card"><h3>Ta transcription</h3><p class="small"><mark class="tic">tic</mark> <mark class="att">atténuation</mark> <mark class="vag">mot vague</mark></p><p style="line-height:1.8">' + A.markTics(s.transcript).map(function (p) { return p.k ? '<mark class="' + p.k + '">' + esc(p.t) + '</mark>' : esc(p.t); }).join('') + '</p></div>';
+    h += secH('rs-tx', 'Ta', 'transcription') + '<div class="card"><div class="lg"><span class="tic">tic</span><span class="att">atténuation</span><span class="vag">mot vague</span></div><p class="tx">' + A.markTics(s.transcript).map(function (p) { return p.k ? '<mark class="' + p.k + '">' + esc(p.t) + '</mark>' : esc(p.t); }).join('') + '</p></div>';
   }
   h += coachBox(s);
   h += '<div class="row"><button class="btn" data-act="again">Refaire</button><button class="btn ghost" data-act="back">Terminer</button><button class="btn ghost small" data-act="sess-del" data-v="' + s.id + '">Supprimer la séance</button></div></div>';
@@ -7457,9 +7481,9 @@ function vPrep() {
   h += '<div style="margin-top:14px"><button class="btn" data-act="prep-go"' + (prepUI.busy ? ' disabled' : '') + '>' + (prepUI.busy ? (prepUI.prog || 'Claude prépare…') : (prepUI.mode === 'debat' ? 'Préparer mon débat' : 'Écrire le discours')) + '</button></div>';
   if (prepUI.err) h += '<p class="tag-warn small" style="margin:10px 0 0">' + esc(prepUI.err) + '</p>';
   h += '</div>';
-  h += '<div class="callout info small">' + (cap.sample
+  h += '<p class="demo">' + (cap.sample
     ? 'Claude rédige la structure et les arguments des deux camps. <b>Il ne peut pas vérifier de chiffres en direct</b> : il n’en invente aucun et indique où chercher. Les chiffres vérifiés, c’est toi qui les saisis avec leur source, ou tu demandes un dossier chiffré dans la conversation avec Claude (bouton fourni dans chaque débat).'
-    : 'Dans cette version, l’appli te donne une <b>trame</b> (structure et angles à remplir), sans texte généré. Aucun chiffre n’est inventé : tu saisis les tiens avec leur source.') + '</div>';
+    : 'Dans cette version, l’appli te donne une trame (structure et angles à remplir). Aucun chiffre n’est inventé : tu ajoutes tes propres sources.') + '</p>';
   if (S.prep.length) {
     h += '<h2>Mes préparations</h2>';
     S.prep.forEach(function (it) {

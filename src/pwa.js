@@ -454,9 +454,9 @@ function pwaShell() {
 var BAN = {
   studio: ['Ton atelier', 'Ici tu t’entraînes : parle à voix haute, filme-toi ou choisis un exercice. Chaque séance dure 1 à 3 minutes.'],
   course: ['Apprendre', '12 modules, du souffle à la persuasion. Lis une leçon, puis mets-la en pratique tout de suite.'],
-  orators: ['Orateurs', 'Les grands orateurs décortiqués : ce qu’ils font, et ce que tu peux leur emprunter.'],
-  prep: ['Préparer', 'Écris et structure ton discours avant de le dire.'],
-  proofs: ['Preuves', 'Tes faits, chiffres et citations vérifiés, avec leur source, prêts à servir.'],
+  orators: ['S’inspirer', 'Des discours qui ont marqué l’histoire, à lire au prompteur pour sentir comment ils sont construits.'],
+  prep: ['Avant de parler', 'Donne ton thème : l’appli te propose une trame claire avec les angles à remplir.'],
+  proofs: ['Tes sources', 'Garde ici tes faits, chiffres et citations, avec leur source et leur date de vérification.'],
   settings: ['Réglages', 'Tes données, ton apparence et l’application.']
 };
 function shellBanner() {
@@ -848,3 +848,10 @@ function warmAct(a) {
     }, 1000); render();
   }
 }
+
+/* Résultat : liens rapides vers les sections */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('[data-jump]'); if (!a) return;
+  e.preventDefault(); var el = document.getElementById(a.getAttribute('data-jump'));
+  if (el) { var y = el.getBoundingClientRect().top + window.scrollY - 76; window.scrollTo({ top: y, behavior: 'smooth' }); }
+});
