@@ -1,4 +1,4 @@
-window.AGORA_BUILD='c8471a7d3e';
+window.AGORA_BUILD='21d1f9d72b';
 /* ============================================================
    Analyse de la voix (signal) et du texte (transcription)
    Tout se calcule dans la page. Aucun audio n'est envoyé nulle part.
@@ -6738,7 +6738,7 @@ function newSubject() {
   var t = byId(D.exerciseTypes, st.type); st.sujet = pick(t.sujets); if (st.type === 'debat') st.stance = pick(['POUR', 'CONTRE']);
 }
 function gestHero() {
-  return '<button class="exhero mini" data-act="gest-open"><div class="exbadge">Nouveau</div><h2>Analyse de la gestuelle</h2><p>Filme-toi : l’appli analyse tes gestes, ta posture, ton regard et ta voix.</p></button>';
+  return '<div class="seg0" role="tablist"><button class="on" type="button" role="tab" aria-selected="true">🎙 Ma voix</button><button type="button" role="tab" aria-selected="false" data-act="gest-open">🎥 Caméra</button></div><button class="exhero mini" data-act="gest-open"><div class="exbadge">Nouveau</div><h2>Analyse de la gestuelle</h2><p>Filme-toi : l’appli analyse tes gestes, ta posture, ton regard et ta voix.</p></button>';
 }
 function exResume() {
   if (st.type === 'express' || ex.phase === 'setup') return '';

@@ -387,3 +387,7 @@ body{padding-bottom:calc(var(--tab-h) + 96px + env(safe-area-inset-bottom,0px))}
 .card.orc .orb{min-width:0;flex:1}
 .av{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:1.15rem;color:#fff3ea;background:linear-gradient(150deg,#e0472a,#7a1a0c);border:2px solid var(--gold)}
 :root[data-theme="light"] .av{color:#fff}
+
+.seg0{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);margin:0 0 12px}
+.seg0 button{border:0;border-radius:999px;padding:11px 8px;background:transparent;color:var(--muted);font-weight:700;font-size:.95rem;cursor:pointer}
+.seg0 button.on{background:var(--fg);color:var(--bg)}
