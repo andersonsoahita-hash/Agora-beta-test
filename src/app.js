@@ -133,14 +133,19 @@ var CATS = [
   ['prep', 'Préparer', 'Écrire et structurer un discours', '']
 ];
 function catsHtml() {
-  var IC = { studio: 'studio', gest: 'orators', 'ex:argumenter': 'prep', course: 'course', prep: 'proofs' };
-  return '<div class="qk">' + CATS.map(function (c) {
+  var IC = {
+    studio: '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    gest: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    'ex:argumenter': '<path d="M12 4v16M6 20h12M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',
+    course: '<path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/>',
+    prep: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/>'
+  };
+  return '<div class="qa">' + CATS.map(function (c) {
     var act = c[0] === 'gest' ? 'gest-open' : c[0].indexOf('ex:') === 0 ? 'ex-go' : 'tab', v = c[0] === 'gest' ? '' : c[0].indexOf('ex:') === 0 ? c[0].slice(3) : c[0];
-    var t = TABS.filter(function (x) { return x[0] === IC[c[0]]; })[0], svg = t ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + t[2] + '</svg>' : '';
-    return '<button class="cat qkb" data-act="' + act + '" data-v="' + v + '" aria-label="' + esc(c[1]) + '"><span class="qki">' + svg + '</span><span class="qkl">' + c[1] + '</span></button>';
+    return '<button class="qb cat" data-act="' + act + '" data-v="' + v + '" aria-label="' + esc(c[1]) + '"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + IC[c[0]] + '</svg></i><span>' + c[1] + '</span></button>';
   }).join('') + '</div>';
 }
-function acc(t, sub, body) { return '<details class="acc"><summary><span><b>' + t + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span><i>⌄</i></summary><div class="accb">' + body + '</div></details>'; }
+function acc(t, sub, body) { return '<details class="acc"><summary><span><b>' + t + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span><i class="chv"></i></summary><div class="accb">' + body + '</div></details>'; }
 var EX_GROUPS = [['S’échauffer', ['mot', 'qr']], ['Structurer', ['argumenter', 'connecteurs', 'recit']], ['Convaincre', ['debat']], ['Aller plus loin', ['discours', 'lecture', 'express']]];
 function exItemBtn(x) { var on = x.id === st.type; return '<button class="exitem' + (on ? ' on' : '') + '" data-act="st-type" data-v="' + x.id + '"' + (on ? ' aria-pressed="true"' : '') + '><b>' + esc(x.nom) + (on ? ' <em>✓</em>' : '') + '</b></button>'; }
 function exGroupsHtml() {
@@ -165,14 +170,15 @@ function nextExFor(adv) {
 function vHome() {
   var r = recommend(), last = S.sessions[0];
   var doneN = D.lessons.filter(function (l) { return S.done[l.id]; }).length, total = D.lessons.length;
-  var h = '<div class="hg0"><div class="eyebrow">' + esc(new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })) + '</div><h1>Bonjour' + whoName().replace(/^, (.*)$/, ', <i>$1</i>') + '</h1></div><div class="brand"><span class="logo">'+LOGO+'</span><div><b>Agora</b><span>L’art oratoire · <i>by Stephen</i></span></div><button class="gear" data-act="settings" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div><div class="top"><div><h1>Bonjour' + whoName() + '</h1></div><div class="pill">' + streak() + ' j · ' + S.xp + ' pts</div></div>';
+  var h = '<div class="hg0"><div class="eyebrow" style="color:var(--muted)">' + esc(new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })) + '</div><h1 class="hl">Bonjour' + whoName().replace(/^, (.*)$/, ', <em>$1</em>') + '</h1></div><div class="brand"><span class="logo">'+LOGO+'</span><div><b>Agora</b><span>L’art oratoire · <i>by Stephen</i></span></div><button class="gear" data-act="settings" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div><div class="top"><div><h1>Bonjour' + whoName() + '</h1></div><div class="pill">' + streak() + ' j · ' + S.xp + ' pts</div></div>';
   h += '<div class="stack">';
   h += homeBanners();
-  h += '<button class="card tap rec0" data-act="reco" data-v="' + esc(JSON.stringify(r.go)) + '"><div class="hw" aria-hidden="true">' + new Array(33).join('<i></i>') + '</div><div class="eyebrow">Commence ici</div><h3>' + esc(r.t) + '</h3><p class="muted small" style="margin:6px 0 0">' + esc(r.d) + '</p><span class="cta0">▶ Commencer</span></button>';
-  h += '<div class="stat3"><div><b>' + streak() + '</b><span>Série</span></div><div><b>' + S.xp + '</b><span>Points</span></div><div><b>' + esc(rankInfo().r.n) + '</b><span>Rang</span></div></div>';
+  h += '<button class="hero3" data-act="reco" data-v="' + esc(JSON.stringify(r.go)) + '"><div class="xw hw3" aria-hidden="true">' + (function () { var o = '', hs = [10,31,46,50,42,25,16,36,48,49,38,19,22,40,50,47,33,13,28,44,50,44,28,13,34,47,49,40,22,20,38,49,48]; hs.forEach(function (v, n) { o += '<i style="animation-delay:' + (n % 13) * 70 + 'ms;--h:' + v + 'px"></i>'; }); return o; })() + '</div><div class="eyebrow">' + (S.sessions.length ? 'Ta séance du jour' : 'Commence ici') + '</div><h2>' + esc(r.t) + '</h2><p>' + esc(r.d) + '</p><span class="go3"><i></i>Commencer</span></button>';
+  h += '<div class="st3"><div><b>' + streak() + ' j</b><span>Série</span></div><div><b>' + S.xp + '</b><span>Points</span></div><div><b>' + esc(rankInfo().r.n) + '</b><span>Rang</span><u style="width:' + rankInfo().pct + '%"></u></div></div>';
   h += catsHtml();
   h += homeDaily();
-  h += '<div class="eyebrow sec0">Ta progression</div>';
+  h += '<div class="sec">Ta progression</div><div class="accs">';
+  h += acc('Cette semaine', 'Ta semaine en chiffres', homeWeek());
   h += acc('Rang', 'Ton niveau', vRank());
   h += acc('Analyse gestuelle', 'Ta dernière caméra', gestCardHtml());
   h += acc('Cours', doneN + ' / ' + total + ' leçons', '<div class="card"><div class="row" style="justify-content:space-between"><h3>Cours</h3><span class="muted small">' + doneN + ' / ' + total + '</span></div><div class="bar" style="margin-top:8px"><i style="width:' + Math.round(100 * doneN / total) + '%"></i></div></div>');
@@ -182,6 +188,7 @@ function vHome() {
   h += acc('Objectifs', 'Ce que tu vises', goalsHtml());
   h += acc('Récompenses', 'Tes badges', vBadges());
   h += acc('Historique', 'Tes séances', histCard());
+  h += '</div>';
   h += whyHtml();
   h += '</div>';
   return h;

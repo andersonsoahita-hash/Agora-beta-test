@@ -311,11 +311,14 @@ function homeDaily() {
   var sj = isEx ? D.themeAll[(n * 7) % D.themeAll.length].t : exT.sujets[n % exT.sujets.length];
   var o = D.orators[n % D.orators.length], wk = Date.now() - 7 * DAY;
   var wkN = S.sessions.filter(function (s) { return new Date(s.date).getTime() > wk; }).length;
-  var h = '<div class="card dayc"><div class="eyebrow">Défi du jour</div><h3>' + esc(exT.nom) + '</h3><p style="margin:6px 0 10px">' + esc(sj) + '</p><button class="btn small" data-act="daily-go" data-v="' + esc(exT.id) + '|' + (isEx ? (n * 7) % D.themeAll.length : n % exT.sujets.length) + '">Relever le défi</button></div>';
-  h += '<button class="card tap" data-act="orator" data-v="' + esc(o.id) + '"><div class="eyebrow">Orateur du jour</div><h3>' + esc(o.nom) + '</h3><p class="muted small" style="margin:4px 0 0">' + esc(o.discours.titre) + ' · ' + esc(o.epoque) + '</p></button>';
-  h += '<div class="card"><div class="eyebrow">Cette semaine</div><div class="row" style="justify-content:space-around;margin-top:8px"><div class="pil"><b>' + wkN + '</b><span class="small muted">séance' + (wkN > 1 ? 's' : '') + '</span></div><div class="pil"><b>' + streak() + '</b><span class="small muted">jour' + (streak() > 1 ? 's' : '') + ' de suite</span></div><div class="pil"><b>' + S.xp + '</b><span class="small muted">points</span></div></div></div>';
+  var h = '<button class="mini" data-act="daily-go" data-v="' + esc(exT.id) + '|' + (isEx ? (n * 7) % D.themeAll.length : n % exT.sujets.length) + '"><div class="eyebrow">Défi du jour</div><b>' + esc(exT.nom) + '</b><small>' + esc(sj) + '</small></button>';
+  h += '<button class="mini" data-act="orator" data-v="' + esc(o.id) + '"><div class="eyebrow">Orateur du jour</div><b>' + esc(o.nom) + '</b><small>' + esc(o.discours.titre) + '</small></button>';
+  var wkH = '<div class="card"><div class="eyebrow">Cette semaine</div><div class="row" style="justify-content:space-around;margin-top:8px"><div class="pil"><b>' + wkN + '</b><span class="small muted">séance' + (wkN > 1 ? 's' : '') + '</span></div><div class="pil"><b>' + streak() + '</b><span class="small muted">jour' + (streak() > 1 ? 's' : '') + ' de suite</span></div><div class="pil"><b>' + S.xp + '</b><span class="small muted">points</span></div></div></div>';
+  homeDaily.wk = wkH;
+  h = '<div class="two">' + h + '</div>';
   return h;
 }
+function homeWeek() { return homeDaily.wk || ''; }
 function whyHtml() {
   var paras = WHY_DEFAULT;
   return '<div class="card prose"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h3>Pourquoi Agora ?</h3></div>' + paras.map(function (p, i) { return '<p' + (i === paras.length - 1 ? ' style="margin:0"' : '') + '>' + mdLite(p.trim()) + '</p>'; }).join('') + '</div>';
@@ -439,6 +442,7 @@ function pwaShell() {
   var el = document.getElementById('top0');
   if (!el) { el = document.createElement('div'); el.id = 'top0'; document.body.insertBefore(el, document.body.firstChild); document.body.classList.add('hastop'); }
   var home = view.tab === 'home' && !view.sub;
+  el.className = home ? 'ishome' : '';
   el.innerHTML = (home ? '<span class="tlogo">' + LOGO + '</span><b class="tt tbrand">Agora<small>by Stephen</small></b>' : '<button class="tb" data-act="topback" aria-label="Retour">‹</button><b class="tt">' + esc(shellTitle()) + '</b>') +
     '<span class="tw" aria-hidden="true">' + new Array(15).join('<i></i>') + '</span>' +
     (home ? '<button class="tb" data-act="settings" aria-label="Réglages">⚙</button>' : '') + '<button class="tb" data-act="theme-toggle" aria-label="Changer le thème">' + (isDarkNow() ? '☀' : '☾') + '</button>';
