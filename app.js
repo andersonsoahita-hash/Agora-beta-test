@@ -1,4 +1,4 @@
-window.AGORA_BUILD='bd5401b240';
+window.AGORA_BUILD='a1bb290545';
 /* ============================================================
    Analyse de la voix (signal) et du texte (transcription)
    Tout se calcule dans la page. Aucun audio n'est envoyé nulle part.
@@ -6872,6 +6872,9 @@ function exTextHtml() {
   if (mode !== 'read') return h;
   var s = txStat(tx), fits = txIdx(L), over = s.sec > st.dur * 1.05, under = s.sec < st.dur * 0.4;
   var verdict = tx.d ? (txFit(tx) ? 'Écrit pour ' + durLabel(tx.d) + ' : prêt à lire tel quel.' : 'Écrit pour ' + durLabel(tx.d) + '. Choisis cette durée ou passe au texte suivant.') : over ? 'Trop long pour ' + durLabel(st.dur) + ' : lis jusqu’au trait doré, ou choisis une durée plus longue.' : under ? 'Court pour ' + durLabel(st.dur) + ' : lis-le deux fois en changeant le ton, ou passe au texte suivant.' : 'Adapté à ' + durLabel(st.dur) + '.';
+  var nn = L.length, pv = L[(ti - 1 + nn) % nn], nx = L[(ti + 1) % nn];
+  h += '<div class="eyebrow" style="margin-top:6px">Choisis ton texte</div><div class="wheel"><button class="wr" data-act="st-text" data-v="-1"><span>' + esc(pv.t) + '</span><small>' + txStat(pv).words + ' mots</small></button><div class="wr cur"><span>' + esc(tx.t) + '</span><small>' + s.words + ' mots</small></div><button class="wr" data-act="st-text" data-v="1"><span>' + esc(nx.t) + '</span><small>' + txStat(nx).words + ' mots</small></button></div><p class="wfit">' + (over ? 'Trop long pour ' + durLabel(st.dur) + ' : lis jusqu’au trait doré.' : 'Tient dans ' + durLabel(st.dur) + ' (≈ ' + fmt(s.sec) + ').') + '</p>';
+  h += '<details class="acc plus0"><summary><span><b>Lire le texte avant de parler</b><small>' + s.words + ' mots · ≈ ' + fmt(s.sec) + '</small></span><i class="chv"></i></summary><div class="accb">';
   h += '<div class="extx"><div class="eyebrow">Texte ' + (ti + 1) + ' / ' + L.length + (fits.length ? ' · ' + fits.length + ' adaptés à ' + durLabel(st.dur) : '') + '</div><h2>' + esc(tx.t) + '</h2>';
   h += '<div class="exmeta"><span>' + s.words + ' mots</span><span>≈ ' + fmt(s.sec) + ' à voix posée</span>' + (s.pauses ? '<span>' + s.pauses + ' silence' + (s.pauses > 1 ? 's' : '') + ' à tenir</span>' : '') + '</div>';
   h += '<div class="exverd' + (over || under ? ' warn' : ' ok') + '">' + verdict + '</div>';
@@ -6879,7 +6882,7 @@ function exTextHtml() {
   h += tx.x.map(function (l, i) { return '<p class="extl">' + esc(l) + '</p>' + (i === cut ? '<div class="excut">Fin de ton temps (' + durLabel(st.dur) + ')</div>' : ''); }).join('');
   h += '<p class="small muted" style="margin:6px 0 0">Comment le lire : debout, à voix haute, une respiration à chaque point ; ce qui est entre crochets n’est pas dit, c’est un geste ou un silence à tenir.</p></div>';
   h += '<div class="row"><button class="btn ghost small" data-act="st-text" data-v="-1">‹ Précédent</button><button class="btn ghost small" data-act="st-text" data-v="r">Au hasard</button><button class="btn ghost small" data-act="st-text" data-v="1">Suivant ›</button></div>';
-  return h;
+  return h + '</div></details>';
 }
 
 function bkGet(k, d) { try { return JSON.parse(localStorage.getItem(k) || 'null') || d; } catch (e) { return d; } }
@@ -6972,7 +6975,7 @@ function recHtml() {
   if (st.vid) return h + '<button class="btn" data-act="gest-exo">Filmer cet exercice</button><p class="muted small" style="margin:0">Même sujet, même durée. En plus de ta voix et de tes mots, l’appli regarde tes mains, ta posture et ton regard, puis te montre sur la vidéo les moments à corriger. Le résultat revient ici.</p>';
   h += timerHtml();
   if (CAN_MIC) {
-    h += '<button class="rec' + (st.rec ? ' live' : '') + '" data-act="rec-toggle" aria-label="' + (st.rec ? 'Arrêter' : 'Enregistrer') + '">' + (st.rec ? 'Stop' : 'REC') + '</button>';
+    h += '<button class="rec' + (st.rec ? ' live' : '') + '" data-act="rec-toggle" aria-label="' + (st.rec ? 'Arrêter' : 'Enregistrer') + '">' + (st.rec ? 'Stop' : 'Parler') + '</button>';
     h += '<p class="muted small" style="text-align:center;margin:0">Appuie sur REC, parle, l’enregistrement s’arrête à la fin du temps.</p>';
   } else {
     h += '<button class="btn" data-act="chrono-toggle">' + (st.timerOn ? 'Arrêter le chrono' : 'Démarrer le chrono') + '</button>';
