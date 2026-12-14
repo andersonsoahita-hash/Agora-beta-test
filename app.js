@@ -1,4 +1,4 @@
-window.AGORA_BUILD='f8c7d36c0f';
+window.AGORA_BUILD='54870f6d16';
 /* ============================================================
    Analyse de la voix (signal) et du texte (transcription)
    Tout se calcule dans la page. Aucun audio n'est envoyé nulle part.
@@ -6652,6 +6652,18 @@ document.addEventListener('click', function (e) {
   setInterval(function () { try { paint(); } catch (e) {} }, 250);
 })();
 
+/* Compte à rebours « Prépare-toi » avant l'enregistrement (comme v55) */
+var cdBusy = false;
+function recCount(go) {
+  if (cdBusy) return; cdBusy = true;
+  var n = 3, el = document.createElement('div'); el.id = 'cdov';
+  var ttl = ''; try { var t0 = byId(D.exerciseTypes, st.type); ttl = (t0 && (t0.nom || t0.name)) || ''; } catch (e) {}
+  function draw() { el.innerHTML = '<button class="rv-x" type="button" aria-label="Annuler" data-cd="x">✕</button><div class="rv-eb">' + esc(ttl) + '</div><div class="rv-ring cd"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="62" fill="none" stroke="#e2492f" stroke-width="4"/></svg><div class="rv-in"><b>' + n + '</b><span>Prépare-toi</span></div></div><div class="rv-dots" aria-hidden="true"></div>'; }
+  draw(); document.body.appendChild(el);
+  var iv = setInterval(function () { n--; if (n <= 0) { clearInterval(iv); el.remove(); cdBusy = false; go(); } else draw(); }, 1000);
+  el.addEventListener('click', function (e) { if (e.target.closest('[data-cd=x]')) { clearInterval(iv); el.remove(); cdBusy = false; } });
+}
+
 
 /* ---------- navigation ---------- */
 var TABS = [
@@ -7716,7 +7728,7 @@ document.addEventListener('click', function (ev) {
     case 'st-dur': if (st.rec || st.timerOn) break; st.dur = +v; st.ended = false; st.recSec = 0; (function () { var L = exTexts(); if (L) { var f = txIdx(L); if (f.length && f.indexOf((st.ti || 0) % L.length) < 0) st.ti = f[0]; } })(); render(); break;
     case 'st-new': newSubject(); render(); break;
     case 'amb-toggle': if (AGAMB.on()) AGAMB.stop(); else AGAMB.start(st.type); render(); break;
-    case 'rec-toggle': AGAMB.stop(); if (!st.rec) objPrime(); st.rec ? endTimer(false) : startRec(); break;
+    case 'rec-toggle': AGAMB.stop(); if (!st.rec) objPrime(); st.rec ? endTimer(false) : recCount(startRec); break;
     case 'chrono-toggle': if (st.timerOn) endTimer(false); else { beep0(); startTimer(); refreshRec(); } break;
     case 'analyse': AGAMB.stop(); doAnalyse(); break;
     case 'back': view = { tab: view.tab === 'studio' || view.tab === 'settings' ? 'home' : view.tab, sub: null }; render(); break;

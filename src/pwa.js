@@ -879,3 +879,15 @@ document.addEventListener('click', function (e) {
   }
   setInterval(function () { try { paint(); } catch (e) {} }, 250);
 })();
+
+/* Compte à rebours « Prépare-toi » avant l'enregistrement (comme v55) */
+var cdBusy = false;
+function recCount(go) {
+  if (cdBusy) return; cdBusy = true;
+  var n = 3, el = document.createElement('div'); el.id = 'cdov';
+  var ttl = ''; try { var t0 = byId(D.exerciseTypes, st.type); ttl = (t0 && (t0.nom || t0.name)) || ''; } catch (e) {}
+  function draw() { el.innerHTML = '<button class="rv-x" type="button" aria-label="Annuler" data-cd="x">✕</button><div class="rv-eb">' + esc(ttl) + '</div><div class="rv-ring cd"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="62" fill="none" stroke="#e2492f" stroke-width="4"/></svg><div class="rv-in"><b>' + n + '</b><span>Prépare-toi</span></div></div><div class="rv-dots" aria-hidden="true"></div>'; }
+  draw(); document.body.appendChild(el);
+  var iv = setInterval(function () { n--; if (n <= 0) { clearInterval(iv); el.remove(); cdBusy = false; go(); } else draw(); }, 1000);
+  el.addEventListener('click', function (e) { if (e.target.closest('[data-cd=x]')) { clearInterval(iv); el.remove(); cdBusy = false; } });
+}

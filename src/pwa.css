@@ -642,3 +642,13 @@ mark.vag,.lg .vag{background:rgba(110,150,230,.28)}
 #recov .rv-tx{flex:1;min-height:0;overflow:auto;width:100%;max-width:520px;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 88%,transparent)}
 #recov .rv-tx p{font:400 23px/1.45 var(--sans);margin:0 0 18px}
 #recov .rv-stop{width:100%;max-width:520px;height:52px;border-radius:16px;border:1px solid var(--line);background:rgba(42,17,12,.9);color:var(--fg);font:800 14.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;margin-top:14px}
+#cdov{position:fixed;inset:0;z-index:310;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:radial-gradient(120% 45% at 100% 0%,rgba(190,50,30,.35),transparent 65%),#0d0605}
+#cdov .rv-x{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));left:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-size:18px}
+#cdov .rv-eb{font:700 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+#cdov .rv-ring{position:relative;width:150px;height:150px}
+#cdov .rv-ring svg{width:100%;height:100%}
+#cdov .rv-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+#cdov .rv-in b{font:600 54px var(--serif)}
+#cdov .rv-in span{font-size:13px;color:var(--muted)}
+#cdov .rv-dots{width:70%;border-top:3px dotted rgba(226,73,47,.6)}
+.cfhint{display:none}

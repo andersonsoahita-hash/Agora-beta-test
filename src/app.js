@@ -781,7 +781,7 @@ document.addEventListener('click', function (ev) {
     case 'st-dur': if (st.rec || st.timerOn) break; st.dur = +v; st.ended = false; st.recSec = 0; (function () { var L = exTexts(); if (L) { var f = txIdx(L); if (f.length && f.indexOf((st.ti || 0) % L.length) < 0) st.ti = f[0]; } })(); render(); break;
     case 'st-new': newSubject(); render(); break;
     case 'amb-toggle': if (AGAMB.on()) AGAMB.stop(); else AGAMB.start(st.type); render(); break;
-    case 'rec-toggle': AGAMB.stop(); if (!st.rec) objPrime(); st.rec ? endTimer(false) : startRec(); break;
+    case 'rec-toggle': AGAMB.stop(); if (!st.rec) objPrime(); st.rec ? endTimer(false) : recCount(startRec); break;
     case 'chrono-toggle': if (st.timerOn) endTimer(false); else { beep0(); startTimer(); refreshRec(); } break;
     case 'analyse': AGAMB.stop(); doAnalyse(); break;
     case 'back': view = { tab: view.tab === 'studio' || view.tab === 'settings' ? 'home' : view.tab, sub: null }; render(); break;
