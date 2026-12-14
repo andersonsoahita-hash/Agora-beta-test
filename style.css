@@ -645,3 +645,24 @@ button.pgp.exgc .exnum.pgn{font-size:54px}
 #app .two .mini{border-radius:22px}
 #top0.ishome .tbrand{margin-right:auto}
 #top0{border-bottom:1px solid rgba(240,170,60,.16)}
+
+/* Cours v55 : parcours */
+:root{--edge:#4a2a22;--accent-d:#8c2412;--ok:#3f9d6b;--ok-d:#26694a}
+details.mod{background:linear-gradient(160deg,var(--surface2),var(--surface));border:1px solid rgba(240,170,60,.18);border-radius:24px;padding:14px 16px;overflow:hidden}
+details.mod summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+details.mod summary::-webkit-details-marker{display:none}
+details.mod[open] summary{margin-bottom:8px}
+.path{position:relative;width:340px;max-width:100%;margin:8px auto 0}
+.path svg{position:absolute;inset:0}
+.pn{position:absolute;width:56px;height:56px;padding:0;background:none;border:0;text-align:left;cursor:pointer;color:inherit}
+.pc{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;background:var(--surface);border:2px solid var(--edge);border-bottom-width:6px;font:800 19px var(--serif);color:var(--muted)}
+.pc svg{width:22px;height:22px}
+.pn.cur .pc{background:var(--accent);border-color:var(--accent-d);color:#fff;animation:pulse 1.6s ease-in-out infinite}
+.pn.done .pc{background:var(--ok);border-color:var(--ok-d);color:#fff}
+.pl{position:absolute;top:50%;transform:translateY(-50%);width:132px;line-height:1.2;color:var(--fg)}
+.pl.l{right:calc(100% + 12px);text-align:right}
+.pl.r{left:calc(100% + 12px)}
+.pl small{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:3px}
+.pl b{font:700 15px var(--serif);letter-spacing:-.01em}
+@keyframes pulse{50%{box-shadow:0 0 0 10px transparent;transform:scale(1.05)}}
+.call{border-left:3px solid var(--gold);background:var(--surface);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--muted)}

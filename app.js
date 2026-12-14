@@ -1,4 +1,4 @@
-window.AGORA_BUILD='99fd7ef0e9';
+window.AGORA_BUILD='1d82aa8864';
 /* ============================================================
    Analyse de la voix (signal) et du texte (transcription)
    Tout se calcule dans la page. Aucun audio n'est envoyé nulle part.
@@ -6224,7 +6224,7 @@ function pwaShell() {
 
 var BAN = {
   studio: ['Ton atelier', 'Ici tu t’entraînes : parle à voix haute, filme-toi ou choisis un exercice. Chaque séance dure 1 à 3 minutes.'],
-  course: ['Cours', 'Des leçons courtes, une idée à la fois, pour comprendre avant de pratiquer.'],
+  course: ['Apprendre', '12 modules, du souffle à la persuasion. Lis une leçon, puis mets-la en pratique tout de suite.'],
   orators: ['Orateurs', 'Les grands orateurs décortiqués : ce qu’ils font, et ce que tu peux leur emprunter.'],
   prep: ['Préparer', 'Écris et structure ton discours avant de le dire.'],
   proofs: ['Preuves', 'Tes faits, chiffres et citations vérifiés, avec leur source, prêts à servir.'],
@@ -7189,18 +7189,21 @@ function vCourse() {
   var dn0 = D.lessons.filter(function (l) { return S.done[l.id]; }).length;
   var h = '<div class="top" style="display:none"><h1>Cours</h1></div><div class="card crs0"><div class="row" style="justify-content:space-between"><span class="muted">Progression</span><b>' + dn0 + ' / ' + D.lessons.length + '</b></div><div class="bar" style="margin-top:10px"><i style="width:' + Math.max(2, Math.round(100 * dn0 / D.lessons.length)) + '%"></i></div></div>';
   h += '<button class="card tap crs1" data-act="erist-open"><div><b>Éristique : les 38 fiches</b><p class="muted small">Reconnaître et contrer les ruses d’un débat, avec quiz.</p></div><i>›</i></button>';
-  h += '<div class="callout info" style="margin-bottom:14px">Les chapitres 1 à 15 reprennent ton Tome I. Les chapitres 16 à 48, les leçons « Argumenter » et les bonus suivent le plan de ton livre ; ils sont rédigés par l’appli à partir des sources citées et seront à remplacer par tes Tomes II et III.</div><div class="stack">';
-  var lastTome = '';
+  h += '<div class="call" style="margin-bottom:14px">Les chapitres 1 à 15 reprennent ton Tome I. Les chapitres 16 à 48, les leçons « Argumenter » et les bonus suivent le plan de ton livre ; ils sont rédigés par l’appli à partir des sources citées et seront à remplacer par tes Tomes II et III.</div><div class="stack">';
+  var CX = [170, 251.6, 163.2, 81.6, 156.4], first = true, curSet = false;
   D.modules.forEach(function (mo) {
     var ls = D.lessons.filter(function (l) { return l.m === mo.id; }); if (!ls.length) return;
-    if (mo.tome !== lastTome) { h += '<div class="eyebrow" style="margin-top:8px">' + esc(mo.tome) + '</div>'; lastTome = mo.tome; }
     var dn = ls.filter(function (l) { return S.done[l.id]; }).length;
-    h += '<div class="card"><div class="row" style="justify-content:space-between"><h3>' + esc(mo.titre) + '</h3><span class="muted small">' + dn + ' / ' + ls.length + '</span></div><p class="muted small" style="margin:2px 0 6px">' + esc(mo.sous) + '</p>';
-    ls.forEach(function (l) {
-      h += '<button class="metric" style="width:100%;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer" data-act="lesson" data-v="' + l.id + '"><span>' + (S.done[l.id] ? '✓ ' : '') + '<span class="muted">' + esc(l.n) + '.</span> ' + esc(l.titre) + '</span><span class="muted small">' + l.min + ' min</span></button>';
+    var H = 24 + 112 * ls.length + 20, d = 'M' + CX[0] + ' 52', nodes = '';
+    ls.forEach(function (l, i) {
+      var cx = CX[i % 5], y = 52 + 112 * i;
+      if (i) { var px = CX[(i - 1) % 5]; d += ' C' + px + ' ' + (y - 56) + ' ' + cx + ' ' + (y - 56) + ' ' + cx + ' ' + y; }
+      var done = !!S.done[l.id], cur = !done && !curSet; if (cur) curSet = true;
+      nodes += '<button class="pn ' + (done ? 'done' : cur ? 'cur' : '') + '" style="left:' + (cx - 28) + 'px;top:' + (24 + 112 * i) + 'px" data-act="lesson" data-v="' + l.id + '"><span class="pc">' + (done ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>' : esc(l.n)) + '</span><span class="pl ' + (cx >= 170 ? 'l' : 'r') + '"><small>' + (done ? 'Terminé' : 'Leçon') + ' · ' + l.min + ' min</small><b>' + esc(l.titre) + '</b></span></button>';
     });
+    h += '<details class="mod"' + (first ? ' open' : '') + '><summary><span><span class="eyebrow">' + esc(mo.tome) + '</span><br><b style="font:600 19px var(--serif)">' + esc(mo.titre) + '</b></span><span class="muted">' + dn + ' / ' + ls.length + '</span></summary><p class="muted small" style="margin:0 0 6px">' + esc(mo.sous) + '</p><div class="path" style="height:' + H + 'px"><svg width="340" height="' + H + '"><path d="' + d + '" fill="none" stroke="var(--edge)" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/></svg>' + nodes + '</div>';
     if (mo.id === 'er') h += '<div class="row" style="margin-top:10px"><button class="btn small ghost" data-act="erist-open">Les 38 fiches</button><button class="btn small ghost" data-act="erist-quiz">Quiz global</button></div>';
-    h += '</div>';
+    h += '</details>'; first = false;
   });
   return h + '</div>';
 }

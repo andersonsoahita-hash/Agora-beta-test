@@ -453,7 +453,7 @@ function pwaShell() {
 
 var BAN = {
   studio: ['Ton atelier', 'Ici tu t’entraînes : parle à voix haute, filme-toi ou choisis un exercice. Chaque séance dure 1 à 3 minutes.'],
-  course: ['Cours', 'Des leçons courtes, une idée à la fois, pour comprendre avant de pratiquer.'],
+  course: ['Apprendre', '12 modules, du souffle à la persuasion. Lis une leçon, puis mets-la en pratique tout de suite.'],
   orators: ['Orateurs', 'Les grands orateurs décortiqués : ce qu’ils font, et ce que tu peux leur emprunter.'],
   prep: ['Préparer', 'Écris et structure ton discours avant de le dire.'],
   proofs: ['Preuves', 'Tes faits, chiffres et citations vérifiés, avec leur source, prêts à servir.'],
