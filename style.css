@@ -426,3 +426,17 @@ button.pgp .pga{align-self:center;font-size:30px;color:#f0aa3c;font-style:normal
 :root[data-theme="light"] #app .exlist .cfc{background:linear-gradient(160deg,#fff,#fdeeea)!important;color:var(--fg);border-color:rgba(181,52,30,.2)}
 :root[data-theme="light"] #app .exlist .cfc b,:root[data-theme="light"] #app .exlist .cfc .cfd{color:var(--fg)}
 :root[data-theme="light"] #app .exlist .cfc .cfn,:root[data-theme="light"] #app .exlist .cfc small{color:var(--accent)}
+
+/* ===== barre du bas en verre + boutons verre (v55) ===== */
+:root{--gl-bg:rgba(40,24,22,.55);--gl-bd:rgba(255,255,255,.16);--gl-on:rgba(255,255,255,.14);--gl-sh:0 10px 34px rgba(0,0,0,.5)}
+:root[data-theme="light"]{--gl-bg:rgba(255,255,255,.62);--gl-bd:rgba(255,255,255,.8);--gl-on:rgba(210,69,45,.16);--gl-sh:0 10px 34px rgba(60,20,10,.18)}
+.tabbar{left:14px!important;right:14px!important;bottom:calc(6px + env(safe-area-inset-bottom,0px))!important;padding:6px!important;border:1px solid var(--gl-bd)!important;border-radius:999px;background:var(--gl-bg)!important;-webkit-backdrop-filter:blur(26px) saturate(2);backdrop-filter:blur(26px) saturate(2);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),var(--gl-sh)}
+.tabbar button{border-radius:999px;min-height:54px;transition:background .25s,color .25s}
+.tabbar button.on{background:var(--gl-on);color:var(--accent);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+#top0 .tb{background:var(--gl-bg);border:1px solid var(--gl-bd);-webkit-backdrop-filter:blur(20px) saturate(2);backdrop-filter:blur(20px) saturate(2);width:42px;height:42px;font-size:1.25rem}
+#top0{background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:0}
+#top0 .tw{justify-content:flex-end;flex:1}
+#top0 .tlogo{width:34px;height:34px;flex:none;display:grid;place-items:center}#top0 .tlogo svg{width:34px;height:34px}
+#top0 .tbrand{font-family:'Dancing Script','Fraunces',cursive;font-size:1.5rem;line-height:1;display:flex;flex-direction:column}
+#top0 .tbrand small{font-family:var(--sans);font-size:.6rem;color:var(--gold);letter-spacing:.1em;font-weight:700;margin-top:2px}
+body{padding-bottom:calc(var(--tab-h,60px) + 70px + env(safe-area-inset-bottom,0px))}
