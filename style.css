@@ -216,7 +216,7 @@ audio{width:100%}
   @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   @keyframes cin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @keyframes spin{to{transform:rotate(360deg)}}
-  #app .stack>*{animation:up .38s ease-out both}
+  #app.enter .stack>*{animation:up .3s ease-out both}
   #app .stack>*:nth-child(2){animation-delay:.04s}#app .stack>*:nth-child(3){animation-delay:.08s}#app .stack>*:nth-child(4){animation-delay:.12s}
   #app .stack>*:nth-child(5){animation-delay:.16s}#app .stack>*:nth-child(n+6){animation-delay:.2s}
   .cover .cmark svg{animation:spin 48s linear infinite}
@@ -833,11 +833,11 @@ mark.vag,.lg .vag{background:rgba(110,150,230,.28)}
 /* Studio : stable, sans animation parasite, moins d'informations */
 #app .pgh0,:root[data-theme="dark"] #app .pgh0{position:static!important;top:auto!important;transition:none!important}
 .pgh0.sm p{max-height:none!important;opacity:1!important;margin:4px 0 0!important}
-button.pgp{will-change:auto!important;transform:none!important;opacity:1!important}
+button.pgp{will-change:transform}
 button.pgp.exgc{min-height:0;padding:20px 18px}
 button.pgp.exgc .pgc{display:none}
 button.pgp.exgc .pgb>span:not(.pgc){font-size:14.5px;line-height:1.45;opacity:.9}
 button.pgp.exgc .exnum.pgn{align-self:center}
 .exgcs{gap:12px}
-#app .exlist{min-height:0}
-#app .exlist .cfc{height:260px;min-height:0;max-height:none}
+
+.exgcs{position:relative}

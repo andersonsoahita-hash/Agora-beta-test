@@ -1,4 +1,4 @@
-window.AGORA_BUILD='f8f26e9026';
+window.AGORA_BUILD='356cea4b11';
 /* ============================================================
    Analyse de la voix (signal) et du texte (transcription)
    Tout se calcule dans la page. Aucun audio n'est envoyé nulle part.
@@ -6242,10 +6242,19 @@ function shellBanner() {
   var d = document.createElement('div'); d.className = 'pgh0'; d.innerHTML = '<div class="eyebrow">' + esc(b[0]) + '</div><p>' + esc(b[1]) + '</p>';
   app.insertBefore(d, app.firstChild); shellScroll();
 }
+var _enterKey = '';
+function shellEnter() { try { var k = [view.tab, st.screen, st.exGroup, view.sub, st.type, st.mode === undefined ? '' : ''].join('|'); if (k !== _enterKey) { _enterKey = k; var a = document.getElementById('app'); if (a) { a.classList.remove('enter'); void a.offsetWidth; a.classList.add('enter'); setTimeout(function () { a.classList.remove('enter'); }, 450); } } } catch (e) {} }
 function shellScroll() { var d = document.querySelector('#app .pgh0'); if (d) d.classList.remove('sm'); }
 window.addEventListener('scroll', function () { try { shellScroll(); } catch (e) {} }, { passive: true });
 
 function shellFx() {
+  document.querySelectorAll('.exgcs').forEach(function (el) {
+    var top = window.innerHeight * .45, er = el.getBoundingClientRect();
+    [].forEach.call(el.children, function (k) {
+      var mid = er.top + k.offsetTop + k.offsetHeight / 2, d = Math.max(-2, Math.min(2, (mid - top) / (k.offsetHeight + 12))), a = Math.min(1, Math.abs(d));
+      k.style.transform = 'translateX(' + (a * 14).toFixed(1) + 'px) scale(' + (1 - a * .06).toFixed(3) + ')'; k.style.opacity = (1 - a * .5).toFixed(2); k.classList.toggle('cur', a < .5);
+    });
+  });
   document.querySelectorAll('.exlist').forEach(cfFx);
 }
 function cfFx(el) {
@@ -6253,7 +6262,7 @@ function cfFx(el) {
   var c0 = el.scrollLeft + el.clientWidth / 2;
   [].forEach.call(el.children, function (k) {
     var c = k.offsetLeft + k.offsetWidth / 2, d = Math.max(-2, Math.min(2, (c - c0) / k.offsetWidth)), a = Math.min(1, Math.abs(d));
-    k.style.transform = 'scale(' + (1 - a * .06).toFixed(3) + ')'; k.style.opacity = (1 - a * .35).toFixed(2); k.classList.toggle('cur', a < .5);
+    k.style.transform = 'perspective(900px) translateZ(' + (-a * 70) + 'px) rotateY(' + (-d * 34).toFixed(1) + 'deg) scale(' + (1 - a * .1).toFixed(3) + ')'; k.style.opacity = (1 - a * .4).toFixed(2); k.style.zIndex = String(10 - Math.round(a * 5)); k.classList.toggle('cur', a < .5);
   });
 }
 window.addEventListener('scroll', function () { try { requestAnimationFrame(shellFx); } catch (e) {} }, { passive: true });
@@ -6277,6 +6286,7 @@ function shellBack() {
 
 /* ---------- après chaque affichage ---------- */
 function pwaAfterRender() {
+  shellEnter(); setTimeout(function () { try { shellFx(); } catch (e) {} }, 30);
   try { document.body.classList.toggle('sess', view.tab === 'studio' && !view.sub && st.screen === 'ex' && st.type !== 'express'); } catch (e) {}
   try { pwaShell(); } catch (e) { errLog.push('shell: ' + (e && e.message)); }
   if (pwa.updPending && !st.rec && !st.timerOn && !st.busy) updShow();
