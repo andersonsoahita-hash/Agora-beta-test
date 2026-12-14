@@ -1,4 +1,4 @@
-window.AGORA_BUILD='d6c0ae5029';
+window.AGORA_BUILD='f3c12ba367';
 /* ============================================================
    Analyse de la voix (signal) et du texte (transcription)
    Tout se calcule dans la page. Aucun audio n'est envoyé nulle part.
@@ -6664,7 +6664,7 @@ document.addEventListener('click', function (e) {
 (function () {
   var C = 2 * Math.PI * 66;
   function lines() {
-    try { var L = exTexts(); if (L && (st.mode || 'read') === 'read') { var tx = L[(st.ti || 0) % L.length]; if (tx && tx.x) return tx.x; } } catch (e) {}
+    try { var L = exTexts(); if (L && (st.mode || 'free') === 'read') { var tx = L[(st.ti || 0) % L.length]; if (tx && tx.x) return tx.x; } } catch (e) {}
     return st.sujet ? [st.sujet] : [];
   }
   function title() { try { var t = byId(D.exerciseTypes, st.type); return (t && (t.nom || t.name)) || 'Enregistrement'; } catch (e) { return 'Enregistrement'; } }
@@ -7020,8 +7020,8 @@ function txFit(tx) { if (tx.d) return tx.d === st.dur || (st.dur === 300 && tx.d
 function txIdx(L) { var f = []; L.forEach(function (t, i) { if (txFit(t)) f.push(i); }); return f; }
 function exTextHtml() {
   var L = exTexts(); if (!L) return '';
-  var mode = st.mode || 'read'; var ti = (st.ti || 0) % L.length; var tx = L[ti];
-  var h = '<div class="vsw"><button class="' + (mode === 'read' ? 'on' : '') + '" data-act="st-mode" data-v="read">Lire un texte écrit</button><button class="' + (mode === 'free' ? 'on' : '') + '" data-act="st-mode" data-v="free">Improviser</button></div>';
+  var mode = st.mode || 'free'; var ti = (st.ti || 0) % L.length; var tx = L[ti];
+  var h = '<div class="vsw"><button class="vsp ' + (mode === 'free' ? 'on' : '') + '" data-act="st-mode" data-v="free">Improviser</button><button class="' + (mode === 'read' ? 'on' : '') + '" data-act="st-mode" data-v="read">Texte prêt</button></div>';
   if (mode !== 'read') return h;
   var s = txStat(tx), fits = txIdx(L), over = s.sec > st.dur * 1.05, under = s.sec < st.dur * 0.4;
   var verdict = tx.d ? (txFit(tx) ? 'Écrit pour ' + durLabel(tx.d) + ' : prêt à lire tel quel.' : 'Écrit pour ' + durLabel(tx.d) + '. Choisis cette durée ou passe au texte suivant.') : over ? 'Trop long pour ' + durLabel(st.dur) + ' : lis jusqu’au trait doré, ou choisis une durée plus longue.' : under ? 'Court pour ' + durLabel(st.dur) + ' : lis-le deux fois en changeant le ton, ou passe au texte suivant.' : 'Adapté à ' + durLabel(st.dur) + '.';
@@ -7098,13 +7098,13 @@ function vStudio() {
   if (st.type !== 'express') h += '<div class="row">' + D.durations.map(function (d) { return '<button class="chip' + (d === st.dur ? ' on' : '') + '" data-act="st-dur" data-v="' + d + '">' + durLabel(d) + '</button>'; }).join('') + '</div>';
   if (st.type !== 'express' && exTexts()) h += exTextHtml();
   var _sl = (t && t.sujets) || [];
-  if (st.type !== 'express' && st.type !== 'mot' && _sl.length > 1 && !(exTexts() && (st.mode || 'read') === 'read')) {
+  if (st.type !== 'express' && st.type !== 'mot' && _sl.length > 1 && !(exTexts() && (st.mode || 'free') === 'read')) {
     var _si = _sl.indexOf(st.sujet); if (_si < 0) { _si = 0; st.sujet = _sl[0]; }
     var _it = _sl.map(function (x, i) { return '<div class="dri" data-i="' + i + '"><b>' + esc(x) + '</b></div>'; });
     h += '<div class="eyebrow" style="margin-top:6px">' + (st.type === 'debat' ? 'Choisis ton sujet' : 'Choisis ton thème') + '</div><div class="drumw"><div class="drum" data-act-set="st-subj" data-n="' + _sl.length + '" data-start="' + _si + '">' + _it.concat(_it, _it).join('') + '</div></div>';
     if (st.type === 'debat' && st.stance) h += '<p style="margin:6px 0 0">Tu défends : <span class="pill stance ' + (st.stance === 'POUR' ? 'pour' : 'contre') + '">' + st.stance + '</span> <button class="btn small ghost" data-act="st-camp">Changer de camp</button></p>';
   } else
-  if (st.type !== 'express' && !(exTexts() && (st.mode || 'read') === 'read')) h += '<div><div class="eyebrow">' + (st.type === 'mot' ? 'Ton mot' : 'Sujet') + '</div><h2>' + esc(st.sujet) + '</h2>' + (st.type === 'debat' && st.stance ? '<p style="margin:6px 0 0">Tu défends : <span class="pill stance ' + (st.stance === 'POUR' ? 'pour' : 'contre') + '">' + st.stance + '</span></p>' : '') + '<div class="row" style="margin-top:6px"><button class="btn small ghost" data-act="st-new">' + (st.type === 'mot' ? 'Tirer au sort un autre mot' : st.type === 'debat' ? 'Autre sujet et autre camp' : 'Autre sujet') + '</button></div></div>';
+  if (st.type !== 'express' && !(exTexts() && (st.mode || 'free') === 'read')) h += '<div><div class="eyebrow">' + (st.type === 'mot' ? 'Ton mot' : 'Sujet') + '</div><h2>' + esc(st.sujet) + '</h2>' + (st.type === 'debat' && st.stance ? '<p style="margin:6px 0 0">Tu défends : <span class="pill stance ' + (st.stance === 'POUR' ? 'pour' : 'contre') + '">' + st.stance + '</span></p>' : '') + '<div class="row" style="margin-top:6px"><button class="btn small ghost" data-act="st-new">' + (st.type === 'mot' ? 'Tirer au sort un autre mot' : st.type === 'debat' ? 'Autre sujet et autre camp' : 'Autre sujet') + '</button></div></div>';
   h += '</div>';
   if (st.type === 'express') { h += exPhaseHtml(); if (ex.phase !== 'speak') return h + '</div>'; }
   h += '<div class="card stack" id="recCard">' + recHtml() + '</div>';

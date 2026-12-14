@@ -880,7 +880,7 @@ document.addEventListener('click', function (e) {
 (function () {
   var C = 2 * Math.PI * 66;
   function lines() {
-    try { var L = exTexts(); if (L && (st.mode || 'read') === 'read') { var tx = L[(st.ti || 0) % L.length]; if (tx && tx.x) return tx.x; } } catch (e) {}
+    try { var L = exTexts(); if (L && (st.mode || 'free') === 'read') { var tx = L[(st.ti || 0) % L.length]; if (tx && tx.x) return tx.x; } } catch (e) {}
     return st.sujet ? [st.sujet] : [];
   }
   function title() { try { var t = byId(D.exerciseTypes, st.type); return (t && (t.nom || t.name)) || 'Enregistrement'; } catch (e) { return 'Enregistrement'; } }
