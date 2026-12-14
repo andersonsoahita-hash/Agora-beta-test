@@ -1,4 +1,4 @@
-window.AGORA_BUILD='10f257987a';
+window.AGORA_BUILD='1ae154c798';
 /* ============================================================
    Analyse de la voix (signal) et du texte (transcription)
    Tout se calcule dans la page. Aucun audio n'est envoyé nulle part.
@@ -6234,7 +6234,7 @@ function pwaShell() {
   var home = view.tab === 'home' && !view.sub;
   el.className = home ? 'ishome' : '';
   el.innerHTML = (home ? '<span class="tlogo">' + LOGO + '</span><b class="tt tbrand">Agora<small>by Stephen</small></b>' : '<button class="tb" data-act="topback" aria-label="Retour">‹</button><b class="tt">' + esc(shellTitle()) + '</b>') +
-    '<span class="tw" aria-hidden="true">' + new Array(15).join('<i></i>') + '</span>' +
+    '<span class="tw" aria-hidden="true">' + Array.from({length:14},function(_,i){return '<i style="animation-delay:'+((i*80)%900)+'ms;--h:'+(6+Math.round(Math.abs(Math.sin(i*.7))*18))+'px"></i>';}).join('') + '</span>' +
     (home ? '<button class="tb" data-act="settings" aria-label="Réglages">⚙</button>' : '') + '<button class="tb" data-act="theme-toggle" aria-label="Changer le thème">' + (isDarkNow() ? '☀' : '☾') + '</button>';
   shellBubble();
   shellBanner();

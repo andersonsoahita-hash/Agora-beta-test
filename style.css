@@ -946,3 +946,8 @@ button.pgp.exgc .exnum.pgn{align-self:center}
 #app .row .chip,#app .chips .chip{min-height:44px;padding:0 20px;font-size:16px;font-weight:700}
 #app p.demo,#app .foot,#app p.foot{font-size:12.5px;line-height:1.5;color:var(--muted);text-align:center;padding:0 10px}
 #top0 .tw i{opacity:.8;width:3px}
+/* Barres d'en-tête = v55 (.xw) : hauteurs en sinus, battement décalé */
+@keyframes xw{0%,100%{transform:scaleY(.35);opacity:.55}50%{transform:scaleY(1);opacity:1}}
+#top0 .tw{width:auto;height:28px;gap:3px;align-items:flex-end;padding:0;overflow:visible}
+#top0 .tw i,#top0 .tw i:nth-child(n){width:3px;height:var(--h,12px);border-radius:3px;background:linear-gradient(to top,var(--accent),var(--gold));transform-origin:bottom;opacity:.9;animation:xw 1.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){#top0 .tw i{animation:none}}
