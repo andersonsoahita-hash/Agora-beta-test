@@ -536,3 +536,21 @@ details.plus0>summary b{font-size:1rem}
 #app .exlist .cfc small{display:flex;align-items:center;gap:8px}
 .lvp{font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid rgba(255,255,255,.35);color:#fff;background:rgba(0,0,0,.25)}
 #app .grpback{display:none!important}#app .exlist .cfc{height:calc(100dvh - 350px)}
+
+/* Harmonie v55 : gouttières, bandeau, barre du haut, session plein écran */
+body{margin:0}#app{padding-left:0;padding-right:0}
+.pgh0{background:linear-gradient(150deg,rgba(150,32,16,.85),rgba(46,12,8,.9));border-radius:26px;padding:16px 20px;border:1px solid rgba(255,150,110,.18);box-shadow:none}
+.pgh0 .eyebrow{color:var(--gold,#e9b44c);font-weight:800}
+.pgh0 p{font-size:1.02rem;color:#ffe9de}
+#top0 .tt{font-family:Fraunces,Georgia,serif;font-size:1.45rem;font-weight:700}
+#top0 .tw{height:34px;gap:3px}
+#top0 .tw i{width:4px;background:linear-gradient(180deg,#f0aa3c,#e8482c);opacity:1}
+#top0 .tb[data-act=topback]{color:var(--gold,#e9b44c);font-size:1.5rem}
+body.sess #top0,body.sess .tabbar,body.sess .pgh0{display:none!important}
+body.sess.hastop #app{padding-top:calc(14px + env(safe-area-inset-top,0px))}
+.sesbar{display:flex;align-items:center;gap:12px}
+#app .sesbar .sesx{flex:none;width:44px;height:44px;border-radius:50%;padding:0;display:grid;place-items:center;font-size:1.1rem;color:var(--fg);background:var(--surface);border:1px solid var(--line)}
+.sesbar .dash0{flex:1;margin:0}
+.sesd .lvp{margin-right:4px;color:var(--fg);border-color:var(--line);background:none}
+.sesh{font-size:2.1rem}
+.ses1 h2{border:1px solid var(--gold,#e9b44c);border-radius:18px;padding:16px;font-size:1.1rem;font-family:Fraunces,Georgia,serif;box-shadow:0 0 18px rgba(240,170,60,.22);margin:8px 0}

@@ -1,4 +1,4 @@
-window.AGORA_BUILD='dd35f721db';
+window.AGORA_BUILD='ebff3c7edd';
 /* ============================================================
    Analyse de la voix (signal) et du texte (transcription)
    Tout se calcule dans la page. Aucun audio n'est envoyé nulle part.
@@ -6212,14 +6212,14 @@ function pwaShell() {
   var home = view.tab === 'home' && !view.sub;
   el.innerHTML = (home ? '<span class="tlogo">' + LOGO + '</span><b class="tt tbrand">Agora<small>by Stephen</small></b>' : '<button class="tb" data-act="topback" aria-label="Retour">‹</button><b class="tt">' + esc(shellTitle()) + '</b>') +
     '<span class="tw" aria-hidden="true">' + new Array(15).join('<i></i>') + '</span>' +
-    '<button class="tb" data-act="settings" aria-label="Réglages">⚙</button><button class="tb" data-act="theme-toggle" aria-label="Changer le thème">' + (isDarkNow() ? '☀' : '☾') + '</button>';
+    (home ? '<button class="tb" data-act="settings" aria-label="Réglages">⚙</button>' : '') + '<button class="tb" data-act="theme-toggle" aria-label="Changer le thème">' + (isDarkNow() ? '☀' : '☾') + '</button>';
   shellBubble();
   shellBanner();
   shellFx(); setTimeout(shellFx, 60);
 }
 
 var BAN = {
-  studio: ['Studio', 'Choisis une catégorie, puis un exercice. Tu parles, l’appli t’écoute et t’aide à progresser.'],
+  studio: ['Ton atelier', 'Ici tu t’entraînes : parle à voix haute, filme-toi ou choisis un exercice. Chaque séance dure 1 à 3 minutes.'],
   course: ['Cours', 'Des leçons courtes, une idée à la fois, pour comprendre avant de pratiquer.'],
   orators: ['Orateurs', 'Les grands orateurs décortiqués : ce qu’ils font, et ce que tu peux leur emprunter.'],
   prep: ['Préparer', 'Écris et structure ton discours avant de le dire.'],
@@ -6276,6 +6276,7 @@ function shellBack() {
 
 /* ---------- après chaque affichage ---------- */
 function pwaAfterRender() {
+  try { document.body.classList.toggle('sess', view.tab === 'studio' && !view.sub && st.screen === 'ex' && st.type !== 'express'); } catch (e) {}
   try { pwaShell(); } catch (e) { errLog.push('shell: ' + (e && e.message)); }
   if (pwa.updPending && !st.rec && !st.timerOn && !st.busy) updShow();
   try {
@@ -6876,7 +6877,7 @@ function vStudio() {
   var grp0 = (D.exerciseGroups || []).filter(function (g) { return g.ids.indexOf(st.type) >= 0; })[0];
   var ambB = '<button class="card tap ambbtn' + (AGAMB.on() ? ' on' : '') + '" data-act="amb-toggle" aria-pressed="' + (AGAMB.on() ? 'true' : 'false') + '"><span>' + (AGAMB.on() ? '🎵' : '🔇') + '</span><b>Ambiance sonore · ' + AGAMB.name(st.type) + '</b><span class="muted small">' + (AGAMB.on() ? 'Activée, coupée quand tu enregistres' : 'Pour te mettre dans l’état d’esprit') + '</span></button>';
   var wv0 = '<div class="hw sw0" aria-hidden="true">' + new Array(37).join('<i></i>') + '</div>';
-  var h = '<div class="top" style="display:none"></div><div class="stack ses0"><button class="back grpback" data-act="st-screen" data-v="list" aria-label="Retour">‹</button><div class="dash0" aria-hidden="true"><i class="on"></i><i></i><i></i></div><div class="sesrow"><span class="eyebrow">' + esc(grp0 ? grp0.nom : 'Exercice') + '</span><button class="chg0" data-act="st-screen" data-v="list">Changer ›</button></div>' + wv0 + '<h1 class="sesh">' + esc(curEx ? curEx.nom : 'Choisir') + '</h1><p class="sesd">' + esc(t.aide || '') + '</p>';
+  var h = '<div class="top" style="display:none"></div><div class="stack ses0"><div class="sesbar"><button class="back sesx" data-act="st-screen" data-v="list" aria-label="Fermer">✕</button><div class="dash0" aria-hidden="true"><i class="on"></i><i></i><i></i></div></div><div class="sesrow"><span class="eyebrow">' + esc(grp0 ? grp0.nom : 'Exercice') + '</span><button class="chg0" data-act="st-screen" data-v="list">Changer ›</button></div>' + wv0 + '<h1 class="sesh">' + esc(curEx ? curEx.nom : 'Choisir') + '</h1><p class="sesd">' + (function () { try { var lv = exLevel(st.type); return '<span class="lvp l' + lv.lvl + '">' + esc(lv.name) + '</span> ' + (lv.next ? 'Encore ' + lv.left + ' séance' + (lv.left > 1 ? 's' : '') + ' pour « ' + TIER_NAMES[lv.lvl + 1] + ' ». ' : ''); } catch (e) { return ''; } })() + esc(t.aide || '') + '</p>';
   if (st.type === 'lecture') return h + '<div class="card stack"><div class="eyebrow">Avec la caméra</div><p class="muted small" style="margin:0">Lis un discours prêt à l’emploi au prompteur en te filmant : gestes, posture, regard et voix sont analysés.</p><button class="btn" data-act="gest-lec">🎥 Lire un discours avec la caméra</button></div>' + AGDISC.pickerHTML() + '</div>';
   h += '<div class="card stack ses1"><div class="eyebrow">Choisis ton thème</div>';
   if (st.type !== 'express') h += '<div class="row">' + D.durations.map(function (d) { return '<button class="chip' + (d === st.dur ? ' on' : '') + '" data-act="st-dur" data-v="' + d + '">' + durLabel(d) + '</button>'; }).join('') + '</div>';
