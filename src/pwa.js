@@ -410,6 +410,7 @@ function vSettings() {
   h += m('Version', 'v' + VERSION + ' · ' + esc(BUILD)) + m('Hors ligne', pwa.offlineReady ? 'prêt' : (('serviceWorker' in navigator) ? 'préparation…' : 'non disponible'), pwa.offlineReady ? 'tag-ok' : '') + m('Installée', isStandalone() ? 'oui' : 'non');
   h += '<div class="row">' + (pwa.updateReady ? '<button class="btn small" data-act="update-now">Mettre à jour maintenant</button>' : '<button class="btn small ghost" data-act="update-check">Rechercher une mise à jour</button>') + (pwa.installEvt && !isStandalone() ? '<button class="btn small" data-act="install">Installer</button>' : '') + '</div>';
   h += '<p class="muted small" style="margin:0">Mes données ne sont jamais touchées par une mise à jour.</p></div>';
+  h += '<div class="card stack"><h3>Remettre à zéro</h3><p class="muted small" style="margin:0">Efface sur cet appareil tes séances, points, leçons faites, objectifs, preuves, préparations et enregistrements. Ton accès et ton thème restent.</p>' + (pwa.resetAsk ? '<p class="small" style="margin:0"><b>Tout effacer ? Cette action est définitive.</b></p><div class="row"><button class="btn small" data-act="reset-yes">Oui, tout effacer</button><button class="btn small ghost" data-act="reset-no">Non, garder</button></div>' : '<button class="btn small ghost" data-act="reset-ask">Remettre à zéro</button>') + '</div>';
   h += '<div class="card stack"><h3>À propos</h3><p class="small" style="margin:0">Agora, l’art oratoire · <i>by Stephen</i>. Usage personnel : pas de compte, pas de paiement, aucune clé, aucun suivi. Polices : Dancing Script, DM Sans et Fraunces (licence OFL), hébergées dans l’appli.</p></div>';
   return h + '</div>';
 }
@@ -541,6 +542,12 @@ function pwaAfterRender() {
 /* ---------- actions ---------- */
 function pwaAct(act, v, el, ev) {
   switch (act) {
+    case 'reset-ask': pwa.resetAsk = true; render(); return true;
+    case 'reset-no': pwa.resetAsk = false; render(); return true;
+    case 'reset-yes':
+      try { var keep = { ab_em: 1, ab_tok: 1, ab_ok: 1, ab_theme: 1, ab_dev: 1 }; Object.keys(localStorage).forEach(function (k) { if (!keep[k] && /^(ab_|agt_)/.test(k)) localStorage.removeItem(k); }); } catch (e) {}
+      try { indexedDB.deleteDatabase('agora_b_db'); } catch (e) {}
+      pwa.resetAsk = false; setTimeout(function () { location.reload(); }, 300); return true;
     case 'settings': pwa.msg = ''; go('settings'); return true;
     case 'topback': shellBack(); return true;
     case 'theme-toggle': var nt = isDarkNow() ? 'light' : 'dark'; lsSet('ab_theme', nt); applyTheme(nt); pwaShell(); return true;
