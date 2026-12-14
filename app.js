@@ -1,4 +1,4 @@
-window.AGORA_BUILD='37e86018f2';
+window.AGORA_BUILD='2c011299ca';
 /* ============================================================
    Analyse de la voix (signal) et du texte (transcription)
    Tout se calcule dans la page. Aucun audio n'est envoyé nulle part.
@@ -4025,7 +4025,7 @@ function mins(d){var t=0;d.l.forEach(function(l){t+=isDir(l)?dirSec(l):words(l)/
 function fmt(m){return m<1.25?'1 min':(String(m).replace('.',',')+' min')}
 DATA.sections.sort(function(a,b){return a.t.localeCompare(b.t,'fr')});var SEC=null;
 function pickerHTML(){
-  if(!SEC){return '<div class="dc-card dc-pick"><div class="dc-eb2">Discours à jouer · '+DATA.discours.length+' discours</div><p class="dc-note" style="margin:2px 0 8px">Choisis une situation, puis un discours.</p><div class="dc-tiles">'+DATA.sections.map(function(s){var n=DATA.discours.filter(function(d){return d.s===s.id}).length;return '<button type="button" class="dc-tile" data-dcsec="'+s.id+'"><b>'+esc(s.t)+'</b><span>'+esc(s.d||'')+'</span><em>'+n+' discours ›</em></button>'}).join('')+'</div><p class="dc-note">Textes écrits pour s’entraîner : noms, lieux et chiffres inventés.</p></div>'}
+  if(!SEC){return '<div class="dc-card dc-pick"><div class="dc-eb2">Discours à jouer · '+DATA.discours.length+' discours</div><p class="dc-note" style="margin:2px 0 8px">Choisis une situation, puis un discours.</p><div class="dc-tiles">'+DATA.sections.map(function(s,i){var n=DATA.discours.filter(function(d){return d.s===s.id}).length;return '<button type="button" class="dc-tile pgp g'+(i%3)+'" data-dcsec="'+s.id+'"><span class="pgn">'+(i<9?'0':'')+(i+1)+'</span><span class="pgb"><b>'+esc(s.t)+'</b><span>'+esc(s.d||'')+'</span><span class="pgc"><em>'+n+' discours</em></span></span><i class="pga">›</i></button>'}).join('')+'</div><p class="dc-note">Textes écrits pour s’entraîner : noms, lieux et chiffres inventés.</p></div>'}
   var sec=DATA.sections.filter(function(s){return s.id===SEC})[0]||{t:'',d:''};
   var L=DATA.discours.filter(function(d){return d.s===SEC});
   return '<div class="dc-card dc-pick"><button type="button" class="dc-back" data-dcsec="">‹ Toutes les situations</button><div class="dc-eb2" style="margin-top:6px">'+esc(sec.t)+' · '+L.length+'</div><p class="dc-note" style="margin:2px 0 8px">'+esc(sec.d||'')+'</p><div class="dc-ls">'+L.map(function(d){return '<button type="button" class="dc-r" data-disc="'+d.id+'"><b>'+esc(d.t)+'</b><span>'+fmt(mins(d))+' · niv. '+d.n+(d.st?' · '+esc(d.st):'')+'</span><small>'+esc(d.but)+'</small></button>'}).join('')+'</div></div>';
