@@ -500,3 +500,11 @@ details.acc .accb>.card{border:0;box-shadow:none;background:none;padding:6px}
 .vcard0 h2 i{color:var(--gold,#e9b44c)}
 .vcard0 .btn{width:100%;margin-top:10px;background:linear-gradient(180deg,#ee5a3a,#d6402a);color:#fff;text-transform:uppercase;letter-spacing:.04em;font-weight:800;border-radius:14px;box-shadow:0 4px 0 #9d2a18;border:0}
 .exgcs{margin-top:4px}.stack>.seg0+.exhero{display:none}
+
+/* Studio v55 : numéro à gauche, texte à droite, flèche au bord (annule les anciennes règles .exgc) */
+button.pgp.exgc{min-height:0;padding:18px 16px;flex-direction:row;align-items:center}
+button.pgp.exgc .exnum.pgn{font-size:50px;margin:0;min-width:58px;align-self:flex-start;color:rgba(240,170,60,.9)}
+button.pgp.exgc b{font-size:23px}
+button.pgp.exgc .pgb{gap:5px}
+button.pgp.exgc .pgc{margin-top:6px}
+button.pgp.exgc .pga{position:static;margin:0;align-self:center;font-size:28px}
