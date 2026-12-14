@@ -391,3 +391,9 @@ body.sess.hastop #app{padding-top:calc(14px + env(safe-area-inset-top,0px))}
 .sesd .lvp{margin-right:4px;color:var(--fg);border-color:var(--line);background:none}
 .sesh{font-size:2.1rem}
 .ses1 h2{border:1px solid var(--gold,#e9b44c);border-radius:18px;padding:16px;font-size:1.1rem;font-family:Fraunces,Georgia,serif;box-shadow:0 0 18px rgba(240,170,60,.22);margin:8px 0}
+.warmc{display:grid;place-items:center;padding:18px 0}
+.warmring{width:190px;height:190px;border-radius:50%;display:grid;place-content:center;text-align:center;border:3px solid rgba(233,180,76,.5);background:radial-gradient(circle,rgba(232,72,44,.35),rgba(0,0,0,0) 70%)}
+.warmring.on{animation:wpulse 2.4s ease-in-out infinite;border-color:#e9b44c}
+.warmring b{font-family:Fraunces,Georgia,serif;font-size:4rem;line-height:1}
+.warmring small{color:var(--muted)}
+@keyframes wpulse{50%{transform:scale(1.07);box-shadow:0 0 40px rgba(240,170,60,.4)}}

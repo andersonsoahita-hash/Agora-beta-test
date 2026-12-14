@@ -807,3 +807,40 @@ function pwaBoot() {
 })();
 
 (function(){['gesturestart','gesturechange','gestureend'].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault()},{passive:false})});var lt=0;document.addEventListener('touchend',function(e){var n=Date.now();if(n-lt<350&&e.target.closest&&!e.target.closest('input,textarea,select'))e.preventDefault();lt=n},{passive:false});document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false})})();
+
+/* ---------- Échauffement (routines guidées, comme v55) ---------- */
+var WARM = {
+  'w-visage': ['Échauffement du visage', 'Visage, bâillement, lèvres, langue et souffle : six gestes pour réveiller ta bouche.', [['Réveiller le visage', 'Fronce tout le visage, puis ouvre grand les yeux et la bouche. Alterne.', 16], ['Le bâillement', 'Bâille en grand, mâchoire relâchée. Laisse sortir le son.', 16], ['Sourire et « ou »', 'Sourire large sur « i », lèvres en avant sur « ou ». Lentement.', 18], ['Les lèvres qui vibrent', 'Fais vibrer les lèvres : brrr, sans forcer.', 12], ['La langue', 'Trace un grand cercle avec la langue, dans la bouche, des deux côtés.', 18], ['Souffle long', 'Inspire 4 secondes, expire 6 secondes sur « ssss ».', 20]]],
+  'w-machoire': ['Mâchoire et lèvres', 'Relâcher la mâchoire et assouplir les lèvres avant de parler.', [['Relâcher la mâchoire', 'Pose les doigts sous les pommettes, masse en cercles.', 14], ['Mâchoire sur le côté', 'Fais glisser la mâchoire à gauche, à droite, sans dents serrées.', 16], ['Le bâillement', 'Bâille en grand, trois fois.', 14], ['Les lèvres qui vibrent', 'Brrr pendant dix secondes.', 12]]],
+  'w-souffle': ['Souffle', 'Respirer par le ventre et tenir l’air pour parler longtemps.', [['Respiration ventre', 'Une main sur le ventre : il se gonfle à l’inspiration.', 20], ['Expiration sur « s »', 'Inspire 4 s, souffle 8 s sur « ssss », régulier.', 24], ['Un son long', 'Inspire, puis tiens un « a » doux, le plus longtemps possible.', 20]]],
+  'w-voix': ['Voix posée', 'Une voix posée commence par un souffle calme.', [['Respiration ventre', 'Une main sur le ventre : il se gonfle à l’inspiration.', 20], ['Expiration sur « s »', 'Inspire 4 s, souffle 8 s sur « ssss », régulier.', 24], ['Un son long', 'Inspire, puis tiens un « a » doux, le plus longtemps possible.', 20]]]
+};
+(function () {
+  try {
+    var ids = Object.keys(WARM);
+    ids.forEach(function (k) { if (!D.exerciseTypes.some(function (x) { return x.id === k; })) D.exerciseTypes.push({ id: k, nom: WARM[k][0], modele: 'Guidé', aide: WARM[k][1], sujets: [''], warm: true }); });
+    if (D.exerciseGroups && !D.exerciseGroups.some(function (g) { return g.id === 'echauffement'; })) D.exerciseGroups.unshift({ id: 'echauffement', nom: 'Échauffement', d: 'Visage, mâchoire, souffle et voix : prépare ton corps avant de parler.', ids: ids });
+  } catch (e) {}
+})();
+var warm = { k: null, i: 0, left: 0, on: false, t: null };
+function warmStop() { if (warm.t) { clearInterval(warm.t); warm.t = null; } warm.on = false; }
+function vWarm() {
+  var W = WARM[st.type]; if (!W) return '';
+  if (warm.k !== st.type) { warmStop(); warm.k = st.type; warm.i = 0; warm.left = W[2][0][2]; }
+  var steps = W[2], s = steps[warm.i], done = warm.i >= steps.length;
+  var h = '<div class="top" style="display:none"></div><div class="stack ses0"><div class="sesbar"><button class="back sesx" data-act="warm-close" aria-label="Fermer">✕</button><div class="dash0" aria-hidden="true">' + steps.map(function (x, n) { return '<i class="' + (n <= warm.i ? 'on' : '') + '"></i>'; }).join('') + '</div></div><div class="sesrow"><span class="eyebrow">Échauffement</span><span class="eyebrow">' + Math.min(warm.i + 1, steps.length) + ' / ' + steps.length + '</span></div>';
+  if (done) return h + '<h1 class="sesh">Bien chaud !</h1><p class="sesd">Ta bouche et ton souffle sont prêts. Tu peux enchaîner avec un exercice.</p><button class="btn" data-act="warm-close">Choisir un exercice</button></div>';
+  return h + '<div class="warmc" id="warmc"><div class="warmring' + (warm.on ? ' on' : '') + '"><b id="warmleft">' + warm.left + '</b><small>s</small></div></div><h1 class="sesh">' + esc(s[0]) + '</h1><p class="sesd">' + esc(s[1]) + '</p><button class="btn" data-act="warm-go">' + (warm.on ? 'Pause' : 'Démarrer') + '</button><button class="btn ghost" data-act="warm-next">' + (warm.i + 1 >= steps.length ? 'Terminer' : 'Suivant ›') + '</button></div>';
+}
+function warmAct(a) {
+  var W = WARM[st.type]; if (!W && a !== 'warm-close') return;
+  if (a === 'warm-close') { warmStop(); warm.k = null; st.screen = 'list'; render(); window.scrollTo(0, 0); return; }
+  if (a === 'warm-next') { warmStop(); warm.i++; warm.left = warm.i < W[2].length ? W[2][warm.i][2] : 0; if (warm.i >= W[2].length) { try { touchDay(); addXp(5); persist(); } catch (e) {} } render(); return; }
+  if (a === 'warm-go') {
+    if (warm.on) { warmStop(); render(); return; }
+    warm.on = true; warm.t = setInterval(function () {
+      warm.left--; var el = document.getElementById('warmleft'); if (el) el.textContent = Math.max(0, warm.left);
+      if (warm.left <= 0) { warmStop(); if (navigator.vibrate) try { navigator.vibrate(60); } catch (e) {} warmAct('warm-next'); }
+    }, 1000); render();
+  }
+}

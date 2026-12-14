@@ -325,6 +325,7 @@ function vStudio() {
   if (st.screen === 'list') { var top0 = '<div class="top" style="display:none"></div>';
     var intro0 = st.exGroup ? '' : gestHero() + '<div class="card vcard0"><div class="eyebrow">Sans caméra, juste ta voix</div><h2>Ta voix, <i>mesurée.</i></h2><p class="muted">Une minute à voix haute : rythme, pauses, mots parasites.</p><button class="btn" data-act="st-screen" data-v="ex">Commencer · 1 min</button></div><div><div class="eyebrow">Exercices</div><p class="muted" style="margin:4px 0 0">Fais défiler les catégories vers le haut ou le bas, touche celle qui te parle.</p></div>';
     return top0 + '<div class="stack">' + exResume() + intro0 + exListHtml() + '</div>'; }
+  if (typeof WARM !== 'undefined' && WARM[st.type]) return vWarm();
   if (!st.sujet) newSubject();
   var t = byId(D.exerciseTypes, st.type);
   var curEx = byId(exOrdered(), st.type);
@@ -737,6 +738,7 @@ document.addEventListener('click', function (ev) {
     case 'hfil': hFil = v || 'all'; render(); break;
     case 'open-session': view = { tab: 'studio', sub: { result: v } }; render(); window.scrollTo(0, 0); break;
     case 'st-screen': if (st.rec || st.timerOn) break; st.screen = v; render(); window.scrollTo(0, 0); break;
+    case 'warm-close': case 'warm-next': case 'warm-go': warmAct(act); break;
     case 'st-type': setExType(v); render(); window.scrollTo(0, 0); break;
     case 'st-group': if (v === 'banque') { st.screen = 'bank'; render(); window.scrollTo(0, 0); break; } st.exGroup = v || null; render(); window.scrollTo(0, 0); break;
     case 'st-mode': st.mode = v; render(); break;
