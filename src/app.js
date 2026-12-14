@@ -555,7 +555,24 @@ function slim(sig) { var s = JSON.parse(JSON.stringify(sig)); s.pauses.list = s.
 function autoGoals() { /* les objectifs sont cochés à la main */ }
 
 /* ---------- RÉSULTATS ---------- */
+function smoothSeries(v, kind) {
+  var a = [], i, j, k, last = -1, N = v.length;
+  for (i = 0; i < N; i++) { var x = v[i]; a.push(x == null || (kind === 'env' && x === 0) ? null : x); }
+  var first = a.findIndex(function (x) { return x != null; }); if (first < 0) return v;
+  for (i = 0; i < N; i++) {
+    if (a[i] != null) { last = i; continue; }
+    if (last < 0) { a[i] = a[first]; continue; }
+    for (j = i; j < N && a[j] == null; j++);
+    if (j >= N) { a[i] = a[last]; continue; }
+    a[i] = a[last] + (a[j] - a[last]) * (i - last) / (j - last);
+  }
+  var step = Math.max(1, Math.round(N / 140)), o = [];
+  for (i = 0; i < N; i += step) { var sum = 0, c = 0; for (k = i; k < Math.min(N, i + step); k++) { sum += a[k]; c++; } o.push(sum / c); }
+  var r = o.map(function (x, q) { var l = o[Math.max(0, q - 1)], rr = o[Math.min(o.length - 1, q + 1)]; return (l + 2 * x + rr) / 4; });
+  return r;
+}
 function chart(vals, kind) {
+  vals = smoothSeries(vals, kind);
   var n = vals.length; if (n < 2) return '';
   var W = 300, H = 100, min = Infinity, max = -Infinity, i;
   for (i = 0; i < n; i++) if (vals[i] != null) { min = Math.min(min, vals[i]); max = Math.max(max, vals[i]); }
