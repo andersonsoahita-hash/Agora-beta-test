@@ -1,4 +1,4 @@
-window.AGORA_BUILD='8156f9e0ae';
+window.AGORA_BUILD='924e09063a';
 /* ============================================================
    Analyse de la voix (signal) et du texte (transcription)
    Tout se calcule dans la page. Aucun audio n'est envoyé nulle part.
@@ -4311,7 +4311,7 @@ function open(lesson){
   if(!lesson)return;close();CUR=lesson;SLD=genSlides(lesson,'');LS={rv:{}};
   host=document.createElement('div');host.id='slO';host.setAttribute('role','dialog');host.setAttribute('aria-label','Diaporama');
   root=host.attachShadow({mode:'open'});
-  root.innerHTML='<style>'+CSS+SHELL+'</style><div id="lv" class="on"><div class="vw-top"><button class="vx" id="lvx" type="button" aria-label="Fermer la leçon">&#10005;</button><div class="vt"><b id="lvt"></b><span id="lvc"></span></div><span class="vnet" id="lvnet"></span></div><div class="vpg"><i id="lvpg"></i></div><div class="stg" id="lstg"></div><div class="vnav"><button class="btn ghost" id="lvp" type="button">Précédent</button><button class="btn ghost" id="lvau" type="button">Écouter</button><button class="btn" id="lvn" type="button">Suivant</button></div></div>';
+  root.innerHTML='<style>'+CSS+SHELL+'.vt b{font-family:"Hanken Grotesk",system-ui,sans-serif;font-weight:500;font-size:14px}.vt span{font-size:14px;color:#bba698}#lvpg{display:none}.vw-top{background:transparent}'+'</style><div id="lv" class="on"><div class="vw-top"><button class="vx" id="lvx" type="button" aria-label="Fermer la leçon">&#10005;</button><div class="vt"><b id="lvt"></b><span id="lvc"></span></div><span class="vnet" id="lvnet"></span></div><div class="vpg"><i id="lvpg"></i></div><div class="stg" id="lstg"></div><div class="vnav"><button class="btn ghost" id="lvp" type="button">Précédent</button><button class="btn ghost" id="lvau" type="button">Écouter</button><button class="btn" id="lvn" type="button">Suivant</button></div></div>';
   document.body.appendChild(host);document.body.style.overflow='hidden';
   lstg=$('#lstg');$('#lvt').textContent=lesson.titre;
   root.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;
@@ -7226,7 +7226,7 @@ function vCourse() {
       var cx = CX[i % 5], y = 52 + 112 * i;
       if (i) { var px = CX[(i - 1) % 5]; d += ' C' + px + ' ' + (y - 56) + ' ' + cx + ' ' + (y - 56) + ' ' + cx + ' ' + y; }
       var done = !!S.done[l.id], cur = !done && !curSet; if (cur) curSet = true;
-      nodes += '<button class="pn ' + (done ? 'done' : cur ? 'cur' : '') + '" style="left:' + (cx - 28) + 'px;top:' + (24 + 112 * i) + 'px" data-act="lesson" data-v="' + l.id + '"><span class="pc">' + (done ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>' : esc(l.n)) + '</span><span class="pl ' + (cx >= 170 ? 'l' : 'r') + '"><small>' + (done ? 'Terminé' : 'Leçon') + ' · ' + l.min + ' min</small><b>' + esc(l.titre) + '</b></span></button>';
+      nodes += '<button class="pn ' + (done ? 'done' : cur ? 'cur' : '') + '" style="left:' + (cx - 28) + 'px;top:' + (24 + 112 * i) + 'px" data-act="lesson" data-v="' + l.id + '" data-slopen="' + l.id + '"><span class="pc">' + (done ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>' : esc(l.n)) + '</span><span class="pl ' + (cx >= 170 ? 'l' : 'r') + '"><small>' + (done ? 'Terminé' : 'Leçon') + ' · ' + l.min + ' min</small><b>' + esc(l.titre) + '</b></span></button>';
     });
     h += '<details class="mod"' + (first ? ' open' : '') + '><summary><span><span class="eyebrow">' + esc(mo.tome) + '</span><br><b style="font:600 19px var(--serif)">' + esc(mo.titre) + '</b></span><span class="muted">' + dn + ' / ' + ls.length + '</span></summary><p class="muted small" style="margin:0 0 6px">' + esc(mo.sous) + '</p><div class="path" style="height:' + H + 'px"><svg width="340" height="' + H + '"><path d="' + d + '" fill="none" stroke="var(--edge)" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/></svg>' + nodes + '</div>';
     if (mo.id === 'er') h += '<div class="row" style="margin-top:10px"><button class="btn small ghost" data-act="erist-open">Les 38 fiches</button><button class="btn small ghost" data-act="erist-quiz">Quiz global</button></div>';
