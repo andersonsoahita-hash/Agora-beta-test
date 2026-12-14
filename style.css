@@ -471,3 +471,24 @@ details.acc[open]>summary i{transform:rotate(180deg)}
 details.acc .accb{padding:0 10px 12px;display:flex;flex-direction:column;gap:10px}
 details.acc .accb>.card{border:0;box-shadow:none;background:none;padding:6px}
 .qkl{font-size:.64rem;letter-spacing:-.01em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qk{gap:2px}
+
+/* Cours v55 */
+.crs0{padding:18px}
+.crs0 .bar{height:14px;border-radius:99px}
+.crs1{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;width:100%}
+.crs1 b{font-size:1.02rem}.crs1 p{margin:6px 0 0}.crs1 i{font-style:normal;color:var(--muted);font-size:1.3rem}
+.callout.info{border:1px solid var(--line);border-left:3px solid var(--gold,#e9b44c);border-radius:14px;background:var(--surface)}
+
+/* Orateurs v55 */
+#app .orc{padding:12px 14px;gap:12px;align-items:center}
+.orch{font-style:normal;color:var(--muted);font-size:1.3rem;margin-left:auto}
+#app .orc h3{font-size:1.02rem;margin:2px 0 0}
+#app .hscroll .chip{border:1px solid rgba(233,180,76,.5);background:transparent;border-radius:99px}
+#app .hscroll .chip.on{background:rgba(233,180,76,.16);color:var(--gold,#e9b44c);border-color:var(--gold,#e9b44c)}
+
+/* Préparer / Preuves v55 : pastilles actives dorées, bouton rouge */
+#app .chip{border:1px solid rgba(233,180,76,.4);background:var(--surface);color:var(--fg);font-weight:700;border-radius:99px}
+#app .chip.on{background:var(--surface);color:var(--fg);border:2px solid var(--gold,#e9b44c);box-shadow:0 0 0 3px rgba(233,180,76,.15)}
+#app .pf .btn:not(.ghost):not(.small),#app .stack>.btn:not(.ghost):not(.small){background:linear-gradient(180deg,#ee5a3a,#d6402a);color:#fff;text-transform:uppercase;letter-spacing:.04em;font-weight:800;border-radius:14px;box-shadow:0 4px 0 #9d2a18}
+#app .btn[data-act=prep-go],#app .btn[data-act=prep-studio],#app .btn[data-act=brief],#app .btn[data-act=proof-add]{background:linear-gradient(180deg,#ee5a3a,#d6402a);color:#fff;text-transform:uppercase;letter-spacing:.04em;font-weight:800;border-radius:14px;box-shadow:0 4px 0 #9d2a18;border:0}
+#app .btn[data-act=prep-go]{width:100%}

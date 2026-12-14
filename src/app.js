@@ -595,7 +595,9 @@ function vCourse() {
   if (view.sub === 'erist') return vErist();
   if (view.sub === 'erist-quiz') return vEristQuiz();
   if (view.sub) return vLesson(view.sub);
-  var h = '<div class="top"><h1>Cours</h1><span class="pill">' + D.lessons.filter(function (l) { return S.done[l.id]; }).length + ' / ' + D.lessons.length + '</span></div>';
+  var dn0 = D.lessons.filter(function (l) { return S.done[l.id]; }).length;
+  var h = '<div class="top" style="display:none"><h1>Cours</h1></div><div class="card crs0"><div class="row" style="justify-content:space-between"><span class="muted">Progression</span><b>' + dn0 + ' / ' + D.lessons.length + '</b></div><div class="bar" style="margin-top:10px"><i style="width:' + Math.max(2, Math.round(100 * dn0 / D.lessons.length)) + '%"></i></div></div>';
+  h += '<button class="card tap crs1" data-act="erist-open"><div><b>Éristique : les 38 fiches</b><p class="muted small">Reconnaître et contrer les ruses d’un débat, avec quiz.</p></div><i>›</i></button>';
   h += '<div class="callout info" style="margin-bottom:14px">Les chapitres 1 à 15 reprennent ton Tome I. Les chapitres 16 à 48, les leçons « Argumenter » et les bonus suivent le plan de ton livre ; ils sont rédigés par l’appli à partir des sources citées et seront à remplacer par tes Tomes II et III.</div><div class="stack">';
   var lastTome = '';
   D.modules.forEach(function (mo) {
@@ -671,7 +673,7 @@ function vOrators() {
   h += '<button class="card tap" data-act="type-open"><div class="eyebrow">Ton type d’orateur</div><h3>' + (A2 ? esc(A2.nom) : 'Découvrir mon type') + '</h3><p class="muted small" style="margin:6px 0 0">' + (A2 ? esc(A2.formule) + ' · refaire le test' : '8 questions. Modèle propre à l’appli, pas une typologie scientifique.') + '</p></button>';
   h += '<div class="hscroll">' + tags.map(function (t) { return '<button class="chip' + (oFilter === t ? ' on' : '') + '" data-act="o-filter" data-v="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div>';
   D.orators.filter(function (o) { return oFilter === 'Tous' || o.tags.indexOf(oFilter) >= 0; }).forEach(function (o) {
-    h += '<button class="card tap orc" data-act="orator" data-v="' + o.id + '"><span class="av" aria-hidden="true">' + esc(o.nom.split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join('')) + '</span><div class="orb"><div class="eyebrow">' + esc(o.epoque) + ' · ' + esc(o.lieu) + '</div><h3>' + esc(o.nom) + '</h3><p class="muted small" style="margin:4px 0 0">' + esc(o.discours.titre) + ' · ' + esc(D.archetypes[o.archetype].nom) + '</p></div></button>';
+    h += '<button class="card tap orc" data-act="orator" data-v="' + o.id + '"><span class="av" aria-hidden="true">' + esc(o.nom.split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join('')) + '</span><div class="orb"><div class="eyebrow">' + esc(o.epoque) + ' · ' + esc(o.lieu) + '</div><h3>' + esc(o.nom) + '</h3><p class="muted small" style="margin:4px 0 0">' + esc(o.discours.titre) + ' · ' + esc(D.archetypes[o.archetype].nom) + '</p></div><i class="orch">›</i></button>';
   });
   h += '<div class="small muted">Les « techniques » et l’archétype associé à chaque orateur sont une lecture pédagogique de l’appli.</div></div>';
   return h;
