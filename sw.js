@@ -1,5 +1,5 @@
 /* Agora — service worker (généré par build.js, ne pas éditer à la main) */
-const CACHE = 'abeta-54870f6d16';
+const CACHE = 'abeta-ecd8780144';
 const FILES = [
  "./",
  "index.html",

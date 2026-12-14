@@ -815,3 +815,6 @@ mark.vag,.lg .vag{background:rgba(110,150,230,.28)}
 #cdov .rv-in span{font-size:13px;color:var(--muted)}
 #cdov .rv-dots{width:70%;border-top:3px dotted rgba(226,73,47,.6)}
 .cfhint{display:none}
+:root[data-theme="light"] .pgh0 p,:root[data-theme="light"] #app .pgh0 p{color:#3a1a14!important}
+:root[data-theme="light"] .pgh0 .eyebrow{color:#b5341e}
+:root[data-theme="light"] .pgh0{background:linear-gradient(165deg,#fff4ef,#fbe3da);border-color:rgba(181,52,30,.22);box-shadow:0 10px 26px rgba(120,40,20,.12)}
