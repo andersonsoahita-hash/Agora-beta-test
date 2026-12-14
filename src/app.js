@@ -713,8 +713,8 @@ function vOrators() {
 function vOrator(id) {
   var o = byId(D.orators, id); if (!o) return '';
   var ar = D.archetypes[o.archetype];
-  var h = '<div class="top"><button class="btn small ghost" data-act="orators-back">← Orateurs</button></div><div class="stack">';
-  h += '<div><div class="eyebrow">' + esc(o.epoque) + ' · ' + esc(o.lieu) + '</div><h1>' + esc(o.nom) + '</h1></div>';
+  var h = '<div class="top" style="display:none"><button class="btn small ghost" data-act="orators-back">← Orateurs</button></div><div class="stack">';
+  h += '<div class="otags">' + [].concat(o.tags || []).slice(0, 2).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>';
   h += '<div class="card"><div class="eyebrow">' + esc(o.genre) + '</div><h3>' + esc(o.discours.titre) + '</h3><p class="muted small">' + esc(o.discours.date) + ' · ' + esc(o.discours.cadre) + '</p><p>' + esc(o.contexte) + '</p><p class="muted small" style="margin:0">' + esc(o.parcours) + '</p></div>';
   if (o.oeuvres) h += '<div class="card"><h3>Ses livres</h3>' + o.oeuvres.map(function (w) { return '<p style="margin:0 0 8px"><b>' + esc(w.titre) + '</b> <span class="muted small">(' + esc(w.date) + ')</span>' + (w.note ? '<br><span class="small">' + esc(w.note) + '</span>' : '') + '</p>'; }).join('') + '</div>';
   if (o.id === 'schopenhauer') h += '<button class="btn" data-act="lesson" data-v="e0">Suivre le cours sur ses 38 stratagèmes</button>';

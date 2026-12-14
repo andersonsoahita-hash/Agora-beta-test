@@ -1,4 +1,4 @@
-window.AGORA_BUILD='902ce12816';
+window.AGORA_BUILD='8156f9e0ae';
 /* ============================================================
    Analyse de la voix (signal) et du texte (transcription)
    Tout se calcule dans la page. Aucun audio n'est envoyé nulle part.
@@ -6206,6 +6206,7 @@ function fillSettings() {
 function isDarkNow() { var t = themePref(); if (t === 'dark') return true; if (t === 'light') return false; try { return window.matchMedia('(prefers-color-scheme:dark)').matches; } catch (e) { return true; } }
 function shellTitle() {
   if (view.tab === 'studio' && !view.sub && st.screen === 'list' && st.exGroup) { var g0 = (D.exerciseGroups || []).filter(function (g) { return g.id === st.exGroup; })[0]; if (g0) return g0.nom; }
+  if (view.tab === 'orators' && view.sub && view.sub !== 'type') { var o0 = byId(D.orators, view.sub); if (o0) return o0.nom; }
   if (view.tab === 'settings') return 'Réglages';
   for (var i = 0; i < TABS.length; i++) if (TABS[i][0] === view.tab) return view.tab === 'home' ? 'Agora' : TABS[i][1];
   return 'Agora';
@@ -6234,7 +6235,8 @@ var BAN = {
 function shellBanner() {
   var app = document.getElementById('app'); if (!app) return;
   var o = app.querySelector('.pgh0'); if (o) o.remove();
-  var b = BAN[view.tab]; if (!b || view.sub) return;
+  var b = BAN[view.tab];
+  if (view.tab === 'orators' && view.sub && view.sub !== 'type') { var o1 = byId(D.orators, view.sub); if (o1) b = [o1.epoque + ' · ' + o1.lieu, 'Lis ce discours au prompteur, puis repère la technique qui le rend mémorable.']; else return; } else if (!b || view.sub) return;
   if (view.tab === 'studio' && st.screen === 'list' && st.exGroup) { var g1 = (D.exerciseGroups || []).filter(function (g) { return g.id === st.exGroup; })[0]; if (g1) b = ['Catégorie', g1.d + ' Touche un exercice pour le lancer.']; }
   var d = document.createElement('div'); d.className = 'pgh0'; d.innerHTML = '<div class="eyebrow">' + esc(b[0]) + '</div><p>' + esc(b[1]) + '</p>';
   app.insertBefore(d, app.firstChild); shellScroll();
@@ -7300,8 +7302,8 @@ function vOrators() {
 function vOrator(id) {
   var o = byId(D.orators, id); if (!o) return '';
   var ar = D.archetypes[o.archetype];
-  var h = '<div class="top"><button class="btn small ghost" data-act="orators-back">← Orateurs</button></div><div class="stack">';
-  h += '<div><div class="eyebrow">' + esc(o.epoque) + ' · ' + esc(o.lieu) + '</div><h1>' + esc(o.nom) + '</h1></div>';
+  var h = '<div class="top" style="display:none"><button class="btn small ghost" data-act="orators-back">← Orateurs</button></div><div class="stack">';
+  h += '<div class="otags">' + [].concat(o.tags || []).slice(0, 2).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>';
   h += '<div class="card"><div class="eyebrow">' + esc(o.genre) + '</div><h3>' + esc(o.discours.titre) + '</h3><p class="muted small">' + esc(o.discours.date) + ' · ' + esc(o.discours.cadre) + '</p><p>' + esc(o.contexte) + '</p><p class="muted small" style="margin:0">' + esc(o.parcours) + '</p></div>';
   if (o.oeuvres) h += '<div class="card"><h3>Ses livres</h3>' + o.oeuvres.map(function (w) { return '<p style="margin:0 0 8px"><b>' + esc(w.titre) + '</b> <span class="muted small">(' + esc(w.date) + ')</span>' + (w.note ? '<br><span class="small">' + esc(w.note) + '</span>' : '') + '</p>'; }).join('') + '</div>';
   if (o.id === 'schopenhauer') h += '<button class="btn" data-act="lesson" data-v="e0">Suivre le cours sur ses 38 stratagèmes</button>';

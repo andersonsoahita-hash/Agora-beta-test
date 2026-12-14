@@ -596,3 +596,8 @@ mark.vag,.lg .vag{background:rgba(110,150,230,.28)}
 #app .row:has(>[data-act=again]){display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #app .row:has(>[data-act=again]) .btn{width:100%;justify-content:center}
 #app .row:has(>[data-act=again]) [data-act=sess-del]{grid-column:1/-1}
+
+/* Page orateur v55 */
+.otags{display:flex;gap:14px;font:700 14px var(--sans);color:var(--gold);margin:-2px 0 2px}
+#app .card .eyebrow+h3{font:600 22px var(--serif);margin:4px 0 6px;letter-spacing:-.01em}
+#app .card h3{font-family:var(--serif)}
