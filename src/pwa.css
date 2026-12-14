@@ -329,3 +329,11 @@ details.acc .accb>.card{border:0;box-shadow:none;background:none;padding:6px}
 #app .pf .btn:not(.ghost):not(.small),#app .stack>.btn:not(.ghost):not(.small){background:linear-gradient(180deg,#ee5a3a,#d6402a);color:#fff;text-transform:uppercase;letter-spacing:.04em;font-weight:800;border-radius:14px;box-shadow:0 4px 0 #9d2a18}
 #app .btn[data-act=prep-go],#app .btn[data-act=prep-studio],#app .btn[data-act=brief],#app .btn[data-act=proof-add]{background:linear-gradient(180deg,#ee5a3a,#d6402a);color:#fff;text-transform:uppercase;letter-spacing:.04em;font-weight:800;border-radius:14px;box-shadow:0 4px 0 #9d2a18;border:0}
 #app .btn[data-act=prep-go]{width:100%}
+
+/* Studio v55 : carte voix */
+.vcard0{border:1.5px solid rgba(233,180,76,.7);border-radius:22px;padding:18px}
+.vcard0 .eyebrow{color:var(--gold,#e9b44c)}
+.vcard0 h2{font-family:Fraunces,serif;font-size:1.7rem;margin:6px 0}
+.vcard0 h2 i{color:var(--gold,#e9b44c)}
+.vcard0 .btn{width:100%;margin-top:10px;background:linear-gradient(180deg,#ee5a3a,#d6402a);color:#fff;text-transform:uppercase;letter-spacing:.04em;font-weight:800;border-radius:14px;box-shadow:0 4px 0 #9d2a18;border:0}
+.exgcs{margin-top:4px}.stack>.seg0+.exhero{display:none}

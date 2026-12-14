@@ -1,4 +1,4 @@
-window.AGORA_BUILD='1c60b91db5';
+window.AGORA_BUILD='6c3f1f2e32';
 /* ============================================================
    Analyse de la voix (signal) et du texte (transcription)
    Tout se calcule dans la page. Aucun audio n'est envoyé nulle part.
@@ -6855,7 +6855,9 @@ function vStudio() {
   if (view.sub && view.sub.result) return vResult(view.sub.result);
   if (!st.screen) st.screen = 'list';
   if (st.screen === 'bank') return vBank();
-  if (st.screen === 'list') return '<div class="top tcol"><button class="back" data-act="st-screen" data-v="ex" aria-label="Retour">‹ Retour</button><h1>Exercices</h1></div><div class="stack">' + exResume() + exListHtml() + '</div>';
+  if (st.screen === 'list') var top0 = st.exGroup ? '<div class="top tcol"><button class="back" data-act="st-screen" data-v="ex" aria-label="Retour">‹ Retour</button><h1>Exercices</h1></div>' : '<div class="top" style="display:none"></div>';
+    var intro0 = st.exGroup ? '' : gestHero() + '<div class="card vcard0"><div class="eyebrow">Sans caméra, juste ta voix</div><h2>Ta voix, <i>mesurée.</i></h2><p class="muted">Une minute à voix haute : rythme, pauses, mots parasites.</p><button class="btn" data-act="st-screen" data-v="ex">Commencer · 1 min</button></div><div><div class="eyebrow">Exercices</div><p class="muted" style="margin:4px 0 0">Fais défiler les catégories vers le haut ou le bas, touche celle qui te parle.</p></div>';
+    return top0 + '<div class="stack">' + exResume() + intro0 + exListHtml() + '</div>';
   if (!st.sujet) newSubject();
   var t = byId(D.exerciseTypes, st.type);
   var curEx = byId(exOrdered(), st.type);
