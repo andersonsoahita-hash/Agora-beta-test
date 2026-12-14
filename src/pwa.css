@@ -601,3 +601,15 @@ mark.vag,.lg .vag{background:rgba(110,150,230,.28)}
 .otags{display:flex;gap:14px;font:700 14px var(--sans);color:var(--gold);margin:-2px 0 2px}
 #app .card .eyebrow+h3{font:600 22px var(--serif);margin:4px 0 6px;letter-spacing:-.01em}
 #app .card h3{font-family:var(--serif)}
+
+/* Leçon et quiz v55 */
+#quizBox h3{font:600 24px/1.25 var(--serif);letter-spacing:-.01em;margin:6px 0 12px}
+#quizBox .opt{display:block;width:100%;text-align:left;padding:14px 16px;margin:0 0 10px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:400 17px/1.35 var(--sans)}
+#quizBox .opt.good{border-color:#6fbf93;background:rgba(111,191,147,.12)}
+#quizBox .opt.badc{border-color:var(--accent);background:rgba(226,73,47,.1)}
+#quizBox .btn.small{width:100%;min-height:48px;margin-top:6px;font-size:14.5px}
+#quizBox p.small{font-size:15px;color:var(--muted)}
+.card.prose h3{font:600 22px var(--serif);letter-spacing:-.01em}
+.box{border-radius:24px}
+.box b{font:700 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase}
+#quizBox .btn.small,.box .btn.small{text-transform:uppercase;letter-spacing:.06em;font-weight:800;box-shadow:0 5px 0 #8c2412;border-radius:16px}
