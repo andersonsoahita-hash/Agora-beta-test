@@ -251,7 +251,7 @@ function exListHtml() {
   if (!G.length) { var f = '<div class="exlist">'; all.forEach(function (x) { f += '<button class="excard" data-act="st-type" data-v="' + x.id + '"><span class="excn">' + esc(x.nom) + '</span><span class="excg">›</span></button>'; }); return f + '</div>'; }
   if (!cur) {
     var h = '<div class="exgcs">';
-    G.forEach(function (g, gi) { var n = g.ids.filter(get).length; var pills = g.ids.map(get).filter(Boolean).map(function (x) { return '<em>' + esc(x.nom) + '</em>'; }).join(''); if (g.id === 'discours') pills = '<em>Ouvrir la bibliothèque</em>'; else if (g.id === 'banque') pills = '<em>Ouvrir</em>'; h += '<button class="exgc pgp g' + (gi % 3) + (g.id === 'charisme' ? ' exgc-top top' : '') + '" data-act="st-group" data-v="' + g.id + '"><span class="exnum pgn">' + (gi < 9 ? '0' : '') + (gi + 1) + '</span><span class="pgb"><b>' + esc(g.nom) + '</b><span>' + esc(g.d) + '</span><span class="pgc">' + pills + '</span></span><i class="pga">›</i></button>'; });
+    G.forEach(function (g, gi) { var n = g.ids.filter(get).length; var pills = '<em>' + n + ' exercice' + (n > 1 ? 's' : '') + '</em>'; if (g.id === 'discours') pills = '<em>Ouvrir la bibliothèque</em>'; else if (g.id === 'banque') pills = '<em>Ouvrir</em>'; h += '<button class="exgc pgp g' + (gi % 3) + (g.id === 'charisme' ? ' exgc-top top' : '') + '" data-act="st-group" data-v="' + g.id + '"><span class="exnum pgn">' + (gi < 9 ? '0' : '') + (gi + 1) + '</span><span class="pgb"><b>' + esc(g.nom) + '</b><span>' + esc(g.d) + '</span><span class="pgc">' + pills + '</span></span><i class="pga">›</i></button>'; });
     return h + '</div>';
   }
   var o = '<button class="back grpback" data-act="st-group" data-v="">‹ Toutes les catégories</button><div class="exlist">';

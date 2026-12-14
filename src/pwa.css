@@ -734,3 +734,15 @@ button.pgp.exgc .exnum.pgn{align-self:center}
 #app .exlist .cfc .cfd{font-size:16px}
 #app .exlist .cfc small{font-size:16px}
 #app .exlist .cfc.cur{box-shadow:0 0 0 1.5px var(--gold),0 0 34px rgba(240,170,60,.45)!important}
+
+/* Catégories du Studio : grandes et majestueuses */
+.exgcs{gap:18px!important;padding:8px 0 24px!important}
+#app button.pgp.exgc{min-height:215px;padding:28px 22px;border-radius:32px;border-color:color-mix(in srgb,var(--gold) 42%,transparent);box-shadow:0 14px 34px rgba(0,0,0,.4)!important;align-items:center}
+#app button.pgp.exgc .exnum.pgn{font-size:76px;min-width:86px;align-self:center;line-height:.9;text-shadow:0 4px 22px rgba(240,170,60,.35)}
+#app button.pgp.exgc b{font-size:31px;line-height:1.06;letter-spacing:-.01em}
+#app button.pgp.exgc .pgb{gap:8px}
+#app button.pgp.exgc .pgb>span:not(.pgc){font-size:15.5px;line-height:1.45;opacity:.92}
+#app button.pgp.exgc .pgc{display:flex!important;margin-top:10px}
+#app button.pgp.exgc .pgc em{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--gold);padding:5px 12px}
+#app button.pgp.exgc .pga{font-size:38px}
+#app button.pgp.exgc.cur{box-shadow:0 0 0 1.5px var(--gold),0 0 44px rgba(240,170,60,.4),0 18px 40px rgba(0,0,0,.5)!important}
