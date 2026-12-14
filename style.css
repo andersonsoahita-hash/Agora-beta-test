@@ -936,3 +936,4 @@ button.pgp.exgc .exnum.pgn{align-self:center}
 #recov .rv-stop{width:76px;height:76px;max-width:76px;border-radius:50%;margin:18px 0 0;border:2px solid rgba(255,225,190,.55);background:#e2492f;box-shadow:0 0 0 8px rgba(226,73,47,.22),0 10px 30px rgba(226,73,47,.45);display:grid;place-items:center;padding:0}
 #recov .rv-stop i{width:26px;height:26px;border-radius:7px;background:#fff}
 #recov .rv-lb{font-size:11.5px;color:var(--muted);margin-top:12px;letter-spacing:.06em}
+#codeov input,#app input[type=password]{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;color:var(--fg);height:48px;padding:0 14px;width:100%}

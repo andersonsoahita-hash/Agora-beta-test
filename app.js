@@ -1,4 +1,4 @@
-window.AGORA_BUILD='c5d7c5b075';
+window.AGORA_BUILD='e5a47ecbd9';
 /* ============================================================
    Analyse de la voix (signal) et du texte (transcription)
    Tout se calcule dans la page. Aucun audio n'est envoyé nulle part.
@@ -5788,6 +5788,9 @@ function objCut(pcm, spans) {
    ============================================================ */
 var VERSION = '1.0.0', BUILD = window.AGORA_BUILD || 'dev';
 var DAY = 86400000;
+function codeHash(c) { var h1 = 5381, h2 = 52711, i, j; c = 'agora|' + c + '|stephen'; for (j = 0; j < 2000; j++) for (i = 0; i < c.length; i++) { h1 = ((h1 << 5) + h1 + c.charCodeAt(i) + j) | 0; h2 = ((h2 * 33) ^ c.charCodeAt(i) ^ h1) | 0; } return (h1 >>> 0).toString(36) + (h2 >>> 0).toString(36); }
+function codeHas() { try { return !!localStorage.getItem('ab_code'); } catch (e) { return false; } }
+function codeOk(c) { try { return localStorage.getItem('ab_code') === codeHash(String(c || '')); } catch (e) { return false; } }
 var pwa = { prefill: '', swReg: null, updateReady: false, wantReload: false, offlineReady: false, installEvt: null, imp: null, proofEdit: null, proofFilter: '', msg: '', persisted: null, dismissed: {} };
 var WHY_DEFAULT = [
   'Dans la Grèce antique, l’agora, c’était la place publique. On y vendait, on y croisait ses voisins et, surtout, on y parlait. Quelqu’un se levait, les autres écoutaient, et la meilleure idée avait sa chance.',
@@ -6194,7 +6197,8 @@ function vSettings() {
   h += m('Version', 'v' + VERSION + ' · ' + esc(BUILD)) + m('Hors ligne', pwa.offlineReady ? 'prêt' : (('serviceWorker' in navigator) ? 'préparation…' : 'non disponible'), pwa.offlineReady ? 'tag-ok' : '') + m('Installée', isStandalone() ? 'oui' : 'non');
   h += '<div class="row">' + (pwa.updateReady ? '<button class="btn small" data-act="update-now">Mettre à jour maintenant</button>' : '<button class="btn small ghost" data-act="update-check">Rechercher une mise à jour</button>') + (pwa.installEvt && !isStandalone() ? '<button class="btn small" data-act="install">Installer</button>' : '') + '</div>';
   h += '<p class="muted small" style="margin:0">Mes données ne sont jamais touchées par une mise à jour.</p></div>';
-  h += '<div class="card stack"><h3>Remettre à zéro</h3><p class="muted small" style="margin:0">Efface sur cet appareil tes séances, points, leçons faites, objectifs, preuves, préparations et enregistrements. Ton accès et ton thème restent.</p>' + (pwa.resetAsk ? '<p class="small" style="margin:0"><b>Tout effacer ? Cette action est définitive.</b></p><div class="row"><button class="btn small" data-act="reset-yes">Oui, tout effacer</button><button class="btn small ghost" data-act="reset-no">Non, garder</button></div>' : '<button class="btn small ghost" data-act="reset-ask">Remettre à zéro</button>') + '</div>';
+  var cin = function (id, ph) { return '<input id="' + id + '" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="' + ph + '" style="font-size:16px;letter-spacing:.3em;text-align:center">'; };
+  h += '<div class="card stack"><h3>Remettre à zéro</h3><p class="muted small" style="margin:0">Efface sur cet appareil toute ta progression : séances, points, leçons faites, objectifs, preuves, préparations et enregistrements. Ton accès et ton thème restent. Il faut ton code personnel pour valider.</p>' + (pwa.msgCode ? '<p class="small" style="margin:0;color:var(--gold)">' + pwa.msgCode + '</p>' : '') + (pwa.resetAsk ? '<p class="small" style="margin:0"><b>Code bon. Tout effacer ? Cette action est définitive.</b></p><div class="row"><button class="btn small" data-act="reset-yes">Oui, tout effacer</button><button class="btn small ghost" data-act="reset-no">Non, garder</button></div>' : (codeHas() ? cin('cdIn', 'Ton code') + '<button class="btn small ghost" data-act="reset-ask">Valider avec mon code</button>' : '<p class="small" style="margin:0">Crée d’abord ton code personnel (4 à 8 chiffres). Retiens-le : il est propre à toi et n’est pas récupérable.</p>' + cin('cdNew', 'Nouveau code') + cin('cdNew2', 'Répète le code') + '<button class="btn small" data-act="code-set">Enregistrer mon code</button>')) + '</div>';
   h += '<div class="card stack"><h3>À propos</h3><p class="small" style="margin:0">Agora, l’art oratoire · <i>by Stephen</i>. Usage personnel : pas de compte, pas de paiement, aucune clé, aucun suivi. Polices : Dancing Script, DM Sans et Fraunces (licence OFL), hébergées dans l’appli.</p></div>';
   return h + '</div>';
 }
@@ -6329,10 +6333,14 @@ function pwaAfterRender() {
 /* ---------- actions ---------- */
 function pwaAct(act, v, el, ev) {
   switch (act) {
-    case 'reset-ask': pwa.resetAsk = true; render(); return true;
-    case 'reset-no': pwa.resetAsk = false; render(); return true;
+    case 'code-set': var c1 = (byIdEl('cdNew') || {}).value || '', c2 = (byIdEl('cdNew2') || {}).value || '';
+      if (!/^\d{4,8}$/.test(c1)) pwa.msgCode = 'Le code doit faire 4 à 8 chiffres.'; else if (c1 !== c2) pwa.msgCode = 'Les deux codes ne sont pas identiques.'; else { try { localStorage.setItem('ab_code', codeHash(c1)); } catch (e) {} pwa.msgCode = 'Code enregistré. Garde-le précieusement.'; }
+      render(); return true;
+    case 'reset-ask': if (codeOk((byIdEl('cdIn') || {}).value)) { pwa.resetAsk = true; pwa.msgCode = ''; } else pwa.msgCode = 'Code incorrect.'; render(); return true;
+    case 'reset-no': pwa.resetAsk = false; pwa.msgCode = ''; render(); return true;
     case 'reset-yes':
-      try { var keep = { ab_em: 1, ab_tok: 1, ab_ok: 1, ab_theme: 1, ab_dev: 1 }; Object.keys(localStorage).forEach(function (k) { if (!keep[k] && /^(ab_|agt_)/.test(k)) localStorage.removeItem(k); }); } catch (e) {}
+      if (!pwa.resetAsk) return true;
+      try { var keep = { ab_em: 1, ab_tok: 1, ab_ok: 1, ab_theme: 1, ab_dev: 1, ab_code: 1, ab_codeask: 1 }; Object.keys(localStorage).forEach(function (k) { if (!keep[k] && /^(ab_|agt_)/.test(k)) localStorage.removeItem(k); }); } catch (e) {}
       try { indexedDB.deleteDatabase('agora_b_db'); } catch (e) {}
       pwa.resetAsk = false; setTimeout(function () { location.reload(); }, 300); return true;
     case 'settings': pwa.msg = ''; go('settings'); return true;
@@ -6751,6 +6759,29 @@ function drSettle(el) {
 }
 document.addEventListener('scroll', function (e) { var t = e.target; if (t && t.classList && t.classList.contains('drum')) { requestAnimationFrame(function () { drUpdate(t); }); clearTimeout(t._t); t._t = setTimeout(function () { drSettle(t); }, 140); } }, true);
 new MutationObserver(function () { [].forEach.call(document.querySelectorAll('.drum:not([data-ini])'), function (e) { e.setAttribute('data-ini', '1'); drInit(e); }); }).observe(document.documentElement, { childList: true, subtree: true });
+
+
+/* ---------- code personnel proposé au premier lancement ---------- */
+(function () {
+  function asked() { try { return !!localStorage.getItem('ab_codeask'); } catch (e) { return true; } }
+  function show() {
+    if (codeHas() || asked() || document.getElementById('codeov')) return;
+    if (document.getElementById('gate') || document.querySelector('#app .gate')) return;
+    var e = document.createElement('div'); e.id = 'codeov';
+    e.style.cssText = 'position:fixed;inset:0;z-index:400;display:grid;place-items:center;padding:24px;background:rgba(10,4,3,.94)';
+    e.innerHTML = '<div class="card stack" style="max-width:380px;width:100%;text-align:center"><h3>Ton code personnel</h3><p class="small muted" style="margin:0">Choisis un code de 4 à 8 chiffres. Il te servira à remettre ta progression à zéro, et à rien d’autre. Il reste sur cet appareil.</p><input id="coA" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="Nouveau code" style="font-size:16px;letter-spacing:.3em;text-align:center"><input id="coB" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="Répète le code" style="font-size:16px;letter-spacing:.3em;text-align:center"><p id="coM" class="small" style="margin:0;color:var(--gold);min-height:1em"></p><button class="btn" id="coGo" type="button">Enregistrer mon code</button><button class="btn small ghost" id="coLater" type="button">Plus tard</button></div>';
+    document.body.appendChild(e);
+    document.getElementById('coLater').onclick = function () { try { localStorage.setItem('ab_codeask', '1'); } catch (x) {} e.remove(); };
+    document.getElementById('coGo').onclick = function () {
+      var a = document.getElementById('coA').value, b = document.getElementById('coB').value, m = document.getElementById('coM');
+      if (!/^\d{4,8}$/.test(a)) { m.textContent = 'Le code doit faire 4 à 8 chiffres.'; return; }
+      if (a !== b) { m.textContent = 'Les deux codes ne sont pas identiques.'; return; }
+      try { localStorage.setItem('ab_code', codeHash(a)); localStorage.setItem('ab_codeask', '1'); } catch (x) {}
+      e.remove();
+    };
+  }
+  setInterval(show, 1500);
+})();
 
 
 /* ---------- navigation ---------- */
