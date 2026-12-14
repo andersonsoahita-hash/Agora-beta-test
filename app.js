@@ -1,4 +1,4 @@
-window.AGORA_BUILD='6680c37136';
+window.AGORA_BUILD='6124ce879b';
 /* ============================================================
    Analyse de la voix (signal) et du texte (transcription)
    Tout se calcule dans la page. Aucun audio n'est envoyé nulle part.
@@ -6679,7 +6679,7 @@ function drSettle(el) {
   var c0 = el.scrollTop + el.clientHeight / 2, a = el.children[n], b = el.children[2 * n], W = b.offsetTop - a.offsetTop;
   if (c0 < a.offsetTop || c0 >= b.offsetTop) { el.scrollTop += c0 < a.offsetTop ? W : -W; c0 = el.scrollTop + el.clientHeight / 2; drUpdate(el); }
   var bi = 0, bd = 1e9; [].forEach.call(el.children, function (k, i) { var d = Math.abs(k.offsetTop + k.offsetHeight / 2 - c0); if (d < bd) { bd = d; bi = i; } });
-  var idx = bi % n; if (idx !== (+el.dataset.start || 0)) { el.dataset.start = idx; var bt = document.createElement('button'); bt.setAttribute('data-act', 'st-textset'); bt.setAttribute('data-v', idx); bt.style.display = 'none'; document.body.appendChild(bt); bt.click(); bt.remove(); }
+  var idx = bi % n; if (idx !== (+el.dataset.start || 0)) { el.dataset.start = idx; var bt = document.createElement('button'); bt.setAttribute('data-act', el.dataset.actSet || 'st-textset'); bt.setAttribute('data-v', idx); bt.style.display = 'none'; document.body.appendChild(bt); bt.click(); bt.remove(); }
 }
 document.addEventListener('scroll', function (e) { var t = e.target; if (t && t.classList && t.classList.contains('drum')) { requestAnimationFrame(function () { drUpdate(t); }); clearTimeout(t._t); t._t = setTimeout(function () { drSettle(t); }, 140); } }, true);
 new MutationObserver(function () { [].forEach.call(document.querySelectorAll('.drum:not([data-ini])'), function (e) { e.setAttribute('data-ini', '1'); drInit(e); }); }).observe(document.documentElement, { childList: true, subtree: true });
@@ -6998,6 +6998,13 @@ function vStudio() {
   h += '<div class="card stack ses1"><div class="eyebrow">Choisis ton thème</div>';
   if (st.type !== 'express') h += '<div class="row">' + D.durations.map(function (d) { return '<button class="chip' + (d === st.dur ? ' on' : '') + '" data-act="st-dur" data-v="' + d + '">' + durLabel(d) + '</button>'; }).join('') + '</div>';
   if (st.type !== 'express' && exTexts()) h += exTextHtml();
+  var _sl = (t && t.sujets) || [];
+  if (st.type !== 'express' && st.type !== 'mot' && _sl.length > 1 && !(exTexts() && (st.mode || 'read') === 'read')) {
+    var _si = _sl.indexOf(st.sujet); if (_si < 0) { _si = 0; st.sujet = _sl[0]; }
+    var _it = _sl.map(function (x, i) { return '<div class="dri" data-i="' + i + '"><b>' + esc(x) + '</b></div>'; });
+    h += '<div class="eyebrow" style="margin-top:6px">' + (st.type === 'debat' ? 'Choisis ton sujet' : 'Choisis ton thème') + '</div><div class="drumw"><div class="drum" data-act-set="st-subj" data-n="' + _sl.length + '" data-start="' + _si + '">' + _it.concat(_it, _it).join('') + '</div></div>';
+    if (st.type === 'debat' && st.stance) h += '<p style="margin:6px 0 0">Tu défends : <span class="pill stance ' + (st.stance === 'POUR' ? 'pour' : 'contre') + '">' + st.stance + '</span> <button class="btn small ghost" data-act="st-camp">Changer de camp</button></p>';
+  } else
   if (st.type !== 'express' && !(exTexts() && (st.mode || 'read') === 'read')) h += '<div><div class="eyebrow">' + (st.type === 'mot' ? 'Ton mot' : 'Sujet') + '</div><h2>' + esc(st.sujet) + '</h2>' + (st.type === 'debat' && st.stance ? '<p style="margin:6px 0 0">Tu défends : <span class="pill stance ' + (st.stance === 'POUR' ? 'pour' : 'contre') + '">' + st.stance + '</span></p>' : '') + '<div class="row" style="margin-top:6px"><button class="btn small ghost" data-act="st-new">' + (st.type === 'mot' ? 'Tirer au sort un autre mot' : st.type === 'debat' ? 'Autre sujet et autre camp' : 'Autre sujet') + '</button></div></div>';
   h += '</div>';
   if (st.type === 'express') { h += exPhaseHtml(); if (ex.phase !== 'speak') return h + '</div>'; }
@@ -7739,6 +7746,8 @@ document.addEventListener('click', function (ev) {
     case 'st-type': setExType(v); render(); window.scrollTo(0, 0); break;
     case 'st-group': if (v === 'banque') { st.screen = 'bank'; render(); window.scrollTo(0, 0); break; } st.exGroup = v || null; render(); window.scrollTo(0, 0); break;
     case 'st-mode': st.mode = v; render(); break;
+    case 'st-subj': var _t2 = byId(D.exerciseTypes, st.type); st.sujet = _t2.sujets[+v]; render(); break;
+    case 'st-camp': st.stance = st.stance === 'POUR' ? 'CONTRE' : 'POUR'; render(); break;
     case 'st-textset': st.ti = +v; render(); break;
     case 'st-text': var _L = exTexts() || []; if (_L.length) { var _f = txIdx(_L); var _p = _f.length > 1 ? _f : _L.map(function (x, i) { return i; }); var _c = _p.indexOf((st.ti || 0) % _L.length); if (v === 'r') st.ti = _p[Math.floor(Math.random() * _p.length)]; else st.ti = _p[((_c < 0 ? 0 : _c) + (+v) + _p.length) % _p.length]; } render(); break;
     case 'bk-tab': st.bk = v; render(); break;

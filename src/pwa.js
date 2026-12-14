@@ -907,7 +907,7 @@ function drSettle(el) {
   var c0 = el.scrollTop + el.clientHeight / 2, a = el.children[n], b = el.children[2 * n], W = b.offsetTop - a.offsetTop;
   if (c0 < a.offsetTop || c0 >= b.offsetTop) { el.scrollTop += c0 < a.offsetTop ? W : -W; c0 = el.scrollTop + el.clientHeight / 2; drUpdate(el); }
   var bi = 0, bd = 1e9; [].forEach.call(el.children, function (k, i) { var d = Math.abs(k.offsetTop + k.offsetHeight / 2 - c0); if (d < bd) { bd = d; bi = i; } });
-  var idx = bi % n; if (idx !== (+el.dataset.start || 0)) { el.dataset.start = idx; var bt = document.createElement('button'); bt.setAttribute('data-act', 'st-textset'); bt.setAttribute('data-v', idx); bt.style.display = 'none'; document.body.appendChild(bt); bt.click(); bt.remove(); }
+  var idx = bi % n; if (idx !== (+el.dataset.start || 0)) { el.dataset.start = idx; var bt = document.createElement('button'); bt.setAttribute('data-act', el.dataset.actSet || 'st-textset'); bt.setAttribute('data-v', idx); bt.style.display = 'none'; document.body.appendChild(bt); bt.click(); bt.remove(); }
 }
 document.addEventListener('scroll', function (e) { var t = e.target; if (t && t.classList && t.classList.contains('drum')) { requestAnimationFrame(function () { drUpdate(t); }); clearTimeout(t._t); t._t = setTimeout(function () { drSettle(t); }, 140); } }, true);
 new MutationObserver(function () { [].forEach.call(document.querySelectorAll('.drum:not([data-ini])'), function (e) { e.setAttribute('data-ini', '1'); drInit(e); }); }).observe(document.documentElement, { childList: true, subtree: true });
