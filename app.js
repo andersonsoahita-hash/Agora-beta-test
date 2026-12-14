@@ -1,4 +1,4 @@
-window.AGORA_BUILD='66dde5bb39';
+window.AGORA_BUILD='9caf16c38f';
 /* ============================================================
    Analyse de la voix (signal) et du texte (transcription)
    Tout se calcule dans la page. Aucun audio n'est envoyé nulle part.
@@ -4923,7 +4923,7 @@ window.AGGEST={
   open:function(o){
     if(cur)return; o=o||{};
     var host=document.createElement('div'); host.id='gest-host';
-    var root=host.attachShadow({mode:'open'}); root.innerHTML='<style>'+CSS+CSSV55+'</style>'+HTML;
+    var root=host.attachShadow({mode:'open'}); root.innerHTML='<style>'+CSS+CSSV55+'.cl2s{display:flex;flex-direction:column;gap:10px;margin-top:10px}.cl2{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid #3b1c16;border-left:5px solid #6fbf93}.cl2.mid{border-left-color:#e9b949}.cl2.bad{border-left-color:#e2492f}.cl2 .ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:rgba(111,191,147,.16);color:#6fbf93}.cl2.mid .ic{background:rgba(233,185,73,.16);color:#e9b949}.cl2.bad .ic{background:rgba(226,73,47,.16);color:#e2492f}.cl2 small{display:block;font:700 10.5px sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#bba698}.cl2 b{display:block;font:600 19px/1.2 Fraunces,Georgia,serif;margin:2px 0 3px;color:#f7ede6}.cl2 p{margin:0;font-size:14px;line-height:1.45;color:#bba698}.clh{display:flex;gap:10px;margin:8px 0 2px}.clh div{flex:1;border-radius:14px;padding:10px 12px;text-align:center;background:rgba(255,255,255,.04);border:1px solid #3b1c16}.clh b{display:block;font:600 28px Fraunces,Georgia,serif}.clh span{font-size:12px;color:#bba698}.clh .g b{color:#6fbf93}.clh .r b{color:#e2492f}.cl2 .play{margin-top:8px}</style>'+HTML;
     document.body.appendChild(host); var clean=null;
     var close=function(){ if(!cur)return; try{clean&&clean();}catch(e){} host.remove(); cur=null; try{o.onClose&&o.onClose();}catch(e){} };
     cur={close:close};
@@ -5264,6 +5264,18 @@ function analyseText(item,text){
 function stopPlayback(){if(pb){cancelAnimationFrame(pb.raf);try{pb.v.pause()}catch(e){}if(pb.url)URL.revokeObjectURL(pb.url);pb=null;}}
 function nearest(fr,t){let lo=0,hi=fr.length-1;if(!hi&&!fr.length)return null;while(lo<hi){const m=(lo+hi)>>1;if(fr[m][0]<t)lo=m+1;else hi=m;}const a=fr[Math.max(0,lo-1)],b=fr[lo];return Math.abs(a[0]-t)<Math.abs(b[0]-t)?a:b;}
 function toLM(f){return f[1].map(p=>({x:p[0]/1000,y:p[1]/1000,visibility:p[2]/100}));}
+function gClair(r){
+  const it=[];const add=(ic,lab,w,t,x)=>it.push(`<div class="cl2 ${t}"><span class="ic">${ic}</span><div><small>${lab}</small><b>${w}</b><p>${x}</p></div></div>`);
+  const h=r.hands||{},f=h.auMoinsUneEnForce;
+  if(f!=null)add('✋','Position des mains',f>=50?'Bien placées':f>=20?'Souvent hors zone':'Peu visibles',f>=50?'ok':f>=20?'mid':'bad',f>=50?'Tes mains sont à hauteur de la poitrine, la zone qui donne de la force à ton propos.':'Monte tes mains vers la poitrine et garde-les dans le cadre : elles appuient ce que tu dis.');
+  if(r.gestes){const g=r.gestes.parMin;add('👐','Gestes',g<3?'Presque aucun':g>16?'Très nombreux':'Naturels',g<3||g>16?'mid':'ok',g<3?'Ajoute quelques gestes pour illustrer tes idées.':g>16?'Beaucoup de gestes : garde-en moins mais plus nets.':'Tu bouges les mains avec naturel, au rythme de tes idées.');}
+  if(r.balancement){const b=r.balancement.perMin;add('⚖','Posture',b>3?'Tu te balances':'Stable',b>3?'mid':'ok',b>3?'Ton corps oscille d’un pied sur l’autre. Ancre-toi, pieds écartés à la largeur des épaules.':'Tu restes bien ancré : c’est ce qui donne de l’assurance.');}
+  if(r.deplacements){const p=r.deplacements.parasites;add('🚶','Déplacements',p?p+' inutile'+(p>1?'s':''):'Bien placés',p>2?'bad':p?'mid':'ok',p?'Certains pas ne servent pas le propos. Bouge pour marquer une idée, pas par réflexe.':'Tes déplacements, s’il y en a, servent ton discours.');}
+  if(r.contacts){const t=r.contacts.tics;add('🙂','Mains sur le visage',t?t+' geste'+(t>1?'s':'')+' parasite'+(t>1?'s':''):'Aucun',t>2?'bad':t?'mid':'ok',t?'Toucher son visage ou ses cheveux trahit la tension. Garde les mains libres.':'Rien de gênant : ton visage reste dégagé.');}
+  const ok=it.filter(x=>x.indexOf('cl2 ok')>-1).length,bad=(r.issues||[]).length,good=(r.good||[]).length;
+  const top=(r.issues||[]).filter(i=>(r.priorites||[]).includes(i.id)).slice(0,3);
+  return `<div class="card"><h3>En clair</h3><div class="clh"><div class="g"><b>${ok+good}</b><span>point${ok+good>1?'s':''} réussi${ok+good>1?'s':''}</span></div><div class="r"><b>${bad}</b><span>moment${bad>1?'s':''} à revoir</span></div></div><div class="cl2s">${it.join('')}</div>${top.length?'<h3 style="margin:16px 0 4px">À revoir en premier</h3>'+top.map(i=>`<div class="cl2 ${i.sev>=2?'bad':'mid'}"><span class="ic">!</span><div><small>${fmt(i.t0)}</small><b>${esc(i.title)}</b><p>${esc(i.fix||i.what)}</p><button class="play btn sec" data-t0="${i.t0}" data-t1="${i.t1}">▶ Voir ce moment</button></div></div>`).join(''):''}</div>`;
+}
 function openReport(it){
   stopPlayback();show('s-rep');const r=it.r,dur=Math.max(1,r.duree);
   const sevCls=s=>s>=3?'':(s===2?'':'s1');
@@ -5281,7 +5293,7 @@ function openReport(it){
   <div class="card"><div class="score"><div class="ring" style="--p:${r.score.total}"><div>${r.score.total}</div></div>
     <div><h3 style="margin:0 0 4px">${r.issues.length?r.issues.length+' moment'+(r.issues.length>1?'s':'')+' à revoir':'Rien de grave détecté'}</h3><div class="note">${fmt(r.duree)} · corps visible ${r.corpsVisiblePct} % du temps</div><div class="note">Note indicative sur 100.</div></div></div></div>
   <div class="tabs" id="tabs"><button data-tab="g" class="on">Gestes</button><button data-tab="v">Voix</button><button data-tab="s">Discours</button></div>
-  <div id="tab-g"><div class="card"><h3>Ta vidéo</h3>
+  <div id="tab-g">${gClair(r)}<div class="card"><h3>Ta vidéo</h3>
    ${it.blob?`<div class="vwrap" style="aspect-ratio:${it.asp||9/16}"><video id="rv" playsinline controls></video><canvas id="rc"></canvas></div><div class="ctl" style="margin-top:10px"><button class="btn sec" id="saveVid">Enregistrer la vidéo</button><button class="btn sec" id="delVid">Supprimer la vidéo (garder l’analyse)</button><button class="btn sec" id="delRep">Supprimer cet essai</button></div><p class="note">La vidéo est gardée uniquement dans ce navigateur (les 6 derniers essais), jamais envoyée. Enregistre-la dans tes Photos pour la garder.</p>`:'<p class="note">Vidéo non disponible pour cet essai (enregistrement non pris en charge ou supprimé).</p>'}
    <div class="mk" id="mk">${mk}<div class="cur" id="cur"></div></div>
    <div class="leg"><span><i class="i-bad" style="display:inline-block;width:10px;height:10px;border-radius:3px"></i> à corriger</span><span><i class="i-mid" style="display:inline-block;width:10px;height:10px;border-radius:3px"></i> mineur</span><span><i class="i-good" style="display:inline-block;width:10px;height:10px;border-radius:3px"></i> bien</span><span><i class="i-neu" style="display:inline-block;width:10px;height:10px;border-radius:3px"></i> compris par le contexte</span></div>

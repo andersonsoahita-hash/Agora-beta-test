@@ -890,10 +890,10 @@ button.pgp.exgc .exnum.pgn{align-self:center}
 .clair .cl small{display:block;font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .clair .cl b{display:block;font:600 21px/1.2 var(--serif);margin:2px 0 4px;color:var(--fg)}
 .clair .cl p{margin:0;font-size:14.5px;line-height:1.45;color:var(--muted)}
-/* Affiches des exercices : grandes, pleine largeur, empilées */
-#app .exlist{display:flex;flex-direction:column;gap:14px;overflow:visible;scroll-snap-type:none;padding:6px 0 20px;margin:0;min-height:0}
-#app .exlist .cfc{flex:none;width:100%;height:auto;min-height:230px;max-height:none;margin:0;padding:24px;transform:none!important;opacity:1!important;scroll-snap-align:none}
+/* Affiches des exercices : grandes, qui se chevauchent, défilement sur le côté */
+#app .exlist{display:flex;flex-direction:row;gap:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:12px calc(50% - 124px) 22px;margin:0 -16px;min-height:0;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+#app .exlist .cfc{flex:0 0 300px;width:300px;height:calc(100dvh - 330px);min-height:380px;max-height:620px;margin:0 -26px;padding:26px;scroll-snap-align:center}
 #app .exlist .cfc b{font-size:38px}
-#app .exlist .cfc .cfd{font-size:17px}
-#app .exlist .cfc small{font-size:16px;margin-top:auto;padding-top:18px}
-#app .exlist .cfc.cur{box-shadow:none!important}
+#app .exlist .cfc .cfd{font-size:16px}
+#app .exlist .cfc small{font-size:16px}
+#app .exlist .cfc.cur{box-shadow:0 0 0 1.5px var(--gold),0 0 34px rgba(240,170,60,.45)!important}
