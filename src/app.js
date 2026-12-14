@@ -124,7 +124,7 @@ function gestCardHtml() {
   var g = gestHist()[0]; if (!g) return '';
   return '<div class="card"><div class="eyebrow">Dernière Gestuelle · ' + esc(String(g.date).slice(0, 10)) + '</div><h3>' + g.score + ' / 100</h3>' + (g.prio && g.prio.length ? '<p class="muted small" style="margin:0 0 8px">À corriger : ' + g.prio.map(esc).join(' · ') + '</p>' : '') + '<button class="btn small ghost" data-act="gest-open">Refaire un essai</button></div>';
 }
-function setExType(v) { if (st.rec || st.timerOn) return; var wasAmb = AGAMB.on(); st.type = v; if (wasAmb) AGAMB.start(v); st.screen = 'ex'; st.exOpen = false; if (v === 'express') { if (ex.phase === 'speak') exEnterSpeak(); } else if (D.durations.indexOf(st.dur) < 0) st.dur = 60; newSubject(); st.ended = false; st.recSec = 0; }
+function setExType(v) { if (st.rec || st.timerOn) return; (D.exerciseGroups || []).forEach(function (g) { if (g.ids.indexOf(v) >= 0 && g.id !== 'discours') st.exGroup = g.id; }); var wasAmb = AGAMB.on(); st.type = v; if (wasAmb) AGAMB.start(v); st.screen = 'ex'; st.exOpen = false; if (v === 'express') { if (ex.phase === 'speak') exEnterSpeak(); } else if (D.durations.indexOf(st.dur) < 0) st.dur = 60; newSubject(); st.ended = false; st.recSec = 0; }
 var CATS = [
   ['studio', 'Parler', 'T’enregistrer et analyser ta voix et tes mots', ''],
   ['gest', 'Gestuelle', 'Te filmer : mains, posture, regard, contradictions', ''],
@@ -549,12 +549,12 @@ function vResult(id) {
   var s = byId(S.sessions, id);
   if (!s) return '<p>Séance introuvable.</p><button class="btn" data-act="back">Retour</button>';
   var a = s.sig, t = s.txt, h = '<div class="top"><div><div class="eyebrow">' + esc(s.date) + ' · ' + esc(durLabel(s.dur)) + '</div><h1>Résultat</h1></div><button class="btn small ghost" data-act="back">Fermer</button></div><div class="stack">' + (window.AGREF_howBtn ? AGREF_howBtn(s.type) : '');
-  h += '<div class="card"><h3>' + esc(s.sujet) + '</h3>' + pillarsHtml(s.pil) + pilEvHtml(s) + '</div>';
+  h += '<div class="card res0"><h3>' + esc(s.sujet) + '</h3>' + pillarsHtml(s.pil) + pilEvHtml(s) + '</div>';
   h += discResultHtml(s);
   if (s.gest) h += '<div class="card"><div class="eyebrow">Gestuelle</div><h3>' + s.gest.score + ' / 100</h3>' + (s.gest.prio && s.gest.prio.length ? '<p class="muted small" style="margin:0 0 8px">À corriger : ' + s.gest.prio.map(esc).join(' · ') + '</p>' : '') + '<button class="btn" data-act="gest-view" data-v="' + s.gest.id + '">Voir la vidéo et les moments à corriger</button></div>';
   h += exResultHtml(s);
   h += objResultHtml(s);
-  h += '<div class="card"><h3>À travailler en premier</h3>' + adviceList(a, t).slice(0, 3).map(function (x, i) { return '<div class="metric"><span><b>' + (i + 1) + '. ' + esc(x[0]) + '</b><br><span class="muted small">' + esc(x[1]) + '</span></span></div>'; }).join('') + (function () { var n = nextExFor(adviceList(a, t)); return '<div class="callout" style="margin-top:10px"><b>Exercice conseillé : ' + esc(n[1]) + '</b><br>' + esc(n[2]) + '</div><button class="btn" style="margin-top:8px" data-act="ex-go" data-v="' + n[0] + '">Faire cet exercice</button>'; })() + '</div>';
+  h += '<div class="card"><h3>À travailler en premier</h3>' + adviceList(a, t).slice(0, 3).map(function (x, i) { return '<div class="metric prio0"><span class="exnum sm">' + (i + 1) + '</span><span><b>' + esc(x[0]) + '</b><br><span class="muted small">' + esc(x[1]) + '</span></span></div>'; }).join('') + (function () { var n = nextExFor(adviceList(a, t)); return '<div class="callout" style="margin-top:10px"><b>Exercice conseillé : ' + esc(n[1]) + '</b><br>' + esc(n[2]) + '</div><button class="btn" style="margin-top:8px" data-act="ex-go" data-v="' + n[0] + '">Faire cet exercice</button>'; })() + '</div>';
   if (a) {
     h += '<div class="card"><h3>Voix</h3>';
     h += m('Durée (parole)', fmt(a.spanSec) + ' · ' + a.speechSec + ' s de voix');
@@ -712,7 +712,7 @@ document.addEventListener('click', function (ev) {
   if (exAct(act, v, el) || objAct(act, v, el) || pwaAct(act, v, el, ev) || prepAct(act, v, el) || eristAct(act, v)) return;
   switch (act) {
     case 'tab': if (v === 'studio' && !st.rec && typeof ex !== 'undefined' && ex.phase !== 'setup' && !view.sub) { st.type = 'express'; st.screen = 'ex'; if (ex.phase === 'speak') exEnterSpeak(); go('studio'); break; }
-    case 'tab_': if (v === 'studio' && !st.rec) { st.screen = 'list'; st.exGroup = null; if (window.AGDISC && AGDISC.reset) AGDISC.reset(); } go(v); break;
+    case 'tab_': if (v === 'studio' && !st.rec) { st.screen = 'list'; if (window.AGDISC && AGDISC.reset) AGDISC.reset(); } go(v); break;
     case 'vid-set': st.vid = v === '1'; try { localStorage.setItem('ab_vid', st.vid ? '1' : '0'); } catch (e) {} render(); break;
     case 'gest-exo': AGAMB.stop(); gestLaunch({ exo: gestExoOpts() }); break;
     case 'ex-go': view = { tab: 'studio', sub: null }; setExType(v); render(); window.scrollTo(0, 0); break;
