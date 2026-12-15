@@ -111,6 +111,92 @@ window.AO_DATA.lessons.push(
   ],
   sources: [] },
 
+{ id: 'k7',
+  "m": "p11",
+  "n": "K7",
+  "titre": "Réveiller une salle qui décroche",
+  "min": 6,
+  "src": "app",
+  "accroche": "Tu parles, et tu vois des regards sur les téléphones. Avant de t’énerver ou d’accélérer, il existe une technique simple : casser le rythme.",
+  "sections": [
+    {
+      "h": "Pourquoi les gens décrochent",
+      "p": [
+        "Quand le ton, les slides et le rythme restent les mêmes, le cerveau passe en pilote automatique. En visio, c’est encore plus net : les gens font autre chose. Pour les ramener, il faut changer quelque chose qu’ils n’attendent pas, sans les agresser.",
+        "Exemple : un cours d’une heure sur le marketing. À la quarantième minute, le prof dit calmement : « Aujourd’hui, la moitié d’entre vous va quitter cette salle en ayant oublié ce que j’ai dit. » Les têtes se relèvent."
+      ]
+    },
+    {
+      "h": "Quatre manières de casser le rythme",
+      "p": [
+        "1. Une phrase inattendue : « Le luxe est dépassé. » On veut savoir pourquoi. 2. Une image qui n’a rien à faire là : une photo de danseuse dans une présentation financière, pour attirer le regard avant d’expliquer le lien. 3. Un silence plus long que d’habitude : deux ou trois secondes, en regardant la salle. 4. Une question directe, un peu brutale : « Qui ici a déjà fait semblant d’avoir compris ? »",
+        "Exemple en réunion : tu sens que l’équipe n’écoute plus. Tu t’arrêtes, tu regardes tout le monde et tu dis : « Une question : si on ne change rien, que se passe-t-il dans trois mois ? »"
+      ]
+    },
+    {
+      "h": "La condition : avoir du fond",
+      "p": [
+        "Un pattern interrupt attire l’attention, mais ne la garde pas. Après le choc, tu dois enchaîner avec un contenu qui justifie l’interruption, sinon tu passes pour quelqu’un qui fait le show. Prépare le lien : la phrase inattendue, puis tes dix secondes d’explication.",
+        "Exemple : « Le luxe est dépassé. [silence] Non pas le produit, mais la manière de le vendre : voici ce qui change. » Le choc sert l’idée."
+      ]
+    },
+    {
+      "h": "Sans les agresser",
+      "p": [
+        "Le but est de secouer, pas de blesser. Évite l’humiliation d’une personne précise, et garde une voix posée : l’effet vient du contraste avec le rythme, pas du volume."
+      ]
+    }
+  ],
+  "retenir": [
+    "Change quelque chose d’inattendu : phrase, image, silence, question.",
+    "Prépare le lien avec ton contenu avant de casser le rythme.",
+    "Un silence bien placé est la rupture la plus simple."
+  ],
+  "erreur": "Parler plus fort ou plus vite quand la salle décroche, ce qui augmente la fatigue au lieu de la réveiller.",
+  "exercice": "Choisis un sujet de deux minutes. Prépare une phrase inattendue pour la moitié, avec le lien d’explication de dix secondes. Dis le tout en te chronométrant. Réussi = ta rupture dure moins de cinq secondes et ton explication arrive juste après, sans excuse.",
+  "quiz": [
+    {
+      "q": "La salle décroche. Quelle action est la plus efficace ?",
+      "o": [
+        "Parler plus fort",
+        "Marquer un silence puis poser une question directe",
+        "Accélérer",
+        "Relire la slide"
+      ],
+      "a": 1,
+      "e": "On casse le rythme avec quelque chose d’inattendu, pas avec du volume."
+    },
+    {
+      "q": "Que dois-tu avoir derrière une phrase choc ?",
+      "o": [
+        "Une autre phrase choc",
+        "Du fond qui justifie l’interruption",
+        "Une blague",
+        "Rien"
+      ],
+      "a": 1,
+      "e": "Sans fond, tu passes pour quelqu’un qui fait le show."
+    },
+    {
+      "q": "Combien de temps peut durer un silence efficace ?",
+      "o": [
+        "30 secondes",
+        "Deux à trois secondes",
+        "Dix secondes",
+        "Aucun"
+      ],
+      "a": 1,
+      "e": "Un silence un peu plus long que d’habitude suffit."
+    }
+  ],
+  "sources": [
+    {
+      "t": "Vidéo de formation « Comment réfléchir vite et parler intelligemment » (Katana, mars 2026)",
+      "u": "https://www.youtube.com/watch?v=dPoo-jVL04s"
+    }
+  ]
+},
+
 { id: 'c47', m: 'p11', n: 47, titre: 'Répondre aux questions : PREP et STAR', min: 8, src: 'app',
   accroche: 'Une réponse claire en 30 secondes est un art. Deux structures simples suffisent.',
   sections: [

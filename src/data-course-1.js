@@ -249,6 +249,97 @@ window.AO_DATA.lessons.push(
     { q: 'Quelle est la cause numéro un du « je me suis perdu » ?', o: ['Trop de chiffres', 'L’absence de transitions', 'Une voix trop grave'], a: 1, e: 'Sans transitions, le public doit deviner le lien.' },
     { q: 'Que transforment les connecteurs ?', o: ['Une suite de phrases en raisonnement', 'Un discours long en court', 'Une histoire en chiffre'], a: 0, e: 'Sans connecteurs, on juxtapose ; avec, on démontre.' }
   ],
-  sources: [] }
+  sources: [] },
 
+{ id: 'k1',
+  "m": "p2",
+  "n": "K1",
+  "titre": "Conclusion d’abord : la pyramide",
+  "min": 7,
+  "src": "app",
+  "accroche": "Face à quelqu’un de pressé, chaque phrase avant ta conclusion est un risque de te faire couper. Les consultants font l’inverse du récit : ils commencent par la fin.",
+  "sections": [
+    {
+      "h": "Le piège du récit chronologique",
+      "p": [
+        "Quand on a travaillé sur un sujet, on a envie de raconter le chemin : le contexte, ce qu’on a essayé, ce qu’on a découvert. C’est naturel, et c’est exactement ce qui fait décrocher un chef, un client ou un jury, qui attend une seule chose : ce que tu leur demandes.",
+        "Exemple : en réunion, Hery commence par « Alors, j’ai regardé les trois fournisseurs, j’ai d’abord comparé les prix, ensuite les délais… ». Au bout de trente secondes, le directeur l’interrompt : « Où veux-tu en venir ? » Hery n’est pas mauvais : il a juste mis sa conclusion à la fin."
+      ]
+    },
+    {
+      "h": "La pyramide en trois étages",
+      "p": [
+        "Étage 1, tout en haut : ta conclusion ou ta demande, en une phrase. Étage 2 : trois raisons au maximum, annoncées d’un coup. Étage 3 : les détails, que tu donnes seulement si on te les demande.",
+        "Exemple : « Je propose de déplacer la soirée de l’association au vendredi. Trois raisons : la salle est gratuite, les externes peuvent venir, et on évite l’examen du lundi. Je détaille ? » En dix secondes, tout le monde sait où tu vas, et chacun peut te dire s’il veut le détail ou s’il valide.",
+        "Cette méthode vient de Barbara Minto, ancienne de McKinsey, qui l’a décrite dans The Pyramid Principle. Elle est devenue la manière de parler des cabinets de conseil parce qu’elle respecte le temps des dirigeants."
+      ]
+    },
+    {
+      "h": "La préparer en deux minutes",
+      "p": [
+        "1. Écris ta conclusion en une phrase, avec un verbe d’action : « Je recommande… », « Je te demande… », « Je propose… ». 2. Note tes raisons en vrac, puis regroupe-les en trois maximum : si tu en as sept, tu en as trois mal rangées. 3. Prépare pour chaque raison un chiffre ou un exemple, à garder en réserve.",
+        "Exemple : tu veux demander une rallonge de délai de deux jours sur ton dossier. Conclusion : « Il me faut jusqu’à jeudi plutôt que mardi. » Raisons : « Deux données arrivent mardi soir, la relecture prend une demi-journée, et je préfère te rendre un dossier fiable. »"
+      ]
+    },
+    {
+      "h": "Quand ne pas l’utiliser",
+      "p": [
+        "Si tu annonces une mauvaise nouvelle à quelqu’un d’ému, ou si tu racontes une histoire dont le suspense est le plaisir, commence plutôt par un mot d’attention : la conclusion brute peut brusquer. La pyramide sert à décider vite, pas à consoler.",
+        "Autre limite : une conclusion sans raisons solides est une opinion. Mets ton énergie sur les trois raisons, pas sur le ton définitif."
+      ]
+    }
+  ],
+  "retenir": [
+    "Ta conclusion ou ta demande vient en premier, en une phrase.",
+    "Trois raisons maximum, le détail seulement si on le demande.",
+    "Dans une réunion, l’essentiel doit tenir dans les dix premières secondes."
+  ],
+  "erreur": "Raconter le chemin avant d’arriver à la conclusion, puis se faire couper avant de l’avoir dite.",
+  "exercice": "Prends une décision que tu dois faire valider cette semaine (date, budget, choix d’un outil). Écris ta conclusion en une phrase, puis trois raisons. Dis le tout à voix haute en moins de 30 secondes, debout. Réussi = ta première phrase contient déjà ta demande, et tu t’arrêtes après la troisième raison pour laisser l’autre réagir. Enregistre-toi et vérifie.",
+  "quiz": [
+    {
+      "q": "Tu as 30 secondes devant ton responsable. Tu commences par…",
+      "o": [
+        "Le contexte du dossier",
+        "Ta recommandation, puis trois raisons",
+        "Les difficultés rencontrées",
+        "Une question ouverte"
+      ],
+      "a": 1,
+      "e": "Conclusion d’abord : on t’écoute plus longtemps quand on sait déjà où tu vas."
+    },
+    {
+      "q": "Combien de raisons annonces-tu au maximum ?",
+      "o": [
+        "Une seule",
+        "Trois",
+        "Sept, pour être complet",
+        "Autant que possible"
+      ],
+      "a": 1,
+      "e": "Au-delà de trois, l’auditeur ne retient plus rien. Regroupe tes idées."
+    },
+    {
+      "q": "Dans quel cas la pyramide est-elle moins adaptée ?",
+      "o": [
+        "Une demande de budget",
+        "Annoncer une mauvaise nouvelle à quelqu’un d’ému",
+        "Une recommandation en réunion",
+        "Un point d’avancement"
+      ],
+      "a": 1,
+      "e": "Pour une annonce délicate, une entrée plus douce est préférable ; la pyramide sert à décider vite."
+    }
+  ],
+  "sources": [
+    {
+      "t": "Barbara Minto, The Pyramid Principle (principe expliqué)",
+      "u": "https://en.wikipedia.org/wiki/Pyramid_principle"
+    },
+    {
+      "t": "Vidéo de formation « Comment réfléchir vite et parler intelligemment » (Katana, mars 2026)",
+      "u": "https://www.youtube.com/watch?v=dPoo-jVL04s"
+    }
+  ]
+}
 );

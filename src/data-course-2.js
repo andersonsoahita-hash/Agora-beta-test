@@ -101,6 +101,97 @@ window.AO_DATA.lessons.push(
   sources: [] },
 
 /* ---------- ARGUMENTER ---------- */
+
+{ id: 'k2',
+  "m": "p3",
+  "n": "K2",
+  "titre": "Parler simple : alléger la charge mentale",
+  "min": 6,
+  "src": "app",
+  "accroche": "Tu peux avoir raison et perdre la salle. La plupart du temps, ce n’est pas ton idée qui est trop compliquée, c’est la manière de la dire.",
+  "sections": [
+    {
+      "h": "L’attention est un budget",
+      "p": [
+        "Chaque phrase demande un effort pour être comprise. Quand l’effort dépasse ce que l’auditeur peut donner, il décroche sans le dire : il regarde son téléphone, il acquiesce poliment, il attend que ça se termine. Les chercheurs appellent ça la charge cognitive (John Sweller, 1988). Parler intelligemment, ce n’est pas parler compliqué : c’est coûter peu d’effort à celui qui écoute.",
+        "Exemple : « Compte tenu de l’évolution conjoncturelle des paramètres de coût, il conviendrait d’envisager une optimisation de nos processus d’approvisionnement. » Personne ne retient rien. « Nos achats coûtent plus cher. Je propose de changer de fournisseur. » Tout le monde a compris."
+      ]
+    },
+    {
+      "h": "Trois leviers simples",
+      "p": [
+        "Premier levier : des phrases courtes, une idée par phrase. Si tu reprends ton souffle au milieu, coupe. Deuxième levier : des mots que ton public connaît déjà, ou une image à la place du terme technique. Troisième levier : des transitions claires, « d’abord… ensuite… enfin », qui disent à l’auditeur où il en est.",
+        "Exemple pour expliquer une appli à un commerçant : « D’abord, tu notes la vente. Ensuite, l’appli additionne pour toi. Enfin, le soir, tu vois ton total. » Trois phrases, trois étapes, zéro mot technique."
+      ]
+    },
+    {
+      "h": "Régler selon le public",
+      "p": [
+        "La même idée ne coûte pas le même effort à des experts et à des élèves de CE1. Avant de parler, demande-toi : qu’est-ce que cette personne sait déjà ? Remplace chaque mot qu’elle ne connaît pas, ou explique-le en une demi-phrase.",
+        "Exemple : à un jury de spécialistes, « taux de conversion » passe sans problème. À ta grand-mère, tu dis « sur dix personnes qui regardent, combien achètent ». Même idée, deux niveaux."
+      ]
+    },
+    {
+      "h": "Le test à voix haute",
+      "p": [
+        "Lis ton texte à voix haute. Si tu reprends ton souffle au milieu d’une phrase, ou si tu dois relire, coupe. Si tu doutes qu’un mot soit connu, remplace-le. Ce test prend une minute et améliore presque tous les discours."
+      ]
+    }
+  ],
+  "retenir": [
+    "Une idée par phrase, des phrases courtes.",
+    "Des mots connus ou une image à la place du terme technique.",
+    "Des transitions : d’abord, ensuite, enfin."
+  ],
+  "erreur": "Croire qu’un vocabulaire sophistiqué impressionne : il fatigue d’abord, puis il perd.",
+  "exercice": "Prends un paragraphe de ton cours que tu trouves difficile. Explique-le à voix haute à une personne qui ne connaît pas le sujet, en trois phrases courtes avec « d’abord, ensuite, enfin ». Réussi = elle peut te le redire avec ses mots. Si elle ne peut pas, simplifie encore et recommence.",
+  "quiz": [
+    {
+      "q": "Que mesure la charge cognitive ?",
+      "o": [
+        "Le volume de ta voix",
+        "L’effort mental demandé à l’auditeur pour te comprendre",
+        "Le nombre de slides",
+        "Ta crédibilité"
+      ],
+      "a": 1,
+      "e": "Plus l’effort demandé est élevé, plus l’auditeur risque de décrocher."
+    },
+    {
+      "q": "Quelle phrase est la mieux adaptée à un commerçant débutant ?",
+      "o": [
+        "« Optimisez votre cycle transactionnel. »",
+        "« D’abord tu notes la vente. Ensuite l’appli additionne. »",
+        "« Notre solution est omnicanale. »",
+        "« Il convient de digitaliser. »"
+      ],
+      "a": 1,
+      "e": "Des phrases courtes, des mots connus et des étapes claires."
+    },
+    {
+      "q": "Tu reprends ton souffle au milieu d’une phrase en lisant à voix haute. Tu fais quoi ?",
+      "o": [
+        "Rien, c’est normal",
+        "Tu coupes la phrase en deux",
+        "Tu parles plus vite",
+        "Tu ajoutes une précision"
+      ],
+      "a": 1,
+      "e": "Si toi tu as du mal à la dire, ton public aura du mal à la suivre."
+    }
+  ],
+  "sources": [
+    {
+      "t": "John Sweller, théorie de la charge cognitive (1988)",
+      "u": "https://en.wikipedia.org/wiki/Cognitive_load"
+    },
+    {
+      "t": "Vidéo de formation « Comment réfléchir vite et parler intelligemment » (Katana, mars 2026)",
+      "u": "https://www.youtube.com/watch?v=dPoo-jVL04s"
+    }
+  ]
+},
+
 { id: 'a1', m: 'pa', n: 'A1', titre: 'Trouver des arguments : les deux grilles', min: 8, src: 'app',
   accroche: 'Face à un sujet, on manque rarement de convictions ; on manque d’arguments. Deux grilles permettent d’en trouver sur presque tout.',
   sections: [

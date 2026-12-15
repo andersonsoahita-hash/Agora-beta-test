@@ -72,6 +72,93 @@ window.AO_DATA.lessons.push(
   sources: [{ t: 'Vie-publique : Les 50 ans de la loi Veil (PDF)', u: 'https://www.vie-publique.fr/files/medias/L_essentiel_Numero_7_Les_50_ans_de_la_loi_Veil.pdf' }] },
 
 /* ---------- PSYCHOLOGIE ---------- */
+
+{ id: 'k3',
+  "m": "p7",
+  "n": "K3",
+  "titre": "Parle d’eux : trois questions avant de parler",
+  "min": 7,
+  "src": "app",
+  "accroche": "Quand quelqu’un te parle de lui pendant deux minutes, tu te demandes ce que ça change pour toi. Ton public se pose exactement la même question.",
+  "sections": [
+    {
+      "h": "L’erreur qu’on fait tous",
+      "p": [
+        "Quand on est passionné par son projet, on parle de son projet : de ce qu’on a fait, de ce qu’on propose, de ce qu’on voudrait. De l’extérieur, c’est frappant : les autres écoutent poliment, attendent leur tour, et se demandent en quoi ça les concerne.",
+        "Exemple : un étudiant présente son application à un restaurateur : « Mon appli permet de gérer des réservations, de faire des statistiques, d’envoyer des rappels… » Le restaurateur n’a rien retenu. S’il avait dit « Combien de couverts perdez-vous chaque semaine à cause de réservations oubliées ? », la conversation aurait démarré."
+      ]
+    },
+    {
+      "h": "Les trois questions à te poser avant",
+      "p": [
+        "1. Quel est leur problème ? 2. Comment se manifeste-t-il concrètement pour eux : une pression, un risque, une perte de temps, du stress ? 3. Comment est-ce que j’y réponds, dans ce que je vais dire ? Si tu ne sais pas répondre à la première, tu n’es pas prêt à parler : demande.",
+        "Exemple pour un entretien : leur problème, c’est un poste vacant qui retarde l’équipe. Ça se manifeste par des clients qui attendent. Ta réponse : « Je peux être opérationnel en trois semaines, voilà ce que j’ai déjà géré de comparable. »"
+      ]
+    },
+    {
+      "h": "Ce qui se passe quand tu le fais",
+      "p": [
+        "Quand quelqu’un se sent compris, il t’écoute, puis il te crédite. Ton stress baisse aussi, parce que ton attention passe de « comment je suis perçu » à « comment je l’aide ». Tu n’as plus besoin de petites astuces pour capter l’attention : tu as quelque chose d’utile à dire.",
+        "Un test simple : relis ta première phrase. Si elle commence par « je », réécris-la pour qu’elle commence par « vous » ou par leur problème."
+      ]
+    },
+    {
+      "h": "Limites",
+      "p": [
+        "Parler de leur problème ne veut pas dire flatter. Et si tu ne connais pas leur problème, ne le devine pas : pose une question. Une hypothèse fausse énoncée avec assurance détruit ta crédibilité plus vite qu’un silence."
+      ]
+    }
+  ],
+  "retenir": [
+    "Avant de parler : leur problème, comment il se manifeste, comment tu y réponds.",
+    "Ta première phrase parle d’eux, pas de toi.",
+    "Si tu ne connais pas leur problème, demande."
+  ],
+  "erreur": "Présenter ce que tu fais au lieu de ce que ça change pour la personne en face de toi.",
+  "exercice": "Choisis une prise de parole de la semaine (entretien, cours, réunion, appel). Écris les réponses aux trois questions, puis ta première phrase en commençant par « vous » ou par leur problème. Dis-la à voix haute. Réussi = ta première phrase ne contient pas le mot « je ».",
+  "quiz": [
+    {
+      "q": "Quelle question te poses-tu en premier ?",
+      "o": [
+        "Qu’est-ce que je veux dire ?",
+        "Quel est leur problème ?",
+        "Combien de temps j’ai ?",
+        "Quelle slide choisir ?"
+      ],
+      "a": 1,
+      "e": "C’est la base : déplacer le projecteur de toi vers eux."
+    },
+    {
+      "q": "Tu ne connais pas le problème de ton interlocuteur. Tu fais quoi ?",
+      "o": [
+        "Tu inventes une hypothèse sûre de toi",
+        "Tu lui poses une question ouverte",
+        "Tu parles de toi",
+        "Tu écourtes"
+      ],
+      "a": 1,
+      "e": "Une hypothèse fausse énoncée avec assurance te coûte plus cher qu’une question."
+    },
+    {
+      "q": "Quelle ouverture est la mieux construite ?",
+      "o": [
+        "« Je voudrais vous présenter mon projet. »",
+        "« Combien de réservations oubliées vous coûtent chaque semaine ? »",
+        "« Mon appli est très complète. »",
+        "« Bonjour, je suis étudiant. »"
+      ],
+      "a": 1,
+      "e": "Elle commence par leur problème et invite à répondre."
+    }
+  ],
+  "sources": [
+    {
+      "t": "Vidéo de formation « Comment réfléchir vite et parler intelligemment » (Katana, mars 2026)",
+      "u": "https://www.youtube.com/watch?v=dPoo-jVL04s"
+    }
+  ]
+},
+
 { id: 'c34', m: 'p8', n: 34, titre: 'Gérer le trac', min: 9, src: 'app',
   accroche: 'Selon Périer, le trac est « la tension qui existe entre l’envie que l’on a de bien faire et le risque que l’on a de se décevoir ». Ce n’est pas un ennemi.',
   sections: [
@@ -149,6 +236,274 @@ window.AO_DATA.lessons.push(
   sources: [] },
 
 /* ---------- ENTRAÎNEMENT ---------- */
+
+{ id: 'k4',
+  "m": "p8",
+  "n": "K4",
+  "titre": "Rassurer avant de convaincre",
+  "min": 7,
+  "src": "app",
+  "accroche": "Une idée très claire peut échouer si elle fait peur. Les gens ne disent pas non à l’idée : ils disent non au risque qu’ils croient prendre en la suivant.",
+  "sections": [
+    {
+      "h": "Le risque perçu",
+      "p": [
+        "Dire oui à une idée, c’est s’exposer : si elle ne marche pas, c’est la personne qui a dit oui qui est pointée du doigt. Ce risque personnel, souvent inconscient, bloque plus de décisions que les arguments.",
+        "Exemple : tu proposes au patron d’une petite boutique d’afficher ses prix sur un QR code. Il a trois bonnes raisons de dire oui, mais il pense : « Et si mes clients âgés ne comprennent pas ? Et si ça me coûte ? » Tes arguments ne répondent pas à ces peurs."
+      ]
+    },
+    {
+      "h": "Trois gestes pour rassurer",
+      "p": [
+        "1. Normaliser l’hésitation : « C’est normal de se demander si ça va marcher, personne n’a encore fait ça ici. » La personne n’a plus à se justifier d’hésiter. 2. Réduire le risque : « On peut commencer par un test de deux semaines, et revenir en arrière si ça ne marche pas. » Montre qu’il n’y a rien d’irréversible. 3. Protéger la personne : montre qu’en te suivant, elle ne s’expose pas, ni elle ni son équipe.",
+        "Exemple complet : « Beaucoup de commerçants hésitent, c’est normal. On peut tester sur le comptoir pendant quinze jours. Si ça ne vous convient pas, on retire l’affiche, et vous n’avez rien perdu. »"
+      ]
+    },
+    {
+      "h": "Pourquoi ça marche",
+      "p": [
+        "Quand quelqu’un se sent en sécurité, il devient plus ouvert au changement. Les spécialistes du changement dans les organisations le répètent : on résiste moins à une idée qu’on peut essayer et abandonner qu’à une décision définitive.",
+        "C’est aussi une question d’empathie : tu te mets à la place de l’autre et tu cherches sincèrement comment transformer une menace en quelque chose d’envisageable."
+      ]
+    },
+    {
+      "h": "Ce qu’il ne faut pas faire",
+      "p": [
+        "Ne minimise jamais un vrai risque pour rassurer : si tu dis « il n’y a aucun risque » et qu’il y en a un, tu perds ta crédibilité. Nomme le risque, puis montre comment il est borné. Et ne promets pas ce que tu ne peux pas tenir."
+      ]
+    }
+  ],
+  "retenir": [
+    "Les gens refusent le risque, pas l’idée.",
+    "Normaliser le doute, proposer un test réversible, protéger la personne.",
+    "Nomme le risque réel au lieu de le nier."
+  ],
+  "erreur": "Empiler des arguments quand le vrai obstacle est la peur de se tromper.",
+  "exercice": "Pense à quelqu’un que tu veux convaincre de tester une idée (un ami, un responsable, ta famille). Écris : la peur qu’il a sans doute, une phrase pour normaliser son hésitation, un test réversible de courte durée. Dis les trois phrases à voix haute à la suite. Réussi = tu ne contredis pas son doute, tu le prends comme normal.",
+  "quiz": [
+    {
+      "q": "Pourquoi un test de deux semaines aide-t-il à convaincre ?",
+      "o": [
+        "Il fait gagner du temps",
+        "Il montre que rien n’est irréversible",
+        "Il remplace les arguments",
+        "Il est moins cher"
+      ],
+      "a": 1,
+      "e": "Quand on peut revenir en arrière, dire oui devient moins risqué."
+    },
+    {
+      "q": "Tu dis « il n’y a aucun risque » alors qu’il y en a un. Résultat probable ?",
+      "o": [
+        "Tu rassures",
+        "Tu perds en crédibilité",
+        "Rien ne change",
+        "Tu gagnes du temps"
+      ],
+      "a": 1,
+      "e": "Mieux vaut nommer le risque réel et montrer comment il est limité."
+    },
+    {
+      "q": "Quelle phrase normalise l’hésitation ?",
+      "o": [
+        "« Vous avez tort d’hésiter. »",
+        "« C’est normal de se demander si ça va marcher. »",
+        "« Faites-moi confiance. »",
+        "« Décidez maintenant. »"
+      ],
+      "a": 1,
+      "e": "La personne n’a plus à se justifier d’hésiter."
+    }
+  ],
+  "sources": [
+    {
+      "t": "Vidéo de formation « Comment réfléchir vite et parler intelligemment » (Katana, mars 2026)",
+      "u": "https://www.youtube.com/watch?v=dPoo-jVL04s"
+    }
+  ]
+},
+
+{ id: 'k5',
+  "m": "p8",
+  "n": "K5",
+  "titre": "Gagner la confiance d’un inconnu",
+  "min": 8,
+  "src": "app",
+  "accroche": "Face à quelqu’un qui ne te connaît pas, tu as quelques minutes pour passer de « qui est-ce ? » à « je peux lui faire confiance ». Pas besoin de charisme : il y a des signaux précis.",
+  "sections": [
+    {
+      "h": "Les deux questions de l’inconnu",
+      "p": [
+        "Des chercheurs de Princeton (Oosterhof et Todorov, 2008) ont montré qu’on juge un inconnu sur deux axes : est-ce qu’il me veut du bien (bienveillance) et est-ce qu’il a le pouvoir d’agir (force). Pour la bienveillance : écouter vraiment, être transparent, montrer de l’empathie. Pour la force : une posture ancrée, une voix posée, des émotions maîtrisées.",
+        "Attention à l’équilibre : une personne forte mais qui ne semble pas bienveillante devient une menace. C’est le pire prisme pour gagner la confiance."
+      ]
+    },
+    {
+      "h": "La morale passe avant la compétence",
+      "p": [
+        "On te fait confiance d’abord parce qu’on te juge honnête, ensuite parce qu’on te juge compétent. Et ce n’est pas symétrique : un seul faux pas sur l’honnêteté est très difficile à réparer, alors qu’une erreur technique se pardonne plus facilement.",
+        "Concrètement, ton interlocuteur ne vérifie pas d’abord si tu es honnête : il cherche des signes de malhonnêteté. Ne donne rien qui ressemble à du baratin."
+      ]
+    },
+    {
+      "h": "L’aveu tactique",
+      "p": [
+        "Dire une chose contre ton propre intérêt, quand elle est vraie, prouve ta bonne foi. Exemple : dans une boutique de téléphones à Antananarivo, le vendeur dit : « Le modèle à 1 200 000 Ar ne vous apportera rien de plus que celui à 800 000 Ar pour votre usage. Prenez le second. » Il vient de perdre 400 000 Ar, et de gagner la confiance du client pour tout le reste.",
+        "La règle : l’aveu doit être sincère. Si tu le joues comme une manœuvre, ça se sent, et ça se retourne contre toi."
+      ]
+    },
+    {
+      "h": "Le détachement",
+      "p": [
+        "Quand on veut vraiment un résultat, on panique dès que l’autre hésite : on baisse le prix sans qu’on nous le demande, on insiste, on relance trop fort. L’autre sent que tu défends ton intérêt, pas le sien, et il se ferme.",
+        "Le détachement, c’est vouloir fort sans dépendre : ton attitude reste la même que l’échange avance ou recule. Ce n’est pas de l’indifférence, c’est de la tenue."
+      ]
+    }
+  ],
+  "retenir": [
+    "On te juge sur la bienveillance et sur la force, pas seulement sur la compétence.",
+    "Un aveu vrai, contre ton intérêt, construit la confiance.",
+    "Reste égal à toi-même quand l’autre hésite."
+  ],
+  "erreur": "Défendre ton résultat plutôt que l’intérêt de la personne, et se faire sentir comme une menace.",
+  "exercice": "Prépare ta prochaine rencontre avec un inconnu (entretien, rendez-vous, client). Écris : une chose vraie que tu peux avouer contre ton intérêt, une question d’écoute que tu poseras, et ta réaction calme si l’autre dit non. Dis l’aveu à voix haute avec ta voix la plus posée. Réussi = il est vrai, court, et sans excuse.",
+  "quiz": [
+    {
+      "q": "Sur quels deux axes un inconnu te juge-t-il ?",
+      "o": [
+        "Âge et diplôme",
+        "Bienveillance et capacité d’agir",
+        "Voix et vêtements",
+        "Prix et qualité"
+      ],
+      "a": 1,
+      "e": "Valeur perçue et pouvoir d’agir : sans bienveillance, la force fait peur."
+    },
+    {
+      "q": "Qu’est-ce qu’un aveu tactique ?",
+      "o": [
+        "Mentir pour paraître sincère",
+        "Dire une vérité contre son propre intérêt pour prouver sa bonne foi",
+        "Cacher une faiblesse",
+        "Baisser son prix"
+      ],
+      "a": 1,
+      "e": "Il n’a de valeur que s’il est vrai."
+    },
+    {
+      "q": "Le client commence à hésiter. Quelle attitude te sert le mieux ?",
+      "o": [
+        "Baisser le prix immédiatement",
+        "Insister davantage",
+        "Garder la même attitude calme",
+        "Raccrocher"
+      ],
+      "a": 2,
+      "e": "Si ton attitude change selon son humeur, il sent que tu défends ton intérêt."
+    }
+  ],
+  "sources": [
+    {
+      "t": "Oosterhof et Todorov (2008), la base fonctionnelle de l’évaluation des visages",
+      "u": "https://doi.org/10.1073/pnas.0805664105"
+    },
+    {
+      "t": "Vidéo de formation « Comment gagner la confiance d’un parfait inconnu » (Katana, 2026)",
+      "u": "https://www.youtube.com/watch?v=dJVzaz5BOeM"
+    }
+  ]
+},
+
+{ id: 'k6',
+  "m": "p8",
+  "n": "K6",
+  "titre": "Montrer une faiblesse sans perdre sa crédibilité",
+  "min": 7,
+  "src": "app",
+  "accroche": "« Il faut être vulnérable », dit-on partout. L’expérience montre que ça marche… mais pas pour tout le monde, ni à n’importe quel moment.",
+  "sections": [
+    {
+      "h": "L’expérience du café renversé",
+      "p": [
+        "Dans les années 1960, le psychologue Elliot Aronson fait écouter à des participants l’enregistrement d’un candidat à un jeu de culture générale. Le candidat répond juste à neuf questions sur dix. Puis, selon la version, on entend à la fin qu’il renverse du café sur son costume.",
+        "Résultat : la version avec la maladresse est jugée plus sympathique, plus proche, plus humaine. Un candidat brillant avec une petite gaffe est préféré à un candidat brillant sans gaffe."
+      ]
+    },
+    {
+      "h": "Et si tu es moyen ?",
+      "p": [
+        "Aronson refait l’expérience avec un candidat très moyen : trois bonnes réponses sur dix. Avec la tache de café, il devient moins sympathique. Une faiblesse montrée par quelqu’un qui n’a pas encore prouvé sa compétence confirme l’impression d’incompétence.",
+        "La règle : la vulnérabilité renforce une crédibilité déjà établie, elle ne la remplace pas. Commence par ta preuve, ensuite avoue."
+      ]
+    },
+    {
+      "h": "Comment l’utiliser",
+      "p": [
+        "Exemple d’aveu qui sert : « Sur la partie technique, je suis encore en train d’apprendre. Sur la gestion de projet, j’ai déjà mené trois événements de plus de cent personnes. » Tu nommes une limite réelle, tu la bornes, et tu rappelles ce que tu maîtrises.",
+        "À éviter : se rabaisser sans raison, s’excuser de tout, ou avouer une faiblesse centrale pour le poste visé. Un aveu doit être vrai, précis et secondaire."
+      ]
+    },
+    {
+      "h": "La boucle de confiance",
+      "p": [
+        "Quand tu t’ouvres le premier sur une chose vraie, l’autre est souvent plus à l’aise pour le faire. Ça crée une relation plus solide qu’une série d’arguments. Ne le force pas : une confidence jouée se sent immédiatement."
+      ]
+    }
+  ],
+  "retenir": [
+    "Un aveu aide quand ta compétence est déjà prouvée.",
+    "Commence par la preuve, puis avoue une limite précise.",
+    "Un aveu joué ou démesuré se retourne contre toi."
+  ],
+  "erreur": "Étaler ses doutes avant d’avoir montré de quoi on est capable.",
+  "exercice": "Écris deux phrases : une preuve concrète de ta compétence, puis un aveu court sur un point que tu travailles encore. Dis-les à voix haute dans cet ordre. Réussi = l’aveu est secondaire pour ton objectif et il est suivi d’une ressource (ce que tu fais pour progresser).",
+  "quiz": [
+    {
+      "q": "Que montre l’expérience d’Aronson avec le candidat brillant ?",
+      "o": [
+        "Qu’il faut cacher ses erreurs",
+        "Qu’une petite maladresse le rend plus sympathique",
+        "Que la voix compte plus",
+        "Que les erreurs font perdre"
+      ],
+      "a": 1,
+      "e": "Compétent + gaffe : plus humain, plus proche, plus crédible."
+    },
+    {
+      "q": "Et avec le candidat moyen ?",
+      "o": [
+        "Il devient plus sympathique",
+        "L’effet s’inverse : il est jugé moins bien",
+        "Aucun effet",
+        "Il gagne en crédibilité"
+      ],
+      "a": 1,
+      "e": "La vulnérabilité ne remplace pas la compétence."
+    },
+    {
+      "q": "Quel ordre est le plus efficace ?",
+      "o": [
+        "Aveu puis preuve",
+        "Preuve puis aveu",
+        "Seulement un aveu",
+        "Seulement une preuve"
+      ],
+      "a": 1,
+      "e": "La preuve installe la compétence, l’aveu rend humain."
+    }
+  ],
+  "sources": [
+    {
+      "t": "Effet de la maladresse (Aronson, Willerman et Floyd, 1966)",
+      "u": "https://en.wikipedia.org/wiki/Pratfall_effect"
+    },
+    {
+      "t": "Vidéo de formation « Comment gagner la confiance d’un parfait inconnu » (Katana, 2026)",
+      "u": "https://www.youtube.com/watch?v=dJVzaz5BOeM"
+    }
+  ]
+},
+
 { id: 'c38', m: 'p9', n: 38, titre: 'Construire sa routine', min: 7, src: 'app',
   accroche: 'Cinq à dix minutes par jour valent mieux qu’une longue séance par mois.',
   sections: [
